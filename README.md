@@ -1,0 +1,43 @@
+# SMC 신규 소비자 안내사항
+
+SMC 신규 소비자에게 보내는 안내 페이지입니다. `index.html` 하나와 `pages/`(화면에 보이는 이미지), `files/`(원본 다운로드 파일)로 이루어진 정적 페이지입니다.
+
+## 구조
+
+```
+index.html          페이지 본문 (CSS·JS 포함, 외부 라이브러리 없음)
+pages/              PDF·한글·한컴셀을 이미지로 바꾼 파일과 사진
+files/              원본 다운로드 파일 (PDF·HWP·CELL·XLSX·JPG)
+build/              이 페이지를 다시 만들 때 쓰는 스크립트 (배포에는 필요 없음)
+```
+
+## 구성
+
+- 상단: 제목, 상담시간 배지, 안내 문구
+- `사장님 안내사항` (다크 + 골드 카드, 필독 배지) → 누르면 안내 이미지가 펼쳐집니다.
+- 본문 01~06: 뮬 메뉴얼 / 홍보물 관리 및 상담방법 / 스마트 플레이스 등록방법 / SMC 종이 계약서 / 보증금 안내 문구 / 학생 안내 사항
+- `SMC 홈페이지 사용방법`: 홈페이지 바로가기 링크와 1~8번 매뉴얼
+- 하단: 상담시간, 명함 이미지(누르면 크게 보기)
+
+모든 항목은 `<details>`/`<summary>`로 만들어져 자바스크립트가 꺼진 환경에서도 열립니다. 각 항목 위·아래에 원본 파일 다운로드 버튼이 있습니다.
+
+## 배포
+
+GitHub 저장소를 만든 뒤 아래 두 줄이면 끝입니다.
+
+```sh
+git remote add origin https://github.com/<계정>/smc-new.git
+git push -u origin main
+```
+
+GitHub Pages를 쓸 경우 저장소 Settings → Pages에서 Branch를 `main`, 폴더를 `/ (root)`로 지정하면 `https://<계정>.github.io/smc-new/` 에서 열립니다.
+
+## 파일을 바꿀 때
+
+`build/render.py`가 `attachments/`의 원본을 `pages/`·`files/`로 다시 만들고, `build/gen.py`가 `index.html`을 다시 씁니다. `build/verify.py`는 로컬 서버를 띄워 모든 이미지·다운로드 링크와 모바일/PC 화면을 확인합니다.
+
+```sh
+python3 build/render.py
+python3 build/gen.py
+python3 build/verify.py
+```
