@@ -196,7 +196,7 @@
 
   .acc-list--home{margin-top:9px;}
   .acc--owner{margin-bottom:3px;}
-  .acc--owner .acc-num{width:auto;min-width:22px;padding:0 6px;font-size:9.5px;letter-spacing:0;}
+  .acc--owner .acc-num,.acc--tag .acc-num{width:auto;min-width:22px;padding:0 6px;font-size:9.5px;letter-spacing:0;}
   .owner-tip{display:flex;align-items:flex-start;gap:8px;margin:12px 0 0;padding:9px 11px;border-radius:9px;
     background:#fdf7e9;border:1px solid #ecdcb8;color:#6b5622;font-size:12.8px;font-weight:800;line-height:1.5;}
   .owner-tip-ic{display:flex;flex:0 0 auto;margin-top:1px;color:#a8852b;}
@@ -209,6 +209,7 @@
   .acc--home[open]{border-color:#ddcfae;box-shadow:0 8px 26px rgba(120,95,30,.12);}
   .acc--home[open] .acc-num{background:linear-gradient(180deg,var(--gold-2),var(--gold));color:#1b2230;}
   .acc--home[open] .acc-chev{color:#8a6d1f;}
+  .acc--tag .acc-note{line-height:1.4;}
 
   /* ---------- hours card ---------- */
   .hours-card{margin:14px 0 0;padding:9px 16px;border-radius:12px;
@@ -291,7 +292,7 @@
   .acc-list .dl-group--top{padding:0 13px 12px;}
   .acc-list .dl-group--foot{padding:0 13px 14px;}
   .acc-list .acc-num{width:24px;height:24px;border-radius:7px;}
-  .acc-list .acc--owner .acc-num{width:auto;min-width:24px;padding:0 7px;}
+  .acc-list .acc--owner .acc-num,.acc-list .acc--tag .acc-num{width:auto;min-width:24px;padding:0 7px;}
 
   /* ---------- 항목 상단 강조 안내 (전자계약서) ---------- */
   .acc-alert{display:flex;align-items:flex-start;gap:8px;margin:0 13px 10px;padding:10px 11px 11px;border-radius:10px;
@@ -300,6 +301,14 @@
   .acc-alert-ic{display:flex;flex:0 0 auto;margin-top:1px;color:#c0392b;}
   .acc-alert-ic svg{width:15px;height:15px;}
   .acc-alert-txt{flex:1;min-width:0;white-space:pre-line;}
+
+  /* ---------- 항목 상단 안내 (전자계약서 수정 방법) ---------- */
+  .acc-tip{display:flex;align-items:flex-start;gap:8px;margin:0 0 12px;padding:10px 11px;border-radius:10px;
+    background:linear-gradient(180deg,#fefaf1,#fdf6e6);border:1px solid #ecdcb8;
+    color:#6b5622;font-size:12.8px;font-weight:800;line-height:1.55;letter-spacing:-0.01em;}
+  .acc-tip-ic{display:flex;flex:0 0 auto;margin-top:1px;color:#a8852b;}
+  .acc-tip-ic svg{width:15px;height:15px;}
+  .acc-tip-txt{flex:1;min-width:0;}
 
   /* ===== 세로 길이 압축 (모바일) ===== */
   @media (max-width:560px){
@@ -315,11 +324,12 @@
     .acc-list > .acc > .acc-head{padding:7px 10px;gap:8px;}
     .acc-list > .acc[open] > .acc-head{padding-bottom:7px;}
     .acc-list .acc-num{width:21px;height:21px;border-radius:6px;font-size:10px;}
-    .acc-list .acc--owner .acc-num{min-width:21px;padding:0 6px;font-size:9px;}
+    .acc-list .acc--owner .acc-num,.acc-list .acc--tag .acc-num{min-width:21px;padding:0 6px;font-size:9px;}
     .acc-list .acc-body{padding:0 10px 11px;}
     .acc-list .dl-group--top{padding:0 10px 10px;}
     .acc-list .dl-group--foot{padding:0 10px 11px;}
     .acc-list .acc-alert{margin:0 10px 9px;padding:9px 10px 10px;font-size:12.2px;line-height:1.5;}
+    .acc-tip{margin:0 0 10px;padding:9px 10px 10px;font-size:12.2px;line-height:1.5;}
     .acc-title{font-size:13.6px;line-height:1.32;}
     .acc-note{font-size:10px;margin-top:1px;}
 
@@ -1221,6 +1231,29 @@
             <figure class="pg">
               <span class="shot-frame">
                 <img src="pages/s3-06.jpg" alt="신규사용자 확정 및 전자계약서 발송매뉴얼 6페이지" loading="lazy" decoding="async" />
+                <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
+              </span>
+            </figure>
+            </div>
+          </div>
+        </div>
+      </details>
+      <details class="acc acc--home acc--tag" id="home-contract-edit" data-acc>
+        <summary class="acc-head">
+          <span class="acc-num">수정</span>
+          <span class="acc-main">
+            <span class="acc-title">전자계약서 수정 방법</span>
+            <span class="acc-note">각 지점에 맞게 수정해서 쓰시면 됩니다.</span>
+          </span>
+          <span class="acc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </summary>
+        <div class="acc-panel">
+          <div class="acc-panel-in">
+            <div class="acc-body">
+            <div class="acc-tip"><span class="acc-tip-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.4"/><path d="M12 7.9h.01"/></svg></span><span class="acc-tip-txt">지점 계약서 관리에서<br />각 지점에 맞게 수정해서 쓰시면 됩니다.</span></div>
+            <figure class="shot">
+              <span class="shot-frame">
+                <img src="pages/contract-edit-1.jpg" alt="대시보드의 지점 계약서 관리 메뉴" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
