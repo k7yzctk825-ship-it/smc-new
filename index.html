@@ -76,10 +76,7 @@
   .boss-body .shot img{border-color:#e7e3d8;}
 
   /* ---------- section head ---------- */
-  .sec-head{display:flex;align-items:center;gap:10px;margin:2px 0 8px;}
-  .sec-head .rule{flex:1;height:1px;background:var(--line-2);}
-  .sec-head .label{font-size:11.5px;font-weight:800;letter-spacing:.14em;color:var(--navy-3);text-transform:uppercase;white-space:nowrap;}
-
+  
   /* ---------- accordion ---------- */
   .acc-list{display:flex;flex-direction:column;gap:6px;}
   .acc{display:block;background:#fff;border:1px solid var(--line);border-radius:11px;overflow:hidden;
@@ -96,10 +93,7 @@
     transition:background .2s ease,color .2s ease;}
   .acc[open] .acc-num{background:var(--navy);color:#fff;}
   .acc-main{flex:1;min-width:0;display:flex;flex-direction:column;}
-  .acc-row{display:flex;flex-wrap:wrap;align-items:center;gap:3px 7px;min-width:0;}
-  .acc-title{font-size:14.2px;font-weight:700;letter-spacing:-0.02em;color:var(--ink);line-height:1.35;}
-  .acc-sub{flex:0 0 auto;margin-left:auto;font-size:9.5px;font-weight:700;color:#8593a8;letter-spacing:-0.01em;
-    padding:2px 5px;border-radius:4px;background:#f2f5f9;border:1px solid #e9eef5;white-space:nowrap;}
+  .acc-title{font-size:14.4px;font-weight:700;letter-spacing:-0.025em;color:var(--ink);line-height:1.35;}
   .acc-note{font-size:10.5px;font-weight:700;color:#96772f;letter-spacing:-0.01em;line-height:1.35;margin-top:2px;}
   .acc-chev{flex:0 0 auto;display:flex;align-items:center;justify-content:center;color:#8194ad;
     transition:transform .28s cubic-bezier(.4,0,.2,1),color .2s ease;}
@@ -111,45 +105,34 @@
   .acc[open] .acc-panel-in,.boss[open] .boss-inner{animation:panelIn .32s cubic-bezier(.33,.7,.4,1) both;}
   @keyframes panelIn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:none;}}
 
-  .acc-body{padding:0 12px;}
+  .acc-body{padding:0 12px 13px;}
 
-  .lead-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin:2px 0 14px;}
-  .lead-tag{flex:0 0 auto;display:inline-flex;align-items:center;padding:3px 8px;border-radius:5px;
-    background:#eef2f8;color:var(--navy-3);font-size:10.5px;font-weight:800;letter-spacing:.06em;}
-  .lead-txt{font-size:13px;color:var(--muted);line-height:1.6;}
-
-  .divider{display:flex;align-items:center;gap:10px;margin:22px 0 14px;}
-  .divider span{flex:0 0 auto;font-size:11px;font-weight:800;letter-spacing:.12em;color:#8a97ab;}
-  .divider::after{content:"";flex:1;height:1px;background:var(--line);}
 
   /* ---------- download buttons ---------- */
   .dl-group{display:flex;flex-direction:column;gap:8px;}
-  .dl-group--top{padding:11px 12px 10px;}
+  .dl-group--top{padding:10px 12px 11px;}
   .dl-group--foot{padding:0 12px 13px;}
   .dl-group--foot .dl{margin-top:4px;}
-  .dl{display:flex;align-items:center;gap:10px;padding:10px 11px;border:1px solid #e7ecf3;border-radius:10px;
+  .dl{display:flex;align-items:center;gap:9px;padding:8px 10px;border:1px solid #e7ecf3;border-radius:9px;
     background:#fbfcfe;text-decoration:none;color:var(--ink);
     transition:border-color .16s ease,background .16s ease,transform .16s ease;}
   .dl:hover{border-color:#b9c8dc;background:#f6f9fd;}
   .dl--primary{border-color:#cbd8e8;background:linear-gradient(180deg,#f6f9fd,#eef4fc);}
   .dl--primary:hover{border-color:#a9c0dd;background:#eaf2fd;}
-  .dl-ic{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:9px;
+  .dl-ic{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;
     background:#eef2f8;color:var(--navy-3);}
-  .dl-ic svg{width:16px;height:16px;}
+  .dl-ic svg{width:14px;height:14px;}
   .dl--primary .dl-ic{background:var(--navy);color:#fff;}
   .dl-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;}
-  .dl-txt b{font-size:13.8px;font-weight:700;letter-spacing:-0.02em;line-height:1.4;}
+  .dl-txt b{font-size:13.2px;font-weight:700;letter-spacing:-0.02em;line-height:1.35;}
   .dl-txt span{font-size:11px;color:#8593a8;letter-spacing:-0.01em;}
   .dl-arrow{flex:0 0 auto;display:flex;color:#a3b1c6;}
-  .dl-arrow svg{width:18px;height:18px;}
+  .dl-arrow svg{width:16px;height:16px;}
   .dl--primary .dl-arrow{color:var(--navy-3);}
 
   /* ---------- page images ---------- */
   .pg{margin:0 0 14px;}
   .pg:last-child{margin-bottom:0;}
-  .pg-cap{display:flex;align-items:baseline;gap:3px;margin:0 2px 5px;
-    font-size:10.5px;font-weight:700;color:#9aa7ba;letter-spacing:.04em;}
-  .pg-no{color:var(--navy-3);font-size:11px;}
   .shot-frame{position:relative;display:block;}
   .pg img,.shot img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#eef1f6;
     cursor:zoom-in;-webkit-tap-highlight-color:transparent;}
@@ -191,8 +174,6 @@
     background-size:30px 30px;
     mask-image:radial-gradient(70% 90% at 100% 0,#000 10%,transparent 78%);
     -webkit-mask-image:radial-gradient(70% 90% at 100% 0,#000 10%,transparent 78%);}
-  .home-eyebrow{position:relative;z-index:1;margin:0 0 3px;font-size:9px;font-weight:800;letter-spacing:.24em;
-    color:var(--gold-2);}
   .home-title{position:relative;z-index:1;margin:0;font-size:clamp(17px,4.6vw,22px);font-weight:800;color:#fff;
     letter-spacing:-0.04em;line-height:1.2;}
   .home-title::after{content:"";display:block;width:36px;height:2px;border-radius:2px;margin-top:7px;
@@ -213,9 +194,16 @@
     background:#f1f5fa;border:1px solid #dbe4f0;color:var(--navy-3);transition:background .16s ease,color .16s ease;}
   .home-link-go svg{width:13px;height:13px;}
   .home-link:hover .home-link-go{background:var(--navy);border-color:var(--navy);color:#fff;}
-  .home-note{margin:5px 3px 0;font-size:10.5px;color:#93a0b3;letter-spacing:-0.01em;}
 
   .acc-list--home{margin-top:9px;}
+  .acc--owner{margin-bottom:3px;}
+  .acc--owner .acc-num{width:auto;min-width:22px;padding:0 6px;font-size:9.5px;letter-spacing:0;}
+  .owner-tip{display:flex;align-items:flex-start;gap:8px;margin:12px 0 0;padding:9px 11px;border-radius:9px;
+    background:#fdf7e9;border:1px solid #ecdcb8;color:#6b5622;font-size:12.8px;font-weight:800;line-height:1.5;}
+  .owner-tip-ic{display:flex;flex:0 0 auto;margin-top:1px;color:#a8852b;}
+  .owner-tip-ic svg{width:15px;height:15px;}
+  .owner-tip-txt{flex:1;min-width:0;}
+  .owner-tip+.shot{margin-top:12px;}
   .acc--home{scroll-margin-top:20px;}
   .acc--home .acc-num{background:#fbf1dc;color:#8a6d1f;}
   .acc--home:hover{border-color:#ddcfae;}
@@ -267,8 +255,7 @@
     .boss-body{padding:7px;}
     .acc-head{padding:7px 10px;gap:8px;}
     .acc-title{font-size:13.8px;}
-    .acc-sub{font-size:9px;padding:1px 4px;}
-    .acc-body{padding:0 10px;}
+    .acc-body{padding:0 10px 11px;}
     .dl-group--top{padding:10px 10px 9px;}
     .dl-group--foot{padding:0 10px 11px;}
     .dl{padding:9px 10px;gap:8px;}
@@ -285,8 +272,8 @@
     .foot{padding:14px 0 20px;}
   }
   @media (min-width:821px){
-    .acc-body{padding:0 14px;}
-    .dl-group--top{padding:12px 14px 11px;}
+    .acc-body{padding:0 14px 14px;}
+    .dl-group--top{padding:11px 14px 12px;}
     .dl-group--foot{padding:0 14px 14px;}
   }
   @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms !important;animation-duration:.01ms !important;}}
@@ -328,235 +315,193 @@
                 <img src="pages/boss-guide.jpg" alt="사장님 안내사항 - 보내드린 파일 확인부터 브랜드 승인서 발급까지 6단계" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
-              <figcaption class="shot-cap">보내드린 파일 확인부터 브랜드 승인서 발급까지 순서대로 안내한 자료입니다.</figcaption>
             </figure>
           </div>
         </div>
       </div>
     </details>
 
-    <div class="sec-head">
-      <span class="label">Check List</span>
-      <span class="rule"></span>
-    </div>
-
     <div class="acc-list">
       <details class="acc" id="item-01" data-acc>
         <summary class="acc-head">
           <span class="acc-num">01</span>
           <span class="acc-main">
-            <span class="acc-row"><span class="acc-title">뮬 메뉴얼</span><span class="acc-sub">PDF · 26페이지</span></span>
+            <span class="acc-title">뮬 메뉴얼</span>
           </span>
           <span class="acc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
         </summary>
         <div class="acc-panel">
           <div class="acc-panel-in">
             <div class="dl-group dl-group--top">
-              <a class="dl dl--primary" href="files/1-mule-manual.pdf" download="MULE 메뉴얼.pdf">
+              <a class="dl" href="files/1-mule-manual.pdf" download="MULE 메뉴얼.pdf">
                 <span class="dl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
-                <span class="dl-txt"><b>뮬 메뉴얼 PDF 다운로드</b><span>원본 파일 · 26페이지</span></span>
+                <span class="dl-txt"><b>PDF 다운로드</b></span>
                 <span class="dl-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/></svg></span>
               </a>
             </div>
             <div class="acc-body">
-            <div class="lead-row"><span class="lead-tag">PDF 원본</span><span class="lead-txt">뮬 가입부터 게시글 작성·최신글 올리기까지 순서대로 담긴 메뉴얼입니다.</span></div>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">1</span><span class="pg-tot">/ 26</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p1-01.jpg" alt="뮬 메뉴얼 1페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">2</span><span class="pg-tot">/ 26</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p1-02.jpg" alt="뮬 메뉴얼 2페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">3</span><span class="pg-tot">/ 26</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p1-03.jpg" alt="뮬 메뉴얼 3페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">4</span><span class="pg-tot">/ 26</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p1-04.jpg" alt="뮬 메뉴얼 4페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">5</span><span class="pg-tot">/ 26</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p1-05.jpg" alt="뮬 메뉴얼 5페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">6</span><span class="pg-tot">/ 26</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p1-06.jpg" alt="뮬 메뉴얼 6페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">7</span><span class="pg-tot">/ 26</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p1-07.jpg" alt="뮬 메뉴얼 7페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">8</span><span class="pg-tot">/ 26</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p1-08.jpg" alt="뮬 메뉴얼 8페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">9</span><span class="pg-tot">/ 26</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p1-09.jpg" alt="뮬 메뉴얼 9페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">10</span><span class="pg-tot">/ 26</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p1-10.jpg" alt="뮬 메뉴얼 10페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">11</span><span class="pg-tot">/ 26</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p1-11.jpg" alt="뮬 메뉴얼 11페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">12</span><span class="pg-tot">/ 26</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p1-12.jpg" alt="뮬 메뉴얼 12페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">13</span><span class="pg-tot">/ 26</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p1-13.jpg" alt="뮬 메뉴얼 13페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">14</span><span class="pg-tot">/ 26</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p1-14.jpg" alt="뮬 메뉴얼 14페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">15</span><span class="pg-tot">/ 26</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p1-15.jpg" alt="뮬 메뉴얼 15페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">16</span><span class="pg-tot">/ 26</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p1-16.jpg" alt="뮬 메뉴얼 16페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">17</span><span class="pg-tot">/ 26</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p1-17.jpg" alt="뮬 메뉴얼 17페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">18</span><span class="pg-tot">/ 26</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p1-18.jpg" alt="뮬 메뉴얼 18페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">19</span><span class="pg-tot">/ 26</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p1-19.jpg" alt="뮬 메뉴얼 19페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">20</span><span class="pg-tot">/ 26</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p1-20.jpg" alt="뮬 메뉴얼 20페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">21</span><span class="pg-tot">/ 26</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p1-21.jpg" alt="뮬 메뉴얼 21페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">22</span><span class="pg-tot">/ 26</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p1-22.jpg" alt="뮬 메뉴얼 22페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">23</span><span class="pg-tot">/ 26</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p1-23.jpg" alt="뮬 메뉴얼 23페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">24</span><span class="pg-tot">/ 26</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p1-24.jpg" alt="뮬 메뉴얼 24페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">25</span><span class="pg-tot">/ 26</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p1-25.jpg" alt="뮬 메뉴얼 25페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">26</span><span class="pg-tot">/ 26</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p1-26.jpg" alt="뮬 메뉴얼 26페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
-            <div class="divider"><span>추가 안내 사진</span></div>
             <figure class="shot">
               <span class="shot-frame">
                 <img src="pages/photo-mule.jpg" alt="MULE 사이트 게시글 2개로 6시간마다 최신 글 올리기 안내" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
-              <figcaption class="shot-cap">MULE 게시글 2개를 6시간마다 번갈아 최신 글로 올리는 방법입니다.</figcaption>
             </figure>
-            </div>
-            <div class="dl-group dl-group--foot">
-              <a class="dl dl--primary" href="files/1-mule-manual.pdf" download="MULE 메뉴얼.pdf">
-                <span class="dl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
-                <span class="dl-txt"><b>뮬 메뉴얼 PDF 다운로드</b><span>원본 파일 · 26페이지</span></span>
-                <span class="dl-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/></svg></span>
-              </a>
             </div>
           </div>
         </div>
@@ -565,64 +510,50 @@
         <summary class="acc-head">
           <span class="acc-num">02</span>
           <span class="acc-main">
-            <span class="acc-row"><span class="acc-title">홍보물 관리 및 상담방법</span><span class="acc-sub">PDF · 4페이지</span></span>
+            <span class="acc-title">홍보물 관리 및 상담방법</span>
           </span>
           <span class="acc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
         </summary>
         <div class="acc-panel">
           <div class="acc-panel-in">
             <div class="dl-group dl-group--top">
-              <a class="dl dl--primary" href="files/2-promotion-guide.pdf" download="SMC 홍보물 관리 및 상담 방법.pdf">
+              <a class="dl" href="files/2-promotion-guide.pdf" download="SMC 홍보물 관리 및 상담 방법.pdf">
                 <span class="dl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
-                <span class="dl-txt"><b>홍보물 관리 및 상담방법 PDF 다운로드</b><span>원본 파일 · 4페이지</span></span>
+                <span class="dl-txt"><b>PDF 다운로드</b></span>
                 <span class="dl-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/></svg></span>
               </a>
             </div>
             <div class="acc-body">
-            <div class="lead-row"><span class="lead-tag">PDF 원본</span><span class="lead-txt">뮬 홍보 방법, 최신글 올리는 방법, 스마트 플레이스 등록과 보증금 안내 방법을 정리한 자료입니다.</span></div>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">1</span><span class="pg-tot">/ 4</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p2-01.jpg" alt="홍보물 관리 및 상담방법 1페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">2</span><span class="pg-tot">/ 4</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p2-02.jpg" alt="홍보물 관리 및 상담방법 2페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">3</span><span class="pg-tot">/ 4</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p2-03.jpg" alt="홍보물 관리 및 상담방법 3페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">4</span><span class="pg-tot">/ 4</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p2-04.jpg" alt="홍보물 관리 및 상담방법 4페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
-            <div class="divider"><span>추가 안내 사진</span></div>
             <figure class="shot">
               <span class="shot-frame">
                 <img src="pages/photo-consult.jpg" alt="학생 상담 안내 안내문" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
-              <figcaption class="shot-cap">학생 상담 안내입니다. 방문 안내와 금액·공사 중 방문 안내까지 담겨 있습니다.</figcaption>
             </figure>
-            </div>
-            <div class="dl-group dl-group--foot">
-              <a class="dl dl--primary" href="files/2-promotion-guide.pdf" download="SMC 홍보물 관리 및 상담 방법.pdf">
-                <span class="dl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
-                <span class="dl-txt"><b>홍보물 관리 및 상담방법 PDF 다운로드</b><span>원본 파일 · 4페이지</span></span>
-                <span class="dl-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/></svg></span>
-              </a>
             </div>
           </div>
         </div>
@@ -631,273 +562,230 @@
         <summary class="acc-head">
           <span class="acc-num">03</span>
           <span class="acc-main">
-            <span class="acc-row"><span class="acc-title">스마트 플레이스 등록방법</span><span class="acc-sub">PDF · 35페이지</span></span>
+            <span class="acc-title">스마트 플레이스 등록방법</span>
           </span>
           <span class="acc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
         </summary>
         <div class="acc-panel">
           <div class="acc-panel-in">
             <div class="dl-group dl-group--top">
-              <a class="dl dl--primary" href="files/3-smartplace-guide.pdf" download="스마트플레이스&시간제 등록방법.pdf">
+              <a class="dl" href="files/3-smartplace-guide.pdf" download="스마트플레이스&시간제 등록방법.pdf">
                 <span class="dl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
-                <span class="dl-txt"><b>스마트 플레이스 등록방법 PDF 다운로드</b><span>원본 파일 · 35페이지</span></span>
+                <span class="dl-txt"><b>PDF 다운로드</b></span>
                 <span class="dl-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/></svg></span>
               </a>
             </div>
             <div class="acc-body">
-            <div class="lead-row"><span class="lead-tag">PDF 원본</span><span class="lead-txt">네이버 스마트 플레이스 등록과 시간제 예약 설정 방법을 화면 순서대로 담은 자료입니다.</span></div>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">1</span><span class="pg-tot">/ 35</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p3-01.jpg" alt="스마트 플레이스 등록방법 1페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">2</span><span class="pg-tot">/ 35</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p3-02.jpg" alt="스마트 플레이스 등록방법 2페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">3</span><span class="pg-tot">/ 35</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p3-03.jpg" alt="스마트 플레이스 등록방법 3페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">4</span><span class="pg-tot">/ 35</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p3-04.jpg" alt="스마트 플레이스 등록방법 4페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">5</span><span class="pg-tot">/ 35</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p3-05.jpg" alt="스마트 플레이스 등록방법 5페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">6</span><span class="pg-tot">/ 35</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p3-06.jpg" alt="스마트 플레이스 등록방법 6페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">7</span><span class="pg-tot">/ 35</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p3-07.jpg" alt="스마트 플레이스 등록방법 7페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">8</span><span class="pg-tot">/ 35</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p3-08.jpg" alt="스마트 플레이스 등록방법 8페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">9</span><span class="pg-tot">/ 35</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p3-09.jpg" alt="스마트 플레이스 등록방법 9페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">10</span><span class="pg-tot">/ 35</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p3-10.jpg" alt="스마트 플레이스 등록방법 10페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">11</span><span class="pg-tot">/ 35</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p3-11.jpg" alt="스마트 플레이스 등록방법 11페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">12</span><span class="pg-tot">/ 35</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p3-12.jpg" alt="스마트 플레이스 등록방법 12페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">13</span><span class="pg-tot">/ 35</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p3-13.jpg" alt="스마트 플레이스 등록방법 13페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">14</span><span class="pg-tot">/ 35</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p3-14.jpg" alt="스마트 플레이스 등록방법 14페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">15</span><span class="pg-tot">/ 35</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p3-15.jpg" alt="스마트 플레이스 등록방법 15페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">16</span><span class="pg-tot">/ 35</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p3-16.jpg" alt="스마트 플레이스 등록방법 16페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">17</span><span class="pg-tot">/ 35</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p3-17.jpg" alt="스마트 플레이스 등록방법 17페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">18</span><span class="pg-tot">/ 35</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p3-18.jpg" alt="스마트 플레이스 등록방법 18페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">19</span><span class="pg-tot">/ 35</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p3-19.jpg" alt="스마트 플레이스 등록방법 19페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">20</span><span class="pg-tot">/ 35</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p3-20.jpg" alt="스마트 플레이스 등록방법 20페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">21</span><span class="pg-tot">/ 35</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p3-21.jpg" alt="스마트 플레이스 등록방법 21페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">22</span><span class="pg-tot">/ 35</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p3-22.jpg" alt="스마트 플레이스 등록방법 22페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">23</span><span class="pg-tot">/ 35</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p3-23.jpg" alt="스마트 플레이스 등록방법 23페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">24</span><span class="pg-tot">/ 35</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p3-24.jpg" alt="스마트 플레이스 등록방법 24페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">25</span><span class="pg-tot">/ 35</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p3-25.jpg" alt="스마트 플레이스 등록방법 25페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">26</span><span class="pg-tot">/ 35</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p3-26.jpg" alt="스마트 플레이스 등록방법 26페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">27</span><span class="pg-tot">/ 35</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p3-27.jpg" alt="스마트 플레이스 등록방법 27페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">28</span><span class="pg-tot">/ 35</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p3-28.jpg" alt="스마트 플레이스 등록방법 28페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">29</span><span class="pg-tot">/ 35</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p3-29.jpg" alt="스마트 플레이스 등록방법 29페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">30</span><span class="pg-tot">/ 35</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p3-30.jpg" alt="스마트 플레이스 등록방법 30페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">31</span><span class="pg-tot">/ 35</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p3-31.jpg" alt="스마트 플레이스 등록방법 31페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">32</span><span class="pg-tot">/ 35</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p3-32.jpg" alt="스마트 플레이스 등록방법 32페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">33</span><span class="pg-tot">/ 35</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p3-33.jpg" alt="스마트 플레이스 등록방법 33페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">34</span><span class="pg-tot">/ 35</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p3-34.jpg" alt="스마트 플레이스 등록방법 34페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">35</span><span class="pg-tot">/ 35</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p3-35.jpg" alt="스마트 플레이스 등록방법 35페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
-            </div>
-            <div class="dl-group dl-group--foot">
-              <a class="dl dl--primary" href="files/3-smartplace-guide.pdf" download="스마트플레이스&시간제 등록방법.pdf">
-                <span class="dl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
-                <span class="dl-txt"><b>스마트 플레이스 등록방법 PDF 다운로드</b><span>원본 파일 · 35페이지</span></span>
-                <span class="dl-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/></svg></span>
-              </a>
             </div>
           </div>
         </div>
@@ -906,7 +794,7 @@
         <summary class="acc-head">
           <span class="acc-num">04</span>
           <span class="acc-main">
-            <span class="acc-row"><span class="acc-title">SMC 종이 계약서</span><span class="acc-sub">한글(HWP) · 5페이지</span></span>
+            <span class="acc-title">SMC 종이 계약서</span>
             <span class="acc-note">각 지점에 맞게 수정해서 쓰시면 됩니다.</span>
           </span>
           <span class="acc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
@@ -914,61 +802,48 @@
         <div class="acc-panel">
           <div class="acc-panel-in">
             <div class="dl-group dl-group--top">
-              <a class="dl dl--primary" href="files/4-smc-contract.hwp" download="SMC 연습실 종이 계약서.hwp">
+              <a class="dl" href="files/4-smc-contract.hwp" download="SMC 연습실 종이 계약서.hwp">
                 <span class="dl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
-                <span class="dl-txt"><b>SMC 종이 계약서 HWP 다운로드</b><span>원본 파일 · 한글 문서</span></span>
+                <span class="dl-txt"><b>HWP 다운로드</b></span>
                 <span class="dl-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/></svg></span>
               </a>
               <a class="dl" href="files/smc-contract-preview.pdf" download="SMC 연습실 종이 계약서(미리보기).pdf">
                 <span class="dl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
-                <span class="dl-txt"><b>PDF로 받기</b><span>원본을 PDF로 변환한 파일</span></span>
+                <span class="dl-txt"><b>PDF 다운로드</b></span>
                 <span class="dl-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/></svg></span>
               </a>
             </div>
             <div class="acc-body">
-            <div class="lead-row"><span class="lead-tag">한글 원본</span><span class="lead-txt">관리자용·이용자용 계약서, 개인정보 수집 및 활용 동의서, 기본규정, 사용규정까지 5페이지로 구성되어 있습니다.</span></div>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">1</span><span class="pg-tot">/ 5</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p4-01.jpg" alt="SMC 종이 계약서 1페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">2</span><span class="pg-tot">/ 5</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p4-02.jpg" alt="SMC 종이 계약서 2페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">3</span><span class="pg-tot">/ 5</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p4-03.jpg" alt="SMC 종이 계약서 3페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">4</span><span class="pg-tot">/ 5</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p4-04.jpg" alt="SMC 종이 계약서 4페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">5</span><span class="pg-tot">/ 5</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/p4-05.jpg" alt="SMC 종이 계약서 5페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
-            </div>
-            <div class="dl-group dl-group--foot">
-              <a class="dl dl--primary" href="files/4-smc-contract.hwp" download="SMC 연습실 종이 계약서.hwp">
-                <span class="dl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
-                <span class="dl-txt"><b>SMC 종이 계약서 HWP 다운로드</b><span>원본 파일 · 한글 문서</span></span>
-                <span class="dl-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/></svg></span>
-              </a>
             </div>
           </div>
         </div>
@@ -977,7 +852,7 @@
         <summary class="acc-head">
           <span class="acc-num">05</span>
           <span class="acc-main">
-            <span class="acc-row"><span class="acc-title">보증금 안내 문구</span><span class="acc-sub">한컴셀(CELL)</span></span>
+            <span class="acc-title">보증금 안내 문구</span>
             <span class="acc-note">각 지점에 맞게 수정해서 쓰시면 됩니다.</span>
           </span>
           <span class="acc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
@@ -985,20 +860,18 @@
         <div class="acc-panel">
           <div class="acc-panel-in">
             <div class="dl-group dl-group--top">
-              <a class="dl dl--primary" href="files/5-deposit-notice.cell" download="보증금 안내.cell">
+              <a class="dl" href="files/5-deposit-notice.cell" download="보증금 안내.cell">
                 <span class="dl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
-                <span class="dl-txt"><b>보증금 안내 원본 CELL 다운로드</b><span>원본 파일 · 한컴셀</span></span>
+                <span class="dl-txt"><b>CELL 다운로드</b></span>
                 <span class="dl-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/></svg></span>
               </a>
               <a class="dl" href="files/5-deposit-notice.xlsx" download="보증금 안내.xlsx">
                 <span class="dl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
-                <span class="dl-txt"><b>엑셀 파일(.xlsx)로 받기</b><span>같은 내용을 엑셀에서 열 수 있게 저장한 파일</span></span>
+                <span class="dl-txt"><b>엑셀 다운로드</b></span>
                 <span class="dl-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/></svg></span>
               </a>
             </div>
             <div class="acc-body">
-
-            <div class="lead-row"><span class="lead-tag">안내 문구</span><span class="lead-txt">학생에게 보증금을 안내할 때 보내는 문구입니다. 주황색 칸은 각 지점에 맞게 수정해서 쓰시면 됩니다.</span></div>
             <div class="cellwrap">
               <table class="cell">
                 <caption class="sr-only">SMC 보증금 안내 문구</caption>
@@ -1042,13 +915,6 @@
             <p class="cell-note">학생들에게 보증금 안내할때 보내주면 됩니다.</p>
 
             </div>
-            <div class="dl-group dl-group--foot">
-              <a class="dl dl--primary" href="files/5-deposit-notice.cell" download="보증금 안내.cell">
-                <span class="dl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
-                <span class="dl-txt"><b>보증금 안내 원본 CELL 다운로드</b><span>원본 파일 · 한컴셀</span></span>
-                <span class="dl-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/></svg></span>
-              </a>
-            </div>
           </div>
         </div>
       </details>
@@ -1056,26 +922,26 @@
         <summary class="acc-head">
           <span class="acc-num">06</span>
           <span class="acc-main">
-            <span class="acc-row"><span class="acc-title">학생 안내 사항</span><span class="acc-sub">이미지 2장 · PDF 묶음</span></span>
+            <span class="acc-title">학생 안내 사항</span>
           </span>
           <span class="acc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
         </summary>
         <div class="acc-panel">
           <div class="acc-panel-in">
             <div class="dl-group dl-group--top">
-              <a class="dl dl--primary" href="files/6-student-guide.pdf" download="SMC 학생 안내 사항.pdf">
+              <a class="dl" href="files/6-student-guide.pdf" download="SMC 학생 안내 사항.pdf">
                 <span class="dl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
-                <span class="dl-txt"><b>학생 안내 사항 두 장 묶음 PDF 다운로드</b><span>두 장을 한 파일로 저장</span></span>
+                <span class="dl-txt"><b>PDF 다운로드</b></span>
                 <span class="dl-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/></svg></span>
               </a>
               <a class="dl" href="files/6-student-guide-1.jpg" download="SMC 개인실 규정 안내 1.jpg">
-                <span class="dl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
-                <span class="dl-txt"><b>1번째 이미지 저장</b><span>개인실 규정 안내</span></span>
+                <span class="dl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.6" cy="10.2" r="1.5"/><path d="M20.5 15.4l-4.7-3.9-5.6 5"/></svg></span>
+                <span class="dl-txt"><b>이미지 1 저장</b></span>
                 <span class="dl-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/></svg></span>
               </a>
               <a class="dl" href="files/6-student-guide-2.jpg" download="SMC 개인실 규정 안내 2.jpg">
-                <span class="dl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
-                <span class="dl-txt"><b>2번째 이미지 저장</b><span>개인실 규정 안내</span></span>
+                <span class="dl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.6" cy="10.2" r="1.5"/><path d="M20.5 15.4l-4.7-3.9-5.6 5"/></svg></span>
+                <span class="dl-txt"><b>이미지 2 저장</b></span>
                 <span class="dl-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/></svg></span>
               </a>
             </div>
@@ -1085,14 +951,12 @@
                 <img src="pages/photo-student-1.jpg" alt="SMC 개인실 규정 안내 1 - 12가지 규정과 소음 기준" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
-              <figcaption class="shot-cap">개인실 규정 안내 1 — 12가지 규정과 소음 기준표입니다.</figcaption>
             </figure>
             <figure class="shot">
               <span class="shot-frame">
                 <img src="pages/photo-student-2.jpg" alt="SMC 개인실 규정 안내 2 - 바닥난방, 방음문, 공유기, 도어락, 퇴실" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
-              <figcaption class="shot-cap">개인실 규정 안내 2 — 바닥난방·방음문·공유기·도어락 등록·퇴실 안내입니다.</figcaption>
             </figure>
             </div>
           </div>
@@ -1102,7 +966,6 @@
 
     <section class="home" id="homepage">
       <div class="home-head">
-        <p class="home-eyebrow">HOMEPAGE MANUAL</p>
         <h2 class="home-title">SMC 홈페이지 사용방법</h2>
       </div>
       <a class="home-link" href="https://smcstudio2407.webmaker21.kr/index.php?intro=y" target="_blank" rel="noopener noreferrer">
@@ -1113,91 +976,103 @@
         </span>
         <span class="home-link-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></span>
       </a>
-      <p class="home-note">새 창에서 열립니다.</p>
 
       <div class="acc-list acc-list--home">
+      <details class="acc acc--home acc--owner" id="home-owner" data-acc>
+        <summary class="acc-head">
+          <span class="acc-num">안내</span>
+          <span class="acc-main">
+            <span class="acc-title">점주 로그인 방법</span>
+            <span class="acc-note">아이디와 비밀번호는 추후 부여 예정입니다.</span>
+          </span>
+          <span class="acc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </summary>
+        <div class="acc-panel">
+          <div class="acc-panel-in">
+            <div class="acc-body">
+            <div class="owner-tip"><span class="owner-tip-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.4"/><path d="M12 7.9h.01"/></svg></span><span class="owner-tip-txt">아이디와 비밀번호는 추후 부여해 드릴 예정이니 잠시만 기다려 주세요.</span></div>
+            <figure class="shot">
+              <span class="shot-frame">
+                <img src="pages/owner-login-1.jpg" alt="SMC 홈페이지 메뉴의 점주 로그인 버튼" loading="lazy" decoding="async" />
+                <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
+              </span>
+            </figure>
+            <figure class="shot">
+              <span class="shot-frame">
+                <img src="pages/owner-login-2.jpg" alt="점주 회원 로그인 화면" loading="lazy" decoding="async" />
+                <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
+              </span>
+            </figure>
+            </div>
+          </div>
+        </div>
+      </details>
       <details class="acc acc--home" id="home-1" data-acc>
         <summary class="acc-head">
           <span class="acc-num">1</span>
           <span class="acc-main">
-            <span class="acc-row"><span class="acc-title">쏘다 가입매뉴얼</span><span class="acc-sub">PDF · 8페이지</span></span>
+            <span class="acc-title">쏘다 가입매뉴얼</span>
           </span>
           <span class="acc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
         </summary>
         <div class="acc-panel">
           <div class="acc-panel-in">
             <div class="dl-group dl-group--top">
-              <a class="dl dl--primary" href="files/7-1-soda-signup.pdf" download="쏘다 가입매뉴얼.pdf">
+              <a class="dl" href="files/7-1-soda-signup.pdf" download="쏘다 가입매뉴얼.pdf">
                 <span class="dl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
-                <span class="dl-txt"><b>쏘다 가입매뉴얼 PDF 다운로드</b><span>원본 파일 · 8페이지</span></span>
+                <span class="dl-txt"><b>PDF 다운로드</b></span>
                 <span class="dl-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/></svg></span>
               </a>
             </div>
             <div class="acc-body">
-            <div class="lead-row"><span class="lead-tag">PDF 원본</span><span class="lead-txt">쏘다에 가입하는 순서를 화면별로 정리한 매뉴얼입니다.</span></div>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">1</span><span class="pg-tot">/ 8</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/s1-01.jpg" alt="쏘다 가입매뉴얼 1페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">2</span><span class="pg-tot">/ 8</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/s1-02.jpg" alt="쏘다 가입매뉴얼 2페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">3</span><span class="pg-tot">/ 8</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/s1-03.jpg" alt="쏘다 가입매뉴얼 3페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">4</span><span class="pg-tot">/ 8</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/s1-04.jpg" alt="쏘다 가입매뉴얼 4페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">5</span><span class="pg-tot">/ 8</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/s1-05.jpg" alt="쏘다 가입매뉴얼 5페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">6</span><span class="pg-tot">/ 8</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/s1-06.jpg" alt="쏘다 가입매뉴얼 6페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">7</span><span class="pg-tot">/ 8</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/s1-07.jpg" alt="쏘다 가입매뉴얼 7페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">8</span><span class="pg-tot">/ 8</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/s1-08.jpg" alt="쏘다 가입매뉴얼 8페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
-            </div>
-            <div class="dl-group dl-group--foot">
-              <a class="dl dl--primary" href="files/7-1-soda-signup.pdf" download="쏘다 가입매뉴얼.pdf">
-                <span class="dl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
-                <span class="dl-txt"><b>쏘다 가입매뉴얼 PDF 다운로드</b><span>원본 파일 · 8페이지</span></span>
-                <span class="dl-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/></svg></span>
-              </a>
             </div>
           </div>
         </div>
@@ -1206,35 +1081,26 @@
         <summary class="acc-head">
           <span class="acc-num">2</span>
           <span class="acc-main">
-            <span class="acc-row"><span class="acc-title">진행 방법 안내</span><span class="acc-sub">이미지 · 1장</span></span>
+            <span class="acc-title">진행 방법 안내</span>
           </span>
           <span class="acc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
         </summary>
         <div class="acc-panel">
           <div class="acc-panel-in">
             <div class="dl-group dl-group--top">
-              <a class="dl dl--primary" href="files/7-2-progress-guide.jpg" download="진행 방법 안내.jpg">
-                <span class="dl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
-                <span class="dl-txt"><b>진행 방법 안내 이미지 다운로드</b><span>이미지 파일 · 1장</span></span>
+              <a class="dl" href="files/7-2-progress-guide.jpg" download="진행 방법 안내.jpg">
+                <span class="dl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.6" cy="10.2" r="1.5"/><path d="M20.5 15.4l-4.7-3.9-5.6 5"/></svg></span>
+                <span class="dl-txt"><b>이미지 저장</b></span>
                 <span class="dl-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/></svg></span>
               </a>
             </div>
             <div class="acc-body">
-            <div class="lead-row"><span class="lead-tag">이미지</span><span class="lead-txt">쏘다 가입 뒤 진행 순서와 꼭 확인할 내용을 정리한 안내 이미지입니다.</span></div>
             <figure class="shot">
               <span class="shot-frame">
                 <img src="pages/photo-progress.jpg" alt="진행 방법 안내 - 쏘다 가입 후 1만원 충전, 아래 정보 발송 안내" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
-              <figcaption class="shot-cap">진행 방법 안내입니다. 이미지를 누르면 크게 볼 수 있습니다.</figcaption>
             </figure>
-            </div>
-            <div class="dl-group dl-group--foot">
-              <a class="dl dl--primary" href="files/7-2-progress-guide.jpg" download="진행 방법 안내.jpg">
-                <span class="dl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
-                <span class="dl-txt"><b>진행 방법 안내 이미지 다운로드</b><span>이미지 파일 · 1장</span></span>
-                <span class="dl-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/></svg></span>
-              </a>
             </div>
           </div>
         </div>
@@ -1243,70 +1109,56 @@
         <summary class="acc-head">
           <span class="acc-num">3</span>
           <span class="acc-main">
-            <span class="acc-row"><span class="acc-title">신규사용자 확정 및 전자계약서 발송매뉴얼</span><span class="acc-sub">PDF · 6페이지</span></span>
+            <span class="acc-title">신규사용자 확정 및 전자계약서 발송매뉴얼</span>
           </span>
           <span class="acc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
         </summary>
         <div class="acc-panel">
           <div class="acc-panel-in">
             <div class="dl-group dl-group--top">
-              <a class="dl dl--primary" href="files/7-3-new-user-contract.pdf" download="신규사용자 확정 및 전자계약서 발송매뉴얼.pdf">
+              <a class="dl" href="files/7-3-new-user-contract.pdf" download="신규사용자 확정 및 전자계약서 발송매뉴얼.pdf">
                 <span class="dl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
-                <span class="dl-txt"><b>신규사용자 확정·전자계약서 발송매뉴얼 PDF 다운로드</b><span>원본 파일 · 6페이지</span></span>
+                <span class="dl-txt"><b>PDF 다운로드</b></span>
                 <span class="dl-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/></svg></span>
               </a>
             </div>
             <div class="acc-body">
-            <div class="lead-row"><span class="lead-tag">PDF 원본</span><span class="lead-txt">신규 사용자를 확정하고 전자계약서를 발송하는 방법을 담은 매뉴얼입니다.</span></div>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">1</span><span class="pg-tot">/ 6</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/s3-01.jpg" alt="신규사용자 확정 및 전자계약서 발송매뉴얼 1페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">2</span><span class="pg-tot">/ 6</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/s3-02.jpg" alt="신규사용자 확정 및 전자계약서 발송매뉴얼 2페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">3</span><span class="pg-tot">/ 6</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/s3-03.jpg" alt="신규사용자 확정 및 전자계약서 발송매뉴얼 3페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">4</span><span class="pg-tot">/ 6</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/s3-04.jpg" alt="신규사용자 확정 및 전자계약서 발송매뉴얼 4페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">5</span><span class="pg-tot">/ 6</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/s3-05.jpg" alt="신규사용자 확정 및 전자계약서 발송매뉴얼 5페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">6</span><span class="pg-tot">/ 6</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/s3-06.jpg" alt="신규사용자 확정 및 전자계약서 발송매뉴얼 6페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
-            </div>
-            <div class="dl-group dl-group--foot">
-              <a class="dl dl--primary" href="files/7-3-new-user-contract.pdf" download="신규사용자 확정 및 전자계약서 발송매뉴얼.pdf">
-                <span class="dl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
-                <span class="dl-txt"><b>신규사용자 확정·전자계약서 발송매뉴얼 PDF 다운로드</b><span>원본 파일 · 6페이지</span></span>
-                <span class="dl-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/></svg></span>
-              </a>
             </div>
           </div>
         </div>
@@ -1315,42 +1167,32 @@
         <summary class="acc-head">
           <span class="acc-num">4</span>
           <span class="acc-main">
-            <span class="acc-row"><span class="acc-title">사용자조기퇴실 or 사용자삭제 룸공실변경매뉴얼</span><span class="acc-sub">PDF · 2페이지</span></span>
+            <span class="acc-title">사용자조기퇴실 or 사용자삭제 룸공실변경매뉴얼</span>
           </span>
           <span class="acc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
         </summary>
         <div class="acc-panel">
           <div class="acc-panel-in">
             <div class="dl-group dl-group--top">
-              <a class="dl dl--primary" href="files/7-4-early-exit.pdf" download="사용자조기퇴실or사용자삭제 룸공실변경매뉴얼.pdf">
+              <a class="dl" href="files/7-4-early-exit.pdf" download="사용자조기퇴실or사용자삭제 룸공실변경매뉴얼.pdf">
                 <span class="dl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
-                <span class="dl-txt"><b>사용자조기퇴실·사용자삭제 룸공실변경 매뉴얼 PDF 다운로드</b><span>원본 파일 · 2페이지</span></span>
+                <span class="dl-txt"><b>PDF 다운로드</b></span>
                 <span class="dl-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/></svg></span>
               </a>
             </div>
             <div class="acc-body">
-            <div class="lead-row"><span class="lead-tag">PDF 원본</span><span class="lead-txt">사용자가 조기에 퇴실하거나 삭제할 때 방을 공실로 바꾸는 방법을 담은 매뉴얼입니다.</span></div>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">1</span><span class="pg-tot">/ 2</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/s4-01.jpg" alt="사용자조기퇴실 or 사용자삭제 룸공실변경매뉴얼 1페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">2</span><span class="pg-tot">/ 2</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/s4-02.jpg" alt="사용자조기퇴실 or 사용자삭제 룸공실변경매뉴얼 2페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
-            </div>
-            <div class="dl-group dl-group--foot">
-              <a class="dl dl--primary" href="files/7-4-early-exit.pdf" download="사용자조기퇴실or사용자삭제 룸공실변경매뉴얼.pdf">
-                <span class="dl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
-                <span class="dl-txt"><b>사용자조기퇴실·사용자삭제 룸공실변경 매뉴얼 PDF 다운로드</b><span>원본 파일 · 2페이지</span></span>
-                <span class="dl-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/></svg></span>
-              </a>
             </div>
           </div>
         </div>
@@ -1359,56 +1201,44 @@
         <summary class="acc-head">
           <span class="acc-num">5</span>
           <span class="acc-main">
-            <span class="acc-row"><span class="acc-title">연습실사용자 전체문자 발신매뉴얼</span><span class="acc-sub">PDF · 4페이지</span></span>
+            <span class="acc-title">연습실사용자 전체문자 발신매뉴얼</span>
           </span>
           <span class="acc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
         </summary>
         <div class="acc-panel">
           <div class="acc-panel-in">
             <div class="dl-group dl-group--top">
-              <a class="dl dl--primary" href="files/7-5-sms-all.pdf" download="연습실사용자 전체문자 발신매뉴얼.pdf">
+              <a class="dl" href="files/7-5-sms-all.pdf" download="연습실사용자 전체문자 발신매뉴얼.pdf">
                 <span class="dl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
-                <span class="dl-txt"><b>연습실사용자 전체문자 발신매뉴얼 PDF 다운로드</b><span>원본 파일 · 4페이지</span></span>
+                <span class="dl-txt"><b>PDF 다운로드</b></span>
                 <span class="dl-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/></svg></span>
               </a>
             </div>
             <div class="acc-body">
-            <div class="lead-row"><span class="lead-tag">PDF 원본</span><span class="lead-txt">연습실 사용자 전체에게 문자를 보내는 방법을 담은 매뉴얼입니다.</span></div>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">1</span><span class="pg-tot">/ 4</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/s5-01.jpg" alt="연습실사용자 전체문자 발신매뉴얼 1페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">2</span><span class="pg-tot">/ 4</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/s5-02.jpg" alt="연습실사용자 전체문자 발신매뉴얼 2페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">3</span><span class="pg-tot">/ 4</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/s5-03.jpg" alt="연습실사용자 전체문자 발신매뉴얼 3페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">4</span><span class="pg-tot">/ 4</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/s5-04.jpg" alt="연습실사용자 전체문자 발신매뉴얼 4페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
-            </div>
-            <div class="dl-group dl-group--foot">
-              <a class="dl dl--primary" href="files/7-5-sms-all.pdf" download="연습실사용자 전체문자 발신매뉴얼.pdf">
-                <span class="dl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
-                <span class="dl-txt"><b>연습실사용자 전체문자 발신매뉴얼 PDF 다운로드</b><span>원본 파일 · 4페이지</span></span>
-                <span class="dl-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/></svg></span>
-              </a>
             </div>
           </div>
         </div>
@@ -1417,77 +1247,62 @@
         <summary class="acc-head">
           <span class="acc-num">6</span>
           <span class="acc-main">
-            <span class="acc-row"><span class="acc-title">기존연습실사용자 등록매뉴얼</span><span class="acc-sub">PDF · 7페이지</span></span>
+            <span class="acc-title">기존연습실사용자 등록매뉴얼</span>
           </span>
           <span class="acc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
         </summary>
         <div class="acc-panel">
           <div class="acc-panel-in">
             <div class="dl-group dl-group--top">
-              <a class="dl dl--primary" href="files/7-6-existing-user.pdf" download="기존연습실사용자 등록매뉴얼.pdf">
+              <a class="dl" href="files/7-6-existing-user.pdf" download="기존연습실사용자 등록매뉴얼.pdf">
                 <span class="dl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
-                <span class="dl-txt"><b>기존연습실사용자 등록매뉴얼 PDF 다운로드</b><span>원본 파일 · 7페이지</span></span>
+                <span class="dl-txt"><b>PDF 다운로드</b></span>
                 <span class="dl-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/></svg></span>
               </a>
             </div>
             <div class="acc-body">
-            <div class="lead-row"><span class="lead-tag">PDF 원본</span><span class="lead-txt">이미 연습실을 쓰고 있는 사용자를 등록하는 방법을 담은 매뉴얼입니다.</span></div>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">1</span><span class="pg-tot">/ 7</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/s6-01.jpg" alt="기존연습실사용자 등록매뉴얼 1페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">2</span><span class="pg-tot">/ 7</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/s6-02.jpg" alt="기존연습실사용자 등록매뉴얼 2페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">3</span><span class="pg-tot">/ 7</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/s6-03.jpg" alt="기존연습실사용자 등록매뉴얼 3페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">4</span><span class="pg-tot">/ 7</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/s6-04.jpg" alt="기존연습실사용자 등록매뉴얼 4페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">5</span><span class="pg-tot">/ 7</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/s6-05.jpg" alt="기존연습실사용자 등록매뉴얼 5페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">6</span><span class="pg-tot">/ 7</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/s6-06.jpg" alt="기존연습실사용자 등록매뉴얼 6페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">7</span><span class="pg-tot">/ 7</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/s6-07.jpg" alt="기존연습실사용자 등록매뉴얼 7페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
-            </div>
-            <div class="dl-group dl-group--foot">
-              <a class="dl dl--primary" href="files/7-6-existing-user.pdf" download="기존연습실사용자 등록매뉴얼.pdf">
-                <span class="dl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
-                <span class="dl-txt"><b>기존연습실사용자 등록매뉴얼 PDF 다운로드</b><span>원본 파일 · 7페이지</span></span>
-                <span class="dl-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/></svg></span>
-              </a>
             </div>
           </div>
         </div>
@@ -1496,42 +1311,32 @@
         <summary class="acc-head">
           <span class="acc-num">7</span>
           <span class="acc-main">
-            <span class="acc-row"><span class="acc-title">지점 수정 매뉴얼</span><span class="acc-sub">PDF · 2페이지</span></span>
+            <span class="acc-title">지점 수정 매뉴얼</span>
           </span>
           <span class="acc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
         </summary>
         <div class="acc-panel">
           <div class="acc-panel-in">
             <div class="dl-group dl-group--top">
-              <a class="dl dl--primary" href="files/7-7-branch-edit.pdf" download="지점 수정 매뉴얼.pdf">
+              <a class="dl" href="files/7-7-branch-edit.pdf" download="지점 수정 매뉴얼.pdf">
                 <span class="dl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
-                <span class="dl-txt"><b>지점 수정 매뉴얼 PDF 다운로드</b><span>원본 파일 · 2페이지</span></span>
+                <span class="dl-txt"><b>PDF 다운로드</b></span>
                 <span class="dl-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/></svg></span>
               </a>
             </div>
             <div class="acc-body">
-            <div class="lead-row"><span class="lead-tag">PDF 원본</span><span class="lead-txt">홈페이지에 등록한 지점 정보를 수정하는 방법을 담은 매뉴얼입니다.</span></div>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">1</span><span class="pg-tot">/ 2</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/s7-01.jpg" alt="지점 수정 매뉴얼 1페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">2</span><span class="pg-tot">/ 2</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/s7-02.jpg" alt="지점 수정 매뉴얼 2페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
-            </div>
-            <div class="dl-group dl-group--foot">
-              <a class="dl dl--primary" href="files/7-7-branch-edit.pdf" download="지점 수정 매뉴얼.pdf">
-                <span class="dl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
-                <span class="dl-txt"><b>지점 수정 매뉴얼 PDF 다운로드</b><span>원본 파일 · 2페이지</span></span>
-                <span class="dl-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/></svg></span>
-              </a>
             </div>
           </div>
         </div>
@@ -1540,49 +1345,38 @@
         <summary class="acc-head">
           <span class="acc-num">8</span>
           <span class="acc-main">
-            <span class="acc-row"><span class="acc-title">지점개인실 수정 매뉴얼</span><span class="acc-sub">PDF · 3페이지</span></span>
+            <span class="acc-title">지점개인실 수정 매뉴얼</span>
           </span>
           <span class="acc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
         </summary>
         <div class="acc-panel">
           <div class="acc-panel-in">
             <div class="dl-group dl-group--top">
-              <a class="dl dl--primary" href="files/7-8-room-edit.pdf" download="지점개인실 수정 매뉴얼.pdf">
+              <a class="dl" href="files/7-8-room-edit.pdf" download="지점개인실 수정 매뉴얼.pdf">
                 <span class="dl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
-                <span class="dl-txt"><b>지점개인실 수정 매뉴얼 PDF 다운로드</b><span>원본 파일 · 3페이지</span></span>
+                <span class="dl-txt"><b>PDF 다운로드</b></span>
                 <span class="dl-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/></svg></span>
               </a>
             </div>
             <div class="acc-body">
-            <div class="lead-row"><span class="lead-tag">PDF 원본</span><span class="lead-txt">지점의 개인실 정보를 수정하는 방법을 담은 매뉴얼입니다.</span></div>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">1</span><span class="pg-tot">/ 3</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/s8-01.jpg" alt="지점개인실 수정 매뉴얼 1페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">2</span><span class="pg-tot">/ 3</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/s8-02.jpg" alt="지점개인실 수정 매뉴얼 2페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
             <figure class="pg">
-              <figcaption class="pg-cap"><span class="pg-no">3</span><span class="pg-tot">/ 3</span></figcaption>
               <span class="shot-frame">
                 <img src="pages/s8-03.jpg" alt="지점개인실 수정 매뉴얼 3페이지" loading="lazy" decoding="async" />
                 <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
               </span>
             </figure>
-            </div>
-            <div class="dl-group dl-group--foot">
-              <a class="dl dl--primary" href="files/7-8-room-edit.pdf" download="지점개인실 수정 매뉴얼.pdf">
-                <span class="dl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
-                <span class="dl-txt"><b>지점개인실 수정 매뉴얼 PDF 다운로드</b><span>원본 파일 · 3페이지</span></span>
-                <span class="dl-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/></svg></span>
-              </a>
             </div>
           </div>
         </div>
