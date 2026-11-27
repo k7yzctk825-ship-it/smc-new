@@ -293,6 +293,14 @@
   .acc-list .acc-num{width:24px;height:24px;border-radius:7px;}
   .acc-list .acc--owner .acc-num{width:auto;min-width:24px;padding:0 7px;}
 
+  /* ---------- 항목 상단 강조 안내 (전자계약서) ---------- */
+  .acc-alert{display:flex;align-items:flex-start;gap:8px;margin:0 13px 10px;padding:10px 11px 11px;border-radius:10px;
+    background:linear-gradient(180deg,#fff7f5,#fdeeeb);border:1px solid #efc3bb;
+    color:#9d2a1d;font-size:12.8px;font-weight:800;line-height:1.55;letter-spacing:-0.01em;}
+  .acc-alert-ic{display:flex;flex:0 0 auto;margin-top:1px;color:#c0392b;}
+  .acc-alert-ic svg{width:15px;height:15px;}
+  .acc-alert-txt{flex:1;min-width:0;white-space:pre-line;}
+
   /* ===== 세로 길이 압축 (모바일) ===== */
   @media (max-width:560px){
     .hero{padding:15px 0 17px;}
@@ -311,6 +319,7 @@
     .acc-list .acc-body{padding:0 10px 11px;}
     .acc-list .dl-group--top{padding:0 10px 10px;}
     .acc-list .dl-group--foot{padding:0 10px 11px;}
+    .acc-list .acc-alert{margin:0 10px 9px;padding:9px 10px 10px;font-size:12.2px;line-height:1.5;}
     .acc-title{font-size:13.6px;line-height:1.32;}
     .acc-note{font-size:10px;margin-top:1px;}
 
@@ -1163,6 +1172,14 @@
         </summary>
         <div class="acc-panel">
           <div class="acc-panel-in">
+            <div class="acc-alert">
+              <span class="acc-alert-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L2.6 17.2a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9.2v4.1"/><path d="M12 16.7h.01"/></svg></span>
+              <span class="acc-alert-txt">전자계약서는 재발송 및 다운로드 불가능합니다.
+다시 발송하고 싶으시면 해당 학생 퇴실처리하시고
+다시 처음부터 순서대로 하셔서 발급 하셔야합니다.
+다운로드 불가능하기때문에 
+필요한 경우 캡쳐해서 사용하세요.</span>
+            </div>
             <div class="dl-group dl-group--top">
               <a class="dl" href="files/7-3-new-user-contract.pdf" download="신규사용자 확정 및 전자계약서 발송매뉴얼.pdf">
                 <span class="dl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
