@@ -28,7 +28,7 @@
   .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
 
   /* ---------- hero ---------- */
-  .hero{position:relative;color:#fff;padding:54px 0 74px;overflow:hidden;
+  .hero{position:relative;color:#fff;padding:26px 0 30px;overflow:hidden;
     background:radial-gradient(120% 90% at 86% -10%,rgba(70,120,190,.42) 0%,rgba(70,120,190,0) 62%),
                linear-gradient(158deg,#1b3f70 0%,var(--navy-2) 46%,var(--navy) 100%);}
   .hero::after{content:"";position:absolute;inset:0;pointer-events:none;
@@ -37,32 +37,16 @@
     mask-image:radial-gradient(80% 70% at 50% 20%,#000 30%,transparent 100%);
     -webkit-mask-image:radial-gradient(80% 70% at 50% 20%,#000 30%,transparent 100%);}
   .hero .wrap{position:relative;z-index:1;}
-  h1{margin:0 0 20px;font-size:clamp(25px,6vw,36px);line-height:1.3;letter-spacing:-0.04em;font-weight:800;color:#fff;}
-  .hero-badge{display:inline-flex;align-items:center;gap:8px;margin:0 0 20px;padding:9px 15px;
+  h1{margin:0 0 10px;font-size:clamp(21px,5vw,29px);line-height:1.28;letter-spacing:-0.04em;font-weight:800;color:#fff;}
+  .hero-badge{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;padding:6px 12px;
     border-radius:999px;border:1px solid rgba(220,187,109,.55);background:rgba(201,164,84,.14);
-    color:#f6e8c7;font-size:13px;font-weight:700;letter-spacing:-0.01em;white-space:nowrap;}
+    color:#f6e8c7;font-size:11.5px;font-weight:700;letter-spacing:-0.01em;white-space:nowrap;}
   .hero-badge-ic{display:flex;color:var(--gold-2);}
-  .hero-badge-ic svg{width:15px;height:15px;}
-  .hero-lead{margin:0;font-size:clamp(14.5px,3.3vw,16.5px);color:rgba(255,255,255,.9);font-weight:600;line-height:1.6;}
-
-  /* ---------- chips ---------- */
-  .chips{display:flex;gap:8px;margin:-34px 0 24px;padding:0 0 6px;overflow-x:auto;-webkit-overflow-scrolling:touch;
-    scrollbar-width:none;position:relative;z-index:2;}
-  .chips::-webkit-scrollbar{display:none;}
-  @media (max-width:560px){
-    .chips{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent 100%);
-      mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent 100%);}
-  }
-  .chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;padding:9px 14px 9px 11px;
-    background:#fff;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;
-    font-size:12.8px;font-weight:700;letter-spacing:-0.02em;box-shadow:0 4px 14px rgba(17,38,68,.07);
-    transition:border-color .16s ease,transform .16s ease,box-shadow .16s ease;}
-  .chip:hover,.chip:focus-visible{border-color:#b9c8dc;transform:translateY(-1px);box-shadow:0 8px 18px rgba(17,38,68,.1);}
-  .chip-no{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 5px;
-    border-radius:6px;background:#eef2f8;color:var(--navy-3);font-size:11px;font-weight:800;}
+  .hero-badge-ic svg{width:13px;height:13px;}
+  .hero-lead{margin:0;font-size:clamp(13px,3.1vw,15px);color:rgba(255,255,255,.9);font-weight:600;line-height:1.55;}
 
   /* ---------- 사장님 안내사항 (dark slate + gold) ---------- */
-  .boss{display:block;position:relative;margin:0 0 30px;padding:16px;border-radius:18px;
+  .boss{display:block;position:relative;margin:0 0 14px;padding:10px 12px;border-radius:15px;
     background-color:#151e29;
     background-image:radial-gradient(320px 260px at 100% 0%,rgba(201,164,84,.30),rgba(201,164,84,0) 72%),
                      linear-gradient(168deg,#3d5375 0px,#28384c 220px,#151e29 100%);
@@ -74,50 +58,52 @@
   .boss-top{display:flex;align-items:center;gap:10px;}
   .boss-badge{display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;
     background:linear-gradient(180deg,var(--gold-2),var(--gold));color:#1b2230;
-    font-size:10.5px;font-weight:800;letter-spacing:.14em;padding:5px 12px;border-radius:6px;
+    font-size:9.5px;font-weight:800;letter-spacing:.14em;padding:3px 9px;border-radius:5px;
     box-shadow:0 3px 12px rgba(0,0,0,.4);}
   .boss-line{flex:1;height:1px;background:linear-gradient(90deg,rgba(201,164,84,.6),rgba(201,164,84,0));}
-  .boss-btn{width:100%;display:flex;align-items:center;gap:12px;padding:13px 2px 9px;color:#fff;}
-  .boss-title{flex:1;font-size:19px;font-weight:800;letter-spacing:-0.03em;color:#fff;line-height:1.35;}
-  .boss-title small{display:block;font-size:11.5px;font-weight:600;letter-spacing:.01em;color:rgba(255,255,255,.5);margin-top:4px;}
-  .boss-chev{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:31px;height:31px;border-radius:50%;
+  .boss-btn{width:100%;display:flex;align-items:center;gap:10px;padding:7px 2px 3px;color:#fff;}
+  .boss-title{flex:1;font-size:16.5px;font-weight:800;letter-spacing:-0.03em;color:#fff;line-height:1.3;}
+  .boss-title small{display:block;font-size:10.5px;font-weight:600;letter-spacing:.01em;color:rgba(255,255,255,.5);margin-top:1px;}
+  .boss-chev{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;
     border:1px solid rgba(201,164,84,.55);color:var(--gold-2);
     transition:transform .28s cubic-bezier(.4,0,.2,1),background .2s ease;}
-  .boss-chev svg{width:16px;height:16px;}
+  .boss-chev svg{width:14px;height:14px;}
   .boss[open] .boss-chev{transform:rotate(180deg);background:rgba(201,164,84,.16);}
   .boss-panel{display:block;}
   .boss-inner{overflow:hidden;}
-  .boss-body{background:#fff;border-radius:12px;padding:11px;margin-top:6px;border:1px solid rgba(201,164,84,.35);}
+  .boss-body{background:#fff;border-radius:10px;padding:8px;margin-top:4px;border:1px solid rgba(201,164,84,.35);}
   .boss-body .shot{padding:0;}
   .boss-body .shot img{border-color:#e7e3d8;}
 
   /* ---------- section head ---------- */
-  .sec-head{display:flex;align-items:center;gap:10px;margin:6px 0 14px;}
+  .sec-head{display:flex;align-items:center;gap:10px;margin:2px 0 8px;}
   .sec-head .rule{flex:1;height:1px;background:var(--line-2);}
   .sec-head .label{font-size:11.5px;font-weight:800;letter-spacing:.14em;color:var(--navy-3);text-transform:uppercase;white-space:nowrap;}
 
   /* ---------- accordion ---------- */
-  .acc-list{display:flex;flex-direction:column;gap:10px;}
-  .acc{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  .acc-list{display:flex;flex-direction:column;gap:6px;}
+  .acc{display:block;background:#fff;border:1px solid var(--line);border-radius:11px;overflow:hidden;
     scroll-margin-top:20px;
     transition:border-color .2s ease,box-shadow .2s ease;}
   .acc:hover{border-color:var(--line-2);}
   .acc[open]{border-color:#b9c8dc;box-shadow:0 8px 26px rgba(17,38,68,.10);}
-  .acc-head{display:flex;align-items:center;gap:12px;padding:17px 16px;cursor:pointer;list-style:none;
+  .acc-head{display:flex;align-items:center;gap:9px;padding:7px 11px;cursor:pointer;list-style:none;
     -webkit-tap-highlight-color:transparent;}
   .acc-head::-webkit-details-marker,.acc-head::marker{display:none;content:'';}
-  .acc-head:focus-visible{outline:2px solid var(--navy-3);outline-offset:-2px;border-radius:14px;}
-  .acc-num{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;
-    background:#eef2f8;color:var(--navy-3);font-size:12.5px;font-weight:800;
+  .acc-head:focus-visible{outline:2px solid var(--navy-3);outline-offset:-2px;border-radius:11px;}
+  .acc-num{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;
+    background:#eef2f8;color:var(--navy-3);font-size:10.5px;font-weight:800;
     transition:background .2s ease,color .2s ease;}
   .acc[open] .acc-num{background:var(--navy);color:#fff;}
-  .acc-title-wrap{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;}
-  .acc-title{font-size:16px;font-weight:700;letter-spacing:-0.02em;color:var(--ink);line-height:1.4;}
-  .acc-sub{font-size:11.5px;font-weight:600;color:#8593a8;letter-spacing:0;}
-  .acc-note{font-size:11.5px;font-weight:700;color:#96772f;letter-spacing:-0.01em;}
+  .acc-main{flex:1;min-width:0;display:flex;flex-direction:column;}
+  .acc-row{display:flex;flex-wrap:wrap;align-items:center;gap:3px 7px;min-width:0;}
+  .acc-title{font-size:14.2px;font-weight:700;letter-spacing:-0.02em;color:var(--ink);line-height:1.35;}
+  .acc-sub{flex:0 0 auto;margin-left:auto;font-size:9.5px;font-weight:700;color:#8593a8;letter-spacing:-0.01em;
+    padding:2px 5px;border-radius:4px;background:#f2f5f9;border:1px solid #e9eef5;white-space:nowrap;}
+  .acc-note{font-size:10.5px;font-weight:700;color:#96772f;letter-spacing:-0.01em;line-height:1.35;margin-top:2px;}
   .acc-chev{flex:0 0 auto;display:flex;align-items:center;justify-content:center;color:#8194ad;
     transition:transform .28s cubic-bezier(.4,0,.2,1),color .2s ease;}
-  .acc-chev svg{width:18px;height:18px;}
+  .acc-chev svg{width:15px;height:15px;}
   .acc[open] .acc-chev{transform:rotate(180deg);color:var(--navy);}
 
   .acc-panel{display:block;}
@@ -125,7 +111,7 @@
   .acc[open] .acc-panel-in,.boss[open] .boss-inner{animation:panelIn .32s cubic-bezier(.33,.7,.4,1) both;}
   @keyframes panelIn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:none;}}
 
-  .acc-body{padding:0 14px;}
+  .acc-body{padding:0 12px;}
 
   .lead-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin:2px 0 14px;}
   .lead-tag{flex:0 0 auto;display:inline-flex;align-items:center;padding:3px 8px;border-radius:5px;
@@ -138,10 +124,10 @@
 
   /* ---------- download buttons ---------- */
   .dl-group{display:flex;flex-direction:column;gap:8px;}
-  .dl-group--top{padding:16px 14px 14px;}
-  .dl-group--foot{padding:4px 14px 18px;}
-  .dl-group--foot .dl{margin-top:6px;}
-  .dl{display:flex;align-items:center;gap:11px;padding:12px 13px;border:1px solid #e7ecf3;border-radius:11px;
+  .dl-group--top{padding:11px 12px 10px;}
+  .dl-group--foot{padding:0 12px 13px;}
+  .dl-group--foot .dl{margin-top:4px;}
+  .dl{display:flex;align-items:center;gap:10px;padding:10px 11px;border:1px solid #e7ecf3;border-radius:10px;
     background:#fbfcfe;text-decoration:none;color:var(--ink);
     transition:border-color .16s ease,background .16s ease,transform .16s ease;}
   .dl:hover{border-color:#b9c8dc;background:#f6f9fd;}
@@ -195,8 +181,8 @@
   .cell-note{margin:6px 2px 0;font-size:13px;font-weight:800;color:var(--navy);}
 
   /* ---------- homepage section ---------- */
-  .home{margin-top:46px;scroll-margin-top:20px;}
-  .home-head{position:relative;padding:28px 24px 26px;border-radius:18px;overflow:hidden;
+  .home{margin-top:18px;scroll-margin-top:20px;}
+  .home-head{position:relative;padding:13px 16px 12px;border-radius:14px;overflow:hidden;
     background:radial-gradient(120% 100% at 100% 0%,rgba(201,164,84,.16),rgba(201,164,84,0) 60%),
                linear-gradient(158deg,#1b3f70 0%,var(--navy-2) 58%,var(--navy) 100%);
     border:1px solid rgba(13,33,64,.9);box-shadow:0 18px 38px rgba(13,33,64,.24);}
@@ -205,52 +191,51 @@
     background-size:30px 30px;
     mask-image:radial-gradient(70% 90% at 100% 0,#000 10%,transparent 78%);
     -webkit-mask-image:radial-gradient(70% 90% at 100% 0,#000 10%,transparent 78%);}
-  .home-eyebrow{position:relative;z-index:1;margin:0 0 10px;font-size:10px;font-weight:800;letter-spacing:.24em;
+  .home-eyebrow{position:relative;z-index:1;margin:0 0 3px;font-size:9px;font-weight:800;letter-spacing:.24em;
     color:var(--gold-2);}
-  .home-title{position:relative;z-index:1;margin:0;font-size:clamp(21px,5vw,29px);font-weight:800;color:#fff;
-    letter-spacing:-0.04em;line-height:1.25;}
-  .home-title::after{content:"";display:block;width:46px;height:3px;border-radius:2px;margin-top:15px;
+  .home-title{position:relative;z-index:1;margin:0;font-size:clamp(17px,4.6vw,22px);font-weight:800;color:#fff;
+    letter-spacing:-0.04em;line-height:1.2;}
+  .home-title::after{content:"";display:block;width:36px;height:2px;border-radius:2px;margin-top:7px;
     background:linear-gradient(90deg,var(--gold-2),rgba(201,164,84,0));}
 
-  .home-link{display:flex;align-items:center;gap:12px;margin-top:12px;padding:15px 16px;text-decoration:none;color:inherit;
+  .home-link{display:flex;align-items:center;gap:10px;margin-top:8px;padding:10px 12px;text-decoration:none;color:inherit;
     background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 18px rgba(17,38,68,.07);
     transition:border-color .16s ease,transform .16s ease,box-shadow .16s ease;}
   .home-link:hover,.home-link:focus-visible{border-color:#b9c8dc;transform:translateY(-1px);box-shadow:0 10px 24px rgba(17,38,68,.1);}
-  .home-link-ic{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;
+  .home-link-ic{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;
     background:linear-gradient(160deg,var(--navy-2),var(--navy));color:#fff;box-shadow:0 3px 10px rgba(13,33,64,.25);}
-  .home-link-ic svg{width:20px;height:20px;}
-  .home-link-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;}
-  .home-link-txt b{font-size:15.5px;font-weight:800;color:var(--navy);letter-spacing:-0.025em;line-height:1.35;}
-  .home-link-url{font-size:11px;color:#8593a8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  .home-link-ic svg{width:17px;height:17px;}
+  .home-link-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;}
+  .home-link-txt b{font-size:13.8px;font-weight:800;color:var(--navy);letter-spacing:-0.025em;line-height:1.3;}
+  .home-link-url{font-size:10px;color:#8593a8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
     font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;}
-  .home-link-go{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;
+  .home-link-go{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:27px;height:27px;border-radius:50%;
     background:#f1f5fa;border:1px solid #dbe4f0;color:var(--navy-3);transition:background .16s ease,color .16s ease;}
-  .home-link-go svg{width:15px;height:15px;}
+  .home-link-go svg{width:13px;height:13px;}
   .home-link:hover .home-link-go{background:var(--navy);border-color:var(--navy);color:#fff;}
-  .home-note{margin:9px 3px 0;font-size:11px;color:#93a0b3;letter-spacing:-0.01em;}
+  .home-note{margin:5px 3px 0;font-size:10.5px;color:#93a0b3;letter-spacing:-0.01em;}
 
-  .acc-list--home{margin-top:16px;}
+  .acc-list--home{margin-top:9px;}
   .acc--home{scroll-margin-top:20px;}
   .acc--home .acc-num{background:#fbf1dc;color:#8a6d1f;}
   .acc--home:hover{border-color:#ddcfae;}
   .acc--home[open]{border-color:#ddcfae;box-shadow:0 8px 26px rgba(120,95,30,.12);}
   .acc--home[open] .acc-num{background:linear-gradient(180deg,var(--gold-2),var(--gold));color:#1b2230;}
   .acc--home[open] .acc-chev{color:#8a6d1f;}
-  .chip--home{border-color:#e6d8b6;background:#fffdf7;}
-  .chip--home .chip-no{background:#fbf1dc;color:#8a6d1f;}
 
   /* ---------- hours card ---------- */
-  .hours-card{margin:26px 0 0;padding:20px 22px;border-radius:16px;text-align:center;
+  .hours-card{margin:14px 0 0;padding:9px 16px;border-radius:12px;
+    display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;
     background:linear-gradient(158deg,var(--navy-2),var(--navy));color:#fff;
-    box-shadow:0 12px 30px rgba(13,33,64,.2);}
-  .hours-label{margin:0 0 6px;font-size:10.5px;font-weight:800;letter-spacing:.18em;color:rgba(255,255,255,.55);}
-  .hours-value{margin:0;font-size:15.5px;font-weight:800;letter-spacing:-0.02em;color:#f6e8c7;}
+    box-shadow:0 10px 24px rgba(13,33,64,.2);}
+  .hours-label{margin:0;font-size:9.5px;font-weight:800;letter-spacing:.18em;color:rgba(255,255,255,.55);}
+  .hours-value{margin:0;font-size:13.5px;font-weight:800;letter-spacing:-0.02em;color:#f6e8c7;}
 
   /* ---------- footer ---------- */
-  .foot{padding:28px 0 40px;text-align:center;}
-  .foot .mark{margin:0;font-size:12px;font-weight:800;color:var(--navy);letter-spacing:.1em;}
-  .foot .sub{margin:6px 0 0;font-size:11px;color:#8a97ab;letter-spacing:.04em;}
-  .foot-shot{width:100%;max-width:248px;margin:20px auto 0;padding:0;opacity:.9;
+  .foot{padding:16px 0 22px;text-align:center;}
+  .foot .mark{margin:0;font-size:11.5px;font-weight:800;color:var(--navy);letter-spacing:.1em;}
+  .foot .sub{margin:3px 0 0;font-size:10.5px;color:#8a97ab;letter-spacing:.04em;}
+  .foot-shot{width:100%;max-width:220px;margin:12px auto 0;padding:0;opacity:.9;
     transition:opacity .18s ease;}
   .foot-shot:hover{opacity:1;}
   .foot-shot img{border-radius:10px;border:1px solid rgba(13,33,64,.10);background:#fff;
@@ -275,33 +260,34 @@
 
   @media (max-width:560px){
     .wrap{padding:0 16px;}
-    .hero{padding:42px 0 62px;}
-    .hero-badge{font-size:12px;padding:8px 12px;gap:6px;}
-    .boss{padding:13px;border-radius:16px;}
-    .boss-title{font-size:17px;}
-    .boss-body{padding:9px;}
-    .acc-head{padding:15px 13px;gap:10px;}
-    .acc-title{font-size:15.2px;}
-    .acc-body{padding:0 11px;}
-    .dl-group--top{padding:14px 11px 12px;}
-    .dl-group--foot{padding:2px 11px 16px;}
-    .dl{padding:11px 11px;gap:9px;}
-    .dl-txt b{font-size:13px;}
+    .hero{padding:22px 0 26px;}
+    .hero-badge{font-size:11px;padding:6px 10px;gap:5px;}
+    .boss{padding:9px;border-radius:14px;}
+    .boss-title{font-size:15.5px;}
+    .boss-body{padding:7px;}
+    .acc-head{padding:7px 10px;gap:8px;}
+    .acc-title{font-size:13.8px;}
+    .acc-sub{font-size:9px;padding:1px 4px;}
+    .acc-body{padding:0 10px;}
+    .dl-group--top{padding:10px 10px 9px;}
+    .dl-group--foot{padding:0 10px 11px;}
+    .dl{padding:9px 10px;gap:8px;}
+    .dl-txt b{font-size:12.8px;}
     .cell{font-size:12.2px;min-width:300px;}
     .cell th{width:31%;font-size:11.8px;padding:7px 7px;}
     .cell th,.cell td{padding:7px 7px;}
-    .home-head{padding:22px 18px 21px;border-radius:16px;}
-    .home-link{padding:13px 13px;gap:10px;}
-    .home-link-txt b{font-size:14.5px;}
-    .home-link-ic{width:38px;height:38px;border-radius:11px;}
-    .hours-card{padding:18px;}
-    .hours-value{font-size:14.5px;}
+    .home-head{padding:12px 14px 11px;border-radius:13px;}
+    .home-link{padding:9px 11px;gap:9px;}
+    .home-link-txt b{font-size:13.4px;}
+    .home-link-ic{width:32px;height:32px;border-radius:9px;}
+    .hours-card{padding:9px 14px;}
+    .hours-value{font-size:13px;}
+    .foot{padding:14px 0 20px;}
   }
   @media (min-width:821px){
-    .chips{flex-wrap:wrap;margin-bottom:26px;}
-    .acc-body{padding:0 16px;}
-    .dl-group--top{padding:16px 16px 14px;}
-    .dl-group--foot{padding:4px 16px 18px;}
+    .acc-body{padding:0 14px;}
+    .dl-group--top{padding:12px 14px 11px;}
+    .dl-group--foot{padding:0 14px 14px;}
   }
   @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms !important;animation-duration:.01ms !important;}}
 
@@ -322,16 +308,6 @@
   </section>
 
   <div class="wrap">
-    <nav class="chips" aria-label="목차">
-        <a class="chip" href="#item-01" data-jump="01"><span class="chip-no">01</span>뮬 메뉴얼</a>
-        <a class="chip" href="#item-02" data-jump="02"><span class="chip-no">02</span>홍보물 관리 및 상담방법</a>
-        <a class="chip" href="#item-03" data-jump="03"><span class="chip-no">03</span>스마트 플레이스 등록방법</a>
-        <a class="chip" href="#item-04" data-jump="04"><span class="chip-no">04</span>SMC 종이 계약서</a>
-        <a class="chip" href="#item-05" data-jump="05"><span class="chip-no">05</span>보증금 안내 문구</a>
-        <a class="chip" href="#item-06" data-jump="06"><span class="chip-no">06</span>학생 안내 사항</a>
-        <a class="chip chip--home" href="#homepage" data-jump="homepage"><span class="chip-no">+</span>홈페이지 사용방법</a>
-    </nav>
-
     <!-- 사장님 안내사항 -->
     <details class="boss" id="boss" data-acc>
       <summary class="boss-summary">
@@ -368,9 +344,8 @@
       <details class="acc" id="item-01" data-acc>
         <summary class="acc-head">
           <span class="acc-num">01</span>
-          <span class="acc-title-wrap">
-            <span class="acc-title">뮬 메뉴얼</span>
-            <span class="acc-sub">PDF · 26페이지</span>
+          <span class="acc-main">
+            <span class="acc-row"><span class="acc-title">뮬 메뉴얼</span><span class="acc-sub">PDF · 26페이지</span></span>
           </span>
           <span class="acc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
         </summary>
@@ -589,9 +564,8 @@
       <details class="acc" id="item-02" data-acc>
         <summary class="acc-head">
           <span class="acc-num">02</span>
-          <span class="acc-title-wrap">
-            <span class="acc-title">홍보물 관리 및 상담방법</span>
-            <span class="acc-sub">PDF · 4페이지</span>
+          <span class="acc-main">
+            <span class="acc-row"><span class="acc-title">홍보물 관리 및 상담방법</span><span class="acc-sub">PDF · 4페이지</span></span>
           </span>
           <span class="acc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
         </summary>
@@ -656,9 +630,8 @@
       <details class="acc" id="item-03" data-acc>
         <summary class="acc-head">
           <span class="acc-num">03</span>
-          <span class="acc-title-wrap">
-            <span class="acc-title">스마트 플레이스 등록방법</span>
-            <span class="acc-sub">PDF · 35페이지</span>
+          <span class="acc-main">
+            <span class="acc-row"><span class="acc-title">스마트 플레이스 등록방법</span><span class="acc-sub">PDF · 35페이지</span></span>
           </span>
           <span class="acc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
         </summary>
@@ -932,10 +905,9 @@
       <details class="acc" id="item-04" data-acc>
         <summary class="acc-head">
           <span class="acc-num">04</span>
-          <span class="acc-title-wrap">
-            <span class="acc-title">SMC 종이 계약서</span>
-            <span class="acc-sub">한글(HWP) · 5페이지</span>
-          <span class="acc-note">각 지점에 맞게 수정해서 쓰시면 됩니다.</span>
+          <span class="acc-main">
+            <span class="acc-row"><span class="acc-title">SMC 종이 계약서</span><span class="acc-sub">한글(HWP) · 5페이지</span></span>
+            <span class="acc-note">각 지점에 맞게 수정해서 쓰시면 됩니다.</span>
           </span>
           <span class="acc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
         </summary>
@@ -1004,10 +976,9 @@
       <details class="acc" id="item-05" data-acc>
         <summary class="acc-head">
           <span class="acc-num">05</span>
-          <span class="acc-title-wrap">
-            <span class="acc-title">보증금 안내 문구</span>
-            <span class="acc-sub">한컴셀(CELL)</span>
-          <span class="acc-note">각 지점에 맞게 수정해서 쓰시면 됩니다.</span>
+          <span class="acc-main">
+            <span class="acc-row"><span class="acc-title">보증금 안내 문구</span><span class="acc-sub">한컴셀(CELL)</span></span>
+            <span class="acc-note">각 지점에 맞게 수정해서 쓰시면 됩니다.</span>
           </span>
           <span class="acc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
         </summary>
@@ -1084,9 +1055,8 @@
       <details class="acc" id="item-06" data-acc>
         <summary class="acc-head">
           <span class="acc-num">06</span>
-          <span class="acc-title-wrap">
-            <span class="acc-title">학생 안내 사항</span>
-            <span class="acc-sub">이미지 2장 · PDF 묶음</span>
+          <span class="acc-main">
+            <span class="acc-row"><span class="acc-title">학생 안내 사항</span><span class="acc-sub">이미지 2장 · PDF 묶음</span></span>
           </span>
           <span class="acc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
         </summary>
@@ -1149,9 +1119,8 @@
       <details class="acc acc--home" id="home-1" data-acc>
         <summary class="acc-head">
           <span class="acc-num">1</span>
-          <span class="acc-title-wrap">
-            <span class="acc-title">쏘다 가입매뉴얼</span>
-            <span class="acc-sub">PDF · 8페이지</span>
+          <span class="acc-main">
+            <span class="acc-row"><span class="acc-title">쏘다 가입매뉴얼</span><span class="acc-sub">PDF · 8페이지</span></span>
           </span>
           <span class="acc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
         </summary>
@@ -1236,9 +1205,8 @@
       <details class="acc acc--home" id="home-2" data-acc>
         <summary class="acc-head">
           <span class="acc-num">2</span>
-          <span class="acc-title-wrap">
-            <span class="acc-title">진행 방법 안내</span>
-            <span class="acc-sub">이미지 · 1장</span>
+          <span class="acc-main">
+            <span class="acc-row"><span class="acc-title">진행 방법 안내</span><span class="acc-sub">이미지 · 1장</span></span>
           </span>
           <span class="acc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
         </summary>
@@ -1274,9 +1242,8 @@
       <details class="acc acc--home" id="home-3" data-acc>
         <summary class="acc-head">
           <span class="acc-num">3</span>
-          <span class="acc-title-wrap">
-            <span class="acc-title">신규사용자 확정 및 전자계약서 발송매뉴얼</span>
-            <span class="acc-sub">PDF · 6페이지</span>
+          <span class="acc-main">
+            <span class="acc-row"><span class="acc-title">신규사용자 확정 및 전자계약서 발송매뉴얼</span><span class="acc-sub">PDF · 6페이지</span></span>
           </span>
           <span class="acc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
         </summary>
@@ -1347,9 +1314,8 @@
       <details class="acc acc--home" id="home-4" data-acc>
         <summary class="acc-head">
           <span class="acc-num">4</span>
-          <span class="acc-title-wrap">
-            <span class="acc-title">사용자조기퇴실 or 사용자삭제 룸공실변경매뉴얼</span>
-            <span class="acc-sub">PDF · 2페이지</span>
+          <span class="acc-main">
+            <span class="acc-row"><span class="acc-title">사용자조기퇴실 or 사용자삭제 룸공실변경매뉴얼</span><span class="acc-sub">PDF · 2페이지</span></span>
           </span>
           <span class="acc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
         </summary>
@@ -1392,9 +1358,8 @@
       <details class="acc acc--home" id="home-5" data-acc>
         <summary class="acc-head">
           <span class="acc-num">5</span>
-          <span class="acc-title-wrap">
-            <span class="acc-title">연습실사용자 전체문자 발신매뉴얼</span>
-            <span class="acc-sub">PDF · 4페이지</span>
+          <span class="acc-main">
+            <span class="acc-row"><span class="acc-title">연습실사용자 전체문자 발신매뉴얼</span><span class="acc-sub">PDF · 4페이지</span></span>
           </span>
           <span class="acc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
         </summary>
@@ -1451,9 +1416,8 @@
       <details class="acc acc--home" id="home-6" data-acc>
         <summary class="acc-head">
           <span class="acc-num">6</span>
-          <span class="acc-title-wrap">
-            <span class="acc-title">기존연습실사용자 등록매뉴얼</span>
-            <span class="acc-sub">PDF · 7페이지</span>
+          <span class="acc-main">
+            <span class="acc-row"><span class="acc-title">기존연습실사용자 등록매뉴얼</span><span class="acc-sub">PDF · 7페이지</span></span>
           </span>
           <span class="acc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
         </summary>
@@ -1531,9 +1495,8 @@
       <details class="acc acc--home" id="home-7" data-acc>
         <summary class="acc-head">
           <span class="acc-num">7</span>
-          <span class="acc-title-wrap">
-            <span class="acc-title">지점 수정 매뉴얼</span>
-            <span class="acc-sub">PDF · 2페이지</span>
+          <span class="acc-main">
+            <span class="acc-row"><span class="acc-title">지점 수정 매뉴얼</span><span class="acc-sub">PDF · 2페이지</span></span>
           </span>
           <span class="acc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
         </summary>
@@ -1576,9 +1539,8 @@
       <details class="acc acc--home" id="home-8" data-acc>
         <summary class="acc-head">
           <span class="acc-num">8</span>
-          <span class="acc-title-wrap">
-            <span class="acc-title">지점개인실 수정 매뉴얼</span>
-            <span class="acc-sub">PDF · 3페이지</span>
+          <span class="acc-main">
+            <span class="acc-row"><span class="acc-title">지점개인실 수정 매뉴얼</span><span class="acc-sub">PDF · 3페이지</span></span>
           </span>
           <span class="acc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
         </summary>
@@ -1689,17 +1651,6 @@
         }, 80);
       });
     }
-  });
-
-  Array.prototype.forEach.call(document.querySelectorAll('[data-jump]'), function(a){
-    a.addEventListener('click', function(e){
-      var id = 'item-' + a.getAttribute('data-jump');
-      var el = document.getElementById(id);
-      if(!el) return;
-      e.preventDefault();
-      reveal(el);
-      if(history.replaceState) history.replaceState(null, '', '#' + id);
-    });
   });
 
   /* ---------- lightbox ---------- */
