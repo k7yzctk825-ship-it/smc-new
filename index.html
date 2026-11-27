@@ -63,7 +63,6 @@
   .boss-line{flex:1;height:1px;background:linear-gradient(90deg,rgba(201,164,84,.6),rgba(201,164,84,0));}
   .boss-btn{width:100%;display:flex;align-items:center;gap:10px;padding:7px 2px 3px;color:#fff;}
   .boss-title{flex:1;font-size:16.5px;font-weight:800;letter-spacing:-0.03em;color:#fff;line-height:1.3;}
-  .boss-title small{display:block;font-size:10.5px;font-weight:600;letter-spacing:.01em;color:rgba(255,255,255,.5);margin-top:1px;}
   .boss-chev{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;
     border:1px solid rgba(201,164,84,.55);color:var(--gold-2);
     transition:transform .28s cubic-bezier(.4,0,.2,1),background .2s ease;}
@@ -221,8 +220,6 @@
 
   /* ---------- footer ---------- */
   .foot{padding:16px 0 22px;text-align:center;}
-  .foot .mark{margin:0;font-size:11.5px;font-weight:800;color:var(--navy);letter-spacing:.1em;}
-  .foot .sub{margin:3px 0 0;font-size:10.5px;color:#8a97ab;letter-spacing:.04em;}
   .foot-shot{width:100%;max-width:220px;margin:12px auto 0;padding:0;opacity:.9;
     transition:opacity .18s ease;}
   .foot-shot:hover{opacity:1;}
@@ -278,6 +275,57 @@
   }
   @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms !important;animation-duration:.01ms !important;}}
 
+  /* ===== v2: 낱개 그림자 박스 → 흰색 그룹 카드 2개 ===== */
+  .acc-list{
+    display:block;background:#fff;border:1px solid var(--line);border-radius:14px;
+    box-shadow:0 4px 16px rgba(17,38,68,.05);overflow:hidden;
+  }
+  .acc-list > .acc{margin:0;border:0;border-radius:0;background:transparent;box-shadow:none;}
+  .acc-list > .acc + .acc{border-top:1px solid #eef1f6;}
+  .acc-list > .acc:hover{border-color:transparent;background:#fcfdff;}
+  .acc-list > .acc[open]{border:0;background:#f8fafd;box-shadow:none;}
+  .acc-list > .acc > .acc-head{padding:11px 13px;gap:10px;}
+  .acc-list > .acc[open] > .acc-head{padding-bottom:10px;}
+  .acc-list > .acc > .acc-head:focus-visible{outline-offset:-4px;border-radius:0;}
+  .acc-list .acc-body{padding:0 13px 14px;}
+  .acc-list .dl-group--top{padding:0 13px 12px;}
+  .acc-list .dl-group--foot{padding:0 13px 14px;}
+  .acc-list .acc-num{width:24px;height:24px;border-radius:7px;}
+  .acc-list .acc--owner .acc-num{width:auto;min-width:24px;padding:0 7px;}
+
+  /* ===== 세로 길이 압축 (모바일) ===== */
+  @media (max-width:560px){
+    .hero{padding:15px 0 17px;}
+    h1{margin:0 0 7px;}
+    .hero-badge{margin:0 0 7px;padding:5px 10px;}
+    .hero-lead{line-height:1.45;}
+    .boss{padding:7px;margin:0 0 10px;}
+    .boss-btn{padding:5px 2px 2px;}
+    .boss-title{font-size:15px;}
+
+    .acc-list{border-radius:12px;}
+    .acc-list > .acc > .acc-head{padding:7px 10px;gap:8px;}
+    .acc-list > .acc[open] > .acc-head{padding-bottom:7px;}
+    .acc-list .acc-num{width:21px;height:21px;border-radius:6px;font-size:10px;}
+    .acc-list .acc--owner .acc-num{min-width:21px;padding:0 6px;font-size:9px;}
+    .acc-list .acc-body{padding:0 10px 11px;}
+    .acc-list .dl-group--top{padding:0 10px 10px;}
+    .acc-list .dl-group--foot{padding:0 10px 11px;}
+    .acc-title{font-size:13.6px;line-height:1.32;}
+    .acc-note{font-size:10px;margin-top:1px;}
+
+    .home{margin-top:12px;}
+    .home-head{padding:9px 13px 9px;border-radius:12px;}
+    .home-title::after{margin-top:5px;}
+    .home-link{padding:7px 10px;gap:9px;margin-top:6px;border-radius:12px;}
+    .home-link-ic{width:29px;height:29px;}
+    .acc-list--home{margin-top:6px;}
+
+    .hours-card{margin:10px 0 0;padding:6px 14px;border-radius:10px;}
+    .foot{padding:8px 0 14px;}
+    .foot-shot{max-width:185px;margin:8px auto 0;}
+  }
+
 </style>
 </head>
 <body>
@@ -303,7 +351,7 @@
           <span class="boss-line"></span>
         </span>
         <span class="boss-btn">
-          <span class="boss-title">사장님 안내사항<small>확인 부탁드립니다.</small></span>
+          <span class="boss-title">사장님 안내사항</span>
           <span class="boss-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
         </span>
       </summary>
@@ -1393,8 +1441,6 @@
 
 <footer class="foot">
   <div class="wrap">
-    <p class="mark">SMC PREMIUM MUSIC STUDIO</p>
-    <p class="sub">신규 소비자 안내사항</p>
     <figure class="shot foot-shot">
       <span class="shot-frame">
         <img src="pages/card.jpg" alt="SMC 김용빈 관리부 명함" loading="lazy" decoding="async" />
