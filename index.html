@@ -324,6 +324,37 @@
   /* ---------- 항목 안 바로가기 링크 (A/S 지침) ---------- */
   .acc-body > .home-link{margin-top:0;}
 
+  /* ---------- 전화 연결 카드 (인터넷·정수기 가입) ---------- */
+  .tel-card{display:flex;align-items:center;gap:10px;margin:0;padding:11px 12px;border-radius:12px;
+    text-decoration:none;color:#fff;
+    background:radial-gradient(120% 110% at 100% 0%,rgba(201,164,84,.18),rgba(201,164,84,0) 62%),
+               linear-gradient(158deg,#1b3f70 0%,var(--navy-2) 58%,var(--navy) 100%);
+    border:1px solid rgba(13,33,64,.9);box-shadow:0 10px 24px rgba(13,33,64,.18);
+    transition:transform .16s ease,box-shadow .16s ease;}
+  .tel-card:hover,.tel-card:focus-visible{transform:translateY(-1px);box-shadow:0 14px 30px rgba(13,33,64,.24);}
+  .tel-ic{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;
+    background:rgba(255,255,255,.13);color:#fff;}
+  .tel-ic svg{width:17px;height:17px;}
+  .tel-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;}
+  .tel-label{font-size:10.5px;font-weight:800;color:rgba(246,232,199,.92);letter-spacing:-0.01em;line-height:1.35;}
+  .tel-num{font-size:19px;font-weight:800;color:#fff;letter-spacing:0.01em;line-height:1.25;font-variant-numeric:tabular-nums;}
+  .tel-go{flex:0 0 auto;display:flex;align-items:center;gap:4px;padding:5px 9px;border-radius:999px;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);
+    color:#fff;font-size:10.5px;font-weight:800;letter-spacing:-0.01em;}
+  .tel-go svg{width:11px;height:11px;}
+
+  .tel-steps{margin:12px 0 0;padding:0;list-style:none;counter-reset:tels;}
+  .tel-steps li{counter-increment:tels;position:relative;padding-left:24px;
+    font-size:13px;line-height:1.6;color:var(--body);letter-spacing:-0.02em;}
+  .tel-steps li + li{margin-top:8px;}
+  .tel-steps li::before{content:counter(tels);position:absolute;left:0;top:1px;
+    display:flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:5px;
+    background:#eef2f8;color:var(--navy-3);font-size:10px;font-weight:800;line-height:1;}
+  .tel-steps b{color:var(--navy);font-weight:800;}
+  .tel-desc{margin:12px 0 0;font-size:13px;line-height:1.62;color:var(--body);letter-spacing:-0.02em;}
+  .tel-desc b{color:var(--navy);font-weight:800;}
+  .acc-body > .acc-alert{margin:12px 0 0;}
+
   /* ===== 세로 길이 압축 (모바일) ===== */
   @media (max-width:560px){
     .hero{padding:15px 0 17px;}
@@ -344,6 +375,14 @@
     .acc-list .dl-group--foot{padding:0 10px 11px;}
     .acc-list .acc-alert{margin:0 10px 9px;padding:9px 10px 10px;font-size:12.2px;line-height:1.5;}
     .acc-tip{margin:0 0 10px;padding:9px 10px 10px;font-size:12.2px;line-height:1.5;}
+    .acc-body > .acc-alert{margin:10px 0 0;}
+    .tel-card{padding:10px 11px;gap:9px;border-radius:11px;}
+    .tel-ic{width:31px;height:31px;border-radius:9px;}
+    .tel-num{font-size:18px;}
+    .tel-go{padding:4px 8px;font-size:10px;}
+    .tel-steps{margin:11px 0 0;}
+    .tel-steps li{font-size:12.6px;line-height:1.58;padding-left:23px;}
+    .tel-desc{margin:11px 0 0;font-size:12.6px;line-height:1.6;}
     .acc-title{font-size:13.6px;line-height:1.32;}
     .acc-note{font-size:10px;margin-top:1px;}
 
@@ -1098,6 +1137,86 @@
               </span>
               <span class="home-link-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></span>
             </a>
+            </div>
+          </div>
+        </div>
+      </details>
+      <details class="acc" id="item-09" data-acc>
+        <summary class="acc-head">
+          <span class="acc-num">09</span>
+          <span class="acc-main">
+            <span class="acc-title">기업용 인터넷 가입 전화번호</span>
+          </span>
+          <span class="acc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </summary>
+        <div class="acc-panel">
+          <div class="acc-panel-in">
+            <div class="acc-body">
+            <a class="tel-card" href="tel:02-6719-8928">
+              <span class="tel-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z"/></svg></span>
+              <span class="tel-txt">
+                <span class="tel-label">LG U+ 담당자</span>
+                <span class="tel-num">02-6719-8928</span>
+              </span>
+              <span class="tel-go" aria-hidden="true">전화<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></span>
+            </a>
+            <ol class="tel-steps">
+              <li>위 번호로 전화하셔서 <b>태영디자인 소개로 연락드렸다</b>고 말씀하시면 상품 안내를 받으실 수 있습니다.</li>
+              <li>가입 신청 후 기사님께 전화가 오면 <b>담당 현장팀장님 번호</b>를 남겨주세요. 현장 일정은 담당 팀장님이 조정해 드립니다.</li>
+            </ol>
+            <div class="acc-alert">
+              <span class="acc-alert-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L2.6 17.2a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9.2v4.1"/><path d="M12 16.7h.01"/></svg></span>
+              <span class="acc-alert-txt">상담원이 소호(SOHO) 상품으로 권유해도 절대 신청하지 마시고, 반드시 오피스넷으로 신청해 주세요.
+여러 명이 함께 인터넷을 사용할 때 문제가 생기지 않습니다.</span>
+            </div>
+            </div>
+          </div>
+        </div>
+      </details>
+      <details class="acc" id="item-10" data-acc>
+        <summary class="acc-head">
+          <span class="acc-num">10</span>
+          <span class="acc-main">
+            <span class="acc-title">아정당 정수기 가입 전화번호</span>
+          </span>
+          <span class="acc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </summary>
+        <div class="acc-panel">
+          <div class="acc-panel-in">
+            <div class="acc-body">
+            <a class="tel-card" href="tel:010-3441-8567">
+              <span class="tel-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z"/></svg></span>
+              <span class="tel-txt">
+                <span class="tel-label">태영디자인 담당자</span>
+                <span class="tel-num">010-3441-8567</span>
+              </span>
+              <span class="tel-go" aria-hidden="true">전화<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></span>
+            </a>
+            <p class="tel-desc">위 번호로 전화하셔서 <b>태영디자인 소개로 연락드렸다</b>고 말씀하시고, 아정당 정수기 가입 상담을 진행하시면 됩니다.</p>
+            </div>
+          </div>
+        </div>
+      </details>
+      <details class="acc" id="item-11" data-acc>
+        <summary class="acc-head">
+          <span class="acc-num">11</span>
+          <span class="acc-main">
+            <span class="acc-title">화재보험 가입 전화번호</span>
+          </span>
+          <span class="acc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </summary>
+        <div class="acc-panel">
+          <div class="acc-panel-in">
+            <div class="acc-body">
+            <a class="tel-card" href="tel:010-3250-6225">
+              <span class="tel-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z"/></svg></span>
+              <span class="tel-txt">
+                <span class="tel-label">화재보험 담당자</span>
+                <span class="tel-num">010-3250-6225</span>
+              </span>
+              <span class="tel-go" aria-hidden="true">전화<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></span>
+            </a>
+            <p class="tel-desc">위 번호로 전화하셔서 <b>태영디자인 대표님 소개로 연락드렸다</b>고 말씀하시고, 화재보험 가입 상담을 진행하시면 됩니다.</p>
             </div>
           </div>
         </div>
