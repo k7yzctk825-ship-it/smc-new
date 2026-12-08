@@ -123,6 +123,7 @@
   .dl-group--top{padding:10px 12px 11px;}
   .dl-group--foot{padding:0 12px 13px;}
   .dl-group--foot .dl{margin-top:4px;}
+  .dl-group--body{margin-top:10px;}
   .dl{display:flex;align-items:center;gap:9px;padding:8px 10px;border:1px solid #e7ecf3;border-radius:9px;
     background:#fbfcfe;text-decoration:none;color:var(--ink);
     transition:border-color .16s ease,background .16s ease,transform .16s ease;}
@@ -139,6 +140,16 @@
   .dl-arrow{flex:0 0 auto;display:flex;color:#a3b1c6;}
   .dl-arrow svg{width:16px;height:16px;}
   .dl--primary .dl-arrow{color:var(--navy-3);}
+  .dl--navy{border-color:rgba(13,33,64,.9);color:#fff;
+    background:radial-gradient(120% 110% at 100% 0%,rgba(201,164,84,.16),rgba(201,164,84,0) 62%),
+               linear-gradient(158deg,#1b3f70 0%,var(--navy-2) 58%,var(--navy) 100%);
+    box-shadow:0 8px 20px rgba(13,33,64,.16);}
+  .dl--navy:hover{border-color:var(--navy);transform:translateY(-1px);box-shadow:0 11px 24px rgba(13,33,64,.22);}
+  .dl--navy:focus-visible{outline:2px solid var(--navy-3);outline-offset:2px;}
+  .dl--navy .dl-ic{background:rgba(255,255,255,.14);color:#fff;}
+  .dl--navy .dl-txt b{color:#fff;}
+  .dl--navy .dl-txt span{color:rgba(255,255,255,.74);}
+  .dl--navy .dl-arrow{color:rgba(255,255,255,.86);}
 
   /* ---------- page images ---------- */
   .pg{margin:0 0 14px;}
@@ -356,6 +367,31 @@
   .tel-desc b{color:var(--navy);font-weight:800;}
   .acc-body > .acc-alert{margin:12px 0 0;}
 
+  /* ---------- 텍스트 안내 (도어락 마스터키·CCTV 설정) ---------- */
+  .gcard{padding:13px 13px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;
+    box-shadow:0 1px 2px rgba(13,33,64,.05);}
+  .gcard + .gcard{margin-top:10px;}
+  .ghead{display:flex;align-items:center;flex-wrap:wrap;gap:5px 7px;padding-bottom:9px;border-bottom:1px solid var(--line);}
+  .gno{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:6px;
+    background:linear-gradient(180deg,var(--navy-3),var(--navy-2));color:#fff;font-size:10.5px;font-weight:800;line-height:1;}
+  .gtitle{flex:1 1 auto;min-width:0;font-size:13.4px;font-weight:800;color:var(--navy);letter-spacing:-0.03em;line-height:1.4;}
+  .gtag{flex:0 0 auto;padding:2px 7px;border-radius:999px;border:1px solid #e8dcc0;background:#fdf8ec;
+    color:#8a6b31;font-size:9.5px;font-weight:800;letter-spacing:-0.01em;white-space:nowrap;}
+  .gpart + .gpart{margin-top:12px;padding-top:11px;border-top:1px dashed var(--line-2);}
+  .gpart-t{display:block;font-size:12.2px;font-weight:800;color:var(--navy-3);letter-spacing:-0.025em;line-height:1.45;}
+  .gpart-n{display:block;margin-top:2px;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:-0.02em;line-height:1.45;}
+  .gsteps{margin:8px 0 0;padding:0;list-style:none;counter-reset:gs;}
+  .gsteps li{counter-increment:gs;position:relative;padding-left:24px;
+    font-size:12.8px;line-height:1.6;color:var(--body);letter-spacing:-0.02em;}
+  .gsteps li + li{margin-top:7px;}
+  .gsteps li::before{content:counter(gs);position:absolute;left:0;top:1px;
+    display:flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:5px;
+    background:#eef2f8;color:var(--navy-3);font-size:10px;font-weight:800;line-height:1;}
+  .gsteps b,.gsteps strong{color:var(--navy);font-weight:800;}
+  .gsub{color:var(--muted);font-weight:700;font-size:11.4px;letter-spacing:-0.01em;}
+  .gmem{display:inline-block;padding:1px 5px;border-radius:4px;background:#fbeee7;
+    color:#9a4a24;font-size:10.3px;font-weight:800;letter-spacing:-0.01em;vertical-align:1px;}
+
   /* ===== 세로 길이 압축 (모바일) ===== */
   @media (max-width:560px){
     .hero{padding:15px 0 17px;}
@@ -384,6 +420,15 @@
     .tel-steps{margin:11px 0 0;}
     .tel-steps li{font-size:12.6px;line-height:1.58;padding-left:23px;}
     .tel-desc{margin:11px 0 0;font-size:12.6px;line-height:1.6;}
+    .gcard{padding:11px 11px 12px;border-radius:11px;}
+    .ghead{padding-bottom:8px;}
+    .gtitle{font-size:12.9px;}
+    .gtag{font-size:9.2px;padding:2px 6px;}
+    .gpart + .gpart{margin-top:10px;padding-top:9px;}
+    .gpart-t{font-size:11.8px;}
+    .gsteps{margin:7px 0 0;}
+    .gsteps li{font-size:12.2px;line-height:1.56;padding-left:23px;}
+    .gsteps li + li{margin-top:6px;}
     .acc-title{font-size:13.6px;line-height:1.32;}
     .acc-note{font-size:10px;margin-top:1px;}
 
@@ -1118,6 +1163,114 @@
         <summary class="acc-head">
           <span class="acc-num">08</span>
           <span class="acc-main">
+            <span class="acc-title">도어락 마스터키 설정 관련</span>
+          </span>
+          <span class="acc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </summary>
+        <div class="acc-panel">
+          <div class="acc-panel-in">
+            <div class="acc-body">
+            <div class="gcard">
+            <div class="ghead">
+              <span class="gno">1</span>
+              <span class="gtitle">시스템도어에 도어락이 설치되어 있는 경우</span>
+              <span class="gtag">시스템 샤시용 · 유니코 330N</span>
+            </div>
+            <div class="gpart">
+              <span class="gpart-t">마스터 비밀번호 설정 방법</span>
+              <ol class="gsteps">
+                <li>건전지 덮개를 열고 <b>[등록]</b> 버튼을 누릅니다.</li>
+                <li>숫자 <b>8</b>, <b>3</b>을 누르고 <b>[등록]</b> 버튼을 누릅니다.</li>
+                <li>새로운 마스터 비밀번호를 입력합니다.</li>
+                <li>다시 <b>[등록]</b> 버튼을 누릅니다.</li>
+              </ol>
+            </div>
+            <div class="gpart">
+              <span class="gpart-t">마스터 비밀번호 삭제 방법</span>
+              <ol class="gsteps">
+                <li><b>[등록]</b> 버튼을 누릅니다.</li>
+                <li><b class="nb">###73</b>을 누릅니다.</li>
+                <li><b>[등록]</b> 버튼을 누릅니다.</li>
+                <li>기존 마스터 번호를 입력합니다.</li>
+                <li><b>[등록]</b> 버튼을 누릅니다.</li>
+              </ol>
+            </div>
+            </div>
+            <div class="gcard">
+            <div class="ghead">
+              <span class="gno">2</span>
+              <span class="gtitle">방화문에 도어락이 설치되어 있는 경우</span>
+              <span class="gtag">방화문용 · 싱크 SM-500</span>
+            </div>
+            <div class="gpart">
+              <span class="gpart-t">마스터 비밀번호 설정 방법</span>
+              <ol class="gsteps">
+                <li>건전지 덮개를 열고 <b>[등록]</b> 버튼을 누릅니다.</li>
+                <li><b>[이중잠금 / 수동잠금]</b> 버튼을 누릅니다.</li>
+                <li><b>#</b> 버튼을 5회(<b class="nb">#####</b>) 누릅니다.</li>
+                <li>새로운 마스터 비밀번호를 입력합니다.</li>
+                <li><b>*</b> 버튼을 누르면 설정이 완료됩니다.</li>
+              </ol>
+            </div>
+            <div class="gpart">
+              <span class="gpart-t">마스터 비밀번호 삭제 방법</span>
+              <span class="gpart-n">기존 마스터 번호를 알고 있어야 삭제할 수 있습니다.</span>
+              <ol class="gsteps">
+                <li><b>[등록]</b> 버튼을 누른 뒤 <b>#</b> 버튼을 5회 누릅니다.</li>
+                <li>기존 마스터 번호를 입력합니다.</li>
+                <li><b>#</b> 버튼을 누르고 <b>1</b>번을 누릅니다. <span class="gsub">(1번이 마스터 번호 삭제)</span></li>
+                <li>다시 <b>#</b> 버튼을 누릅니다.</li>
+              </ol>
+            </div>
+            </div>
+            <div class="dl-group dl-group--body">
+              <a class="dl dl--navy" href="files/ST100_ST200_Manual.pdf" download="유리문_샤시문_스마트도어락_ST100_ST200_사용설명서.pdf">
+                <span class="dl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
+                <span class="dl-txt"><b>도어락 사용설명서 PDF 다운로드</b><span>PDF · 2페이지</span></span>
+                <span class="dl-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/></svg></span>
+              </a>
+            </div>
+            </div>
+          </div>
+        </div>
+      </details>
+      <details class="acc" id="item-09" data-acc>
+        <summary class="acc-head">
+          <span class="acc-num">09</span>
+          <span class="acc-main">
+            <span class="acc-title">CCTV 설정방법</span>
+          </span>
+          <span class="acc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </summary>
+        <div class="acc-panel">
+          <div class="acc-panel-in">
+            <div class="acc-body">
+            <div class="gcard">
+            <div class="ghead">
+              <span class="gtitle">Hik-Connect 앱 연결 방법</span>
+              <span class="gtag">CCTV</span>
+            </div>
+            <div class="gpart">
+              <ol class="gsteps">
+                <li>아이폰은 <b>앱스토어</b>, 갤럭시는 <b>갤럭시 스토어</b>에서 <b class="nb">Hik-Connect</b> 앱을 다운로드합니다. <span class="gmem">플레이스토어 아님</span></li>
+                <li>앱을 설치한 뒤 계정을 만들고 로그인합니다.</li>
+                <li>로그인 후 오른쪽 상단 <b>+</b> 버튼을 누릅니다.</li>
+                <li><b>수동추가</b>를 누릅니다.</li>
+                <li>시리얼번호 <b class="nb">(000000000)</b>를 입력합니다.</li>
+                <li>오른쪽 상단 <b>저장</b> 아이콘을 누릅니다.</li>
+                <li>인증번호 <b class="nb">111111</b>을 입력하고 확인을 누릅니다.</li>
+                <li>이후 <b>확인</b>, <b>다음</b> 버튼을 순서대로 누르면 연결이 완료됩니다.</li>
+              </ol>
+            </div>
+            </div>
+            </div>
+          </div>
+        </div>
+      </details>
+      <details class="acc" id="item-10" data-acc>
+        <summary class="acc-head">
+          <span class="acc-num">10</span>
+          <span class="acc-main">
             <span class="acc-title">A/S 지침</span>
           </span>
           <span class="acc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
@@ -1142,9 +1295,9 @@
           </div>
         </div>
       </details>
-      <details class="acc" id="item-09" data-acc>
+      <details class="acc" id="item-11" data-acc>
         <summary class="acc-head">
-          <span class="acc-num">09</span>
+          <span class="acc-num">11</span>
           <span class="acc-main">
             <span class="acc-title">기업용 인터넷 가입 전화번호</span>
           </span>
@@ -1175,9 +1328,9 @@
           </div>
         </div>
       </details>
-      <details class="acc" id="item-10" data-acc>
+      <details class="acc" id="item-12" data-acc>
         <summary class="acc-head">
-          <span class="acc-num">10</span>
+          <span class="acc-num">12</span>
           <span class="acc-main">
             <span class="acc-title">아정당 정수기 가입 전화번호</span>
           </span>
@@ -1199,9 +1352,9 @@
           </div>
         </div>
       </details>
-      <details class="acc" id="item-11" data-acc>
+      <details class="acc" id="item-13" data-acc>
         <summary class="acc-head">
-          <span class="acc-num">11</span>
+          <span class="acc-num">13</span>
           <span class="acc-main">
             <span class="acc-title">화재보험 가입 전화번호</span>
           </span>
