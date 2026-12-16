@@ -514,6 +514,60 @@
     .foot-shot{width:60%;max-width:100%;margin:10px auto 0;}
   }
 
+  /* ===== 스마트 검색 (01~14 + SMC 홈페이지 사용방법 통합 검색) ===== */
+  .search{position:relative;margin:0 0 10px;padding:9px 10px;border-radius:13px;
+    background:linear-gradient(150deg,#ffffff 0%,#f6f9fd 100%);
+    border:1px solid #dbe4f0;
+    box-shadow:0 4px 14px rgba(13,33,64,.07),inset 0 1px 0 #fff;}
+  .search::before{content:"";position:absolute;left:0;top:11px;bottom:11px;width:3px;border-radius:0 3px 3px 0;
+    background:linear-gradient(180deg,var(--gold-2),var(--gold));}
+  .search-field{position:relative;display:flex;align-items:center;min-width:0;}
+  .search-ic{position:absolute;left:11px;display:flex;align-items:center;justify-content:center;
+    color:var(--navy-3);pointer-events:none;}
+  .search-ic svg{width:16px;height:16px;}
+  .search-input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:40px;margin:0;
+    padding:0 38px;border:1px solid #cfdbea;border-radius:10px;background:#fff;
+    font-family:inherit;font-size:16px;font-weight:600;line-height:1.2;color:var(--ink);letter-spacing:-0.02em;
+    outline:none;-webkit-tap-highlight-color:transparent;
+    transition:border-color .16s ease,box-shadow .16s ease,background .16s ease;}
+  .search-input::placeholder{font-size:13px;font-weight:500;color:#93a2b6;letter-spacing:-0.02em;opacity:1;}
+  .search-input:focus{border-color:var(--navy-3);box-shadow:0 0 0 3px rgba(32,74,125,.13);}
+  .search-input::-webkit-search-cancel-button,
+  .search-input::-webkit-search-decoration{-webkit-appearance:none;display:none;}
+  .search-clear{position:absolute;right:7px;top:50%;transform:translateY(-50%);
+    display:flex;align-items:center;justify-content:center;width:23px;height:23px;padding:0;border:0;border-radius:50%;
+    background:#e9eef6;color:#54677f;cursor:pointer;-webkit-tap-highlight-color:transparent;
+    transition:background .15s ease,color .15s ease;}
+  .search-clear svg{width:11px;height:11px;}
+  .search-clear:hover{background:#dae2ee;color:var(--navy);}
+  .search-clear[hidden]{display:none;}
+  .search-status{display:flex;align-items:center;gap:6px;margin:7px 1px 0;padding:0 2px;
+    font-size:12px;font-weight:700;line-height:1.45;color:#4a5c76;letter-spacing:-0.01em;}
+  .search-status[hidden]{display:none;}
+  .search-status > svg{width:13px;height:13px;flex:0 0 auto;}
+  .search-status > span{flex:1;min-width:0;}
+  .search-status b{color:var(--navy);font-weight:800;}
+  .search-status .hit{font-weight:900;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;}
+  .search-status.is-empty{color:#8a5b2a;}
+  .search-reset{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border:0;
+    border-radius:999px;background:var(--navy);color:#fff;font:inherit;font-size:11.5px;font-weight:800;
+    letter-spacing:-0.01em;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;
+    box-shadow:0 2px 7px rgba(13,33,64,.22);transition:background .15s ease,transform .15s ease;}
+  .search-reset:hover{background:var(--navy-2);transform:translateY(-1px);}
+  .acc-list[hidden],.home[hidden]{display:none !important;}
+  .acc-list--result{margin:0 0 10px;}
+  @media (max-width:560px){
+    .search{padding:8px 9px;margin-bottom:8px;border-radius:12px;}
+    .search-input{height:38px;padding:0 35px;font-size:16px;}
+    .search-input::placeholder{font-size:12.3px;}
+    .search-ic{left:10px;}
+    .search-ic svg{width:15px;height:15px;}
+    .search-clear{width:22px;height:22px;right:6px;}
+    .search-status{font-size:11.5px;margin-top:6px;}
+    .search-reset{font-size:11px;padding:4px 9px;}
+    .acc-list--result{margin-bottom:8px;}
+  }
+
 </style>
 </head>
 <body>
@@ -557,7 +611,18 @@
       </div>
     </details>
 
-    <div class="acc-list">
+    <!-- 안내 내용 통합 검색 -->
+    <div class="search" id="searchRoot" role="search" aria-label="안내 내용 검색">
+      <div class="search-field">
+        <span class="search-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span>
+        <input type="search" id="searchInput" class="search-input" placeholder="안내 내용을 검색하세요 (예: 도어락, 전자계약서, 인터넷)" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="안내 내용 검색" aria-controls="accList homeList" />
+        <button type="button" class="search-clear" id="searchClear" aria-label="검색어 지우기" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div class="search-status" id="searchStatus" role="status" aria-live="polite" hidden></div>
+    </div>
+    <div class="acc-list acc-list--result" id="searchResults" hidden></div>
+
+    <div class="acc-list" id="accList">
       <details class="acc" id="item-01" data-acc>
         <summary class="acc-head">
           <span class="acc-num">01</span>
@@ -1500,7 +1565,7 @@
         <span class="home-link-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></span>
       </a>
 
-      <div class="acc-list acc-list--home">
+      <div class="acc-list acc-list--home" id="homeList">
       <details class="acc acc--home acc--owner" id="home-owner" data-acc>
         <summary class="acc-head">
           <span class="acc-num">안내</span>
@@ -2040,6 +2105,366 @@
   document.addEventListener('keydown', function(e){
     if(e.key === 'Escape' && lb.classList.contains('show')){ closeLb(); }
   });
+})();
+
+/* ===== 스마트 검색: 01~14 + SMC 홈페이지 사용방법 통합 ===== */
+(function(){
+  var input   = document.getElementById('searchInput');
+  var clearBtn= document.getElementById('searchClear');
+  var statusEl= document.getElementById('searchStatus');
+  var results = document.getElementById('searchResults');
+  var mainList= document.getElementById('accList');
+  var homeList= document.getElementById('homeList');
+  var homeSec = document.getElementById('homepage');
+  if(!input || !clearBtn || !statusEl || !results || !mainList || !homeList) return;
+
+  var PH_FULL  = '안내 내용을 검색하세요 (예: 도어락, 전자계약서, 인터넷)';
+  var PH_NARROW= '안내 내용 검색 (도어락, 전자계약서)';
+  var EMPTY_MSG= '일치하는 안내가 없습니다. 검색어를 바꾸거나 전체 목록을 확인해 주세요.';
+  var ICON_WARN= '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.2v.1"/></svg>';
+  var ICON_FIND= '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';
+
+  /* 항목별 연관 키워드 (전문용어 + 일상어·구어체 + 오타·띄어쓰기 변형)
+     키 = details 요소의 id (item-01 ~ item-14 / home-owner, home-1 ~ home-9) */
+  var KEYWORDS = {
+    /* 01 뮬 메뉴얼 */
+    'item-01': ['뮬','mule','뮬메뉴얼','뮬매뉴얼','메뉴얼','매뉴얼','홍보글','홍보','광고글','최신글','최신','글올리기',
+                '글올려','글올리는','글쓰기','올리기','올리는','올려','끌어올리기','끌올','시계','6시간','사진올리기','사진','게시글','게시','업로드',
+                '매일올리','시간마다','게시물'],
+    /* 02 홍보물 관리 및 상담방법 */
+    'item-02': ['홍보물','홍보물관리','상담','상담방법','학생상담','전화상담','방문안내','할인','할인되나','40만원','50만원',
+                '예약금','보증금안내','스마트플레이스','계약','계약안내','문의','응대','상담할때','뭐라고안내','안내멘트',
+                '견적','가격문의','학생이물어'],
+    /* 03 공사 중 학생 방문안내 */
+    'item-03': ['공사','공사중','공사중인데','방문','방문안내','학생방문','목공','도장','타일','출입불가','출입','공정표',
+                '단톡방','벽세우기','벽','현장','일정','방보고','보러','둘러보','들어갈수','못들어가','출입안돼','오픈전',
+                '방문가능'],
+    /* 04 사업자등록증 발급 예시 */
+    'item-04': ['사업자','사업자등록','사업자등록증','등록증','홈택스','서류','발급','발급예시','업종코드','사업자번호',
+                '증빙','사업자내','등록증떼','서류준비','발급받','등록증발급'],
+    /* 05 스마트 플레이스 등록방법 */
+    'item-05': ['스마트플레이스','스마트','플레이스','네이버','네이버지도','지도','지도등록','브랜드승인서','브랜드',
+                '가게등록','등록방법','시간제','업체등록','네이버등록','가게올리','플레이스등록'],
+    /* 06 SMC 종이 계약서 */
+    'item-06': ['종이계약서','계약서','문서','양식','프린트','출력','hwp','한글','계약서양식','종이','서식','계약서출력',
+                '양식다운','계약서파일'],
+    /* 07 보증금 안내 문구 */
+    'item-07': ['보증금','보증금안내','환불불가','환불','단순변심','입금','계좌','계좌번호','예약금','예약금들어',
+                '예약금입금','입금되면','뭐보내','보내줘','안내문구','실내화','공유기','와이파이비번','보증금얘기',
+                '환불안돼','계약금','보내야','입금자명'],
+    /* 08 학생 안내 사항 */
+    'item-08': ['학생안내','학생안내사항','안내사항','규정','주의사항','에티켓','소음','난방','도어락등록','퇴실',
+                '공유기','개인실규정','방음문','실내화','흡연','반려동물','규정안내','소음주의','학생한테','주의',
+                '금지','퇴실안내'],
+    /* 09 도어락 마스터키 설정 관련 */
+    'item-09': ['도어락','도어록','마스터키','마스터','마스터번호','마스터비밀번호','비밀번호','비번','st100','st200',
+                '유니코','싱크','시스템도어','방화문','솔리티','1544','1588','1544-4013','1588-3641','잠금','열쇠',
+                '키패드','안열림','문이안열려','비번잊','번호바꾸','도어락비번','도어락비밀번호','문안열려'],
+    /* 10 CCTV 설정방법 */
+    'item-10': ['cctv','씨씨티비','시시티비','카메라','하이크커넥트','hik','hikconnect','hik-connect','시리얼',
+                '시리얼번호','인증번호','앱연결','앱','감시','녹화','영상','모니터','계정','111111','카메라안보여',
+                '앱에안떠','실시간','재생','cctv연결'],
+    /* 11 A/S 지침 */
+    'item-11': ['as','a/s','에이에스','수리','고장','접수','as접수','a/s접수','에이에스접수','태영디자인','as지침',
+                '지침','홈페이지접수','방문수리','고장났','수리맡기','as넣','as신청','수리요청','as규정'],
+    /* 12 기업용 인터넷 가입 전화번호 */
+    'item-12': ['인터넷','기업용인터넷','와이파이','wifi','오피스넷','인터넷전화','전화번호','02-6719-8928',
+                '0267198928','lg','유플러스','소호','결합상품','통신','개통','인터넷신청','와이파이안터져',
+                '인터넷가입','인터넷설치'],
+    /* 13 아정당 정수기 가입 전화번호 */
+    'item-13': ['정수기','아정당','물','렌탈','정수기렌탈','정수기가입','010-3441-8567','01034418567','정수기설치',
+                '정수기놓','물나와','정수기신청'],
+    /* 14 화재보험 가입 전화번호 */
+    'item-14': ['화재보험','보험','화재','보험가입','010-3250-6225','01032506225','보험료','화재보험가입','보험들',
+                '보험신청'],
+
+    /* SMC 홈페이지 사용방법 */
+    'home-owner': ['로그인','점주','점주로그인','관리자','아이디','비밀번호','비번','계정','홈페이지로그인','로그인방법',
+                   '로그인이안돼','아이디비번','관리자로그인','점주아이디'],
+    'home-1': ['쏘다','soda','쏘다가입','가입매뉴얼','가입','문자발송','문자','매뉴얼','메뉴얼','회원가입','사용법',
+               '홈페이지','쏘다회원가입','발송프로그램'],
+    'home-2': ['쏘다충전','충전','1만원','10000원','api','api키','토큰','key','키','번호도용차단','필수전달사항',
+               '진행방법','발신번호','전달사항','사용법','홈페이지','매뉴얼','키확인','토큰확인','충전어떻게','연동'],
+    'home-3': ['전자계약서','전자계약서발송','계약서발송','발송','발송매뉴얼','신규사용자','신규사용자확정','확정',
+               '퇴실처리','작성','사용법','홈페이지','홈페이지전자계약서','매뉴얼','전자계약','계약','계약서보내',
+               '확정하고','학생확정','발송방법','계약서발송방법','계약서작성'],
+    'home-contract-edit': ['전자계약서수정','계약서수정','전자계약서','수정','사용법','작성','홈페이지','홈페이지전자계약서',
+               '지점계약서','계약서관리','매뉴얼','계약서','계약서고쳐','금액수정','수정방법'],
+    'home-5': ['조기퇴실','사용자조기퇴실','사용자삭제','공실','룸공실','룸공실변경','퇴실','사용자','삭제','변경',
+               '사용법','홈페이지','매뉴얼','공실로바꾸','학생삭제','나갔는데','방빼','중도퇴실'],
+    'home-6': ['전체문자','단체문자','문자발신','전체문자발신','문자','발신','공지문자','사용법','홈페이지','매뉴얼',
+               '전체공지','단체로보내','공지발송','문자보내','보내는'],
+    'home-7': ['기존사용자','기존연습실사용자','사용자등록','등록매뉴얼','회원등록','사용법','홈페이지','매뉴얼',
+               '기존학생등록','예전사용자','사용자추가'],
+    'home-8': ['지점수정','지점','수정','사용법','홈페이지','매뉴얼','지점정보','지점이름바꾸','정보수정','지점추가'],
+    'home-9': ['개인실수정','방수정','지점개인실','개인실','수정','사용법','홈페이지','매뉴얼','룸수정','방이름바꾸',
+               '호실수정','방추가','방이름','방이름수정','룸이름']
+  };
+
+  var CHO = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+
+  function norm(s){
+    return String(s == null ? '' : s).toLowerCase()
+      .replace(/[\s\u00a0]+/g, '')
+      .replace(/[.,\u00b7\u3002\u3001"'()\[\]{}<>~!?%+\/\\:;|_=*@#&^`$\-]/g, '');
+  }
+  function cho(s){
+    var t = String(s == null ? '' : s), out = '';
+    for(var i = 0; i < t.length; i++){
+      var c = t.charCodeAt(i);
+      if(c >= 0xAC00 && c <= 0xD7A3){ out += CHO[Math.floor((c - 0xAC00) / 588)]; }
+      else if(c >= 0x3131 && c <= 0x314E){ out += t.charAt(i); }
+    }
+    return out;
+  }
+  function esc(s){
+    return String(s).replace(/[&<>"]/g, function(c){
+      return ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' })[c];
+    });
+  }
+
+  var GROUPS = [
+    { list: mainList, wrap: null,    items: [] },
+    { list: homeList, wrap: homeSec, items: [] }
+  ];
+
+  function makeRec(el, g, i){
+    var numEl   = el.querySelector('.acc-num');
+    var titleEl = el.querySelector('.acc-title');
+    var num     = numEl ? numEl.textContent.replace(/\s+/g, '') : '';
+    var title   = titleEl ? titleEl.textContent.replace(/\s+/g, ' ').trim() : '';
+    var panel   = el.querySelector('.acc-panel');
+    var body    = '';
+    if(panel){
+      body = panel.textContent || '';
+      var nodes = panel.querySelectorAll('img,a,button');
+      for(var n = 0; n < nodes.length; n++){
+        body += ' ' + (nodes[n].getAttribute('alt') || '') + ' ' + (nodes[n].getAttribute('aria-label') || '')
+              + ' ' + (nodes[n].getAttribute('title') || '');
+      }
+    }
+    var kw = KEYWORDS[el.id] || [];
+    var kwNorm = [];
+    for(var k = 0; k < kw.length; k++){
+      var nk = norm(kw[k]);
+      if(nk && kwNorm.indexOf(nk) < 0) kwNorm.push(nk);
+    }
+    return {
+      el: el, g: g, i: i, num: num, title: title,
+      label: /^[0-9]+$/.test(num) ? (num + ' ' + title) : title,
+      kwNorm: kwNorm,
+      titleNorm: norm(title),
+      titleCho: cho(title),
+      hay: norm(title + ' ' + kw.join(' ') + ' ' + body),
+      hayCho: cho(title + ' ' + kw.join(' '))
+    };
+  }
+
+  var IDX = [];
+  for(var gi = 0; gi < GROUPS.length; gi++){
+    var g = GROUPS[gi];
+    g.items = Array.prototype.slice.call(g.list.querySelectorAll('details.acc[data-acc]'));
+    for(var ii = 0; ii < g.items.length; ii++) IDX.push(makeRec(g.items[ii], g, IDX.length));
+  }
+  if(!IDX.length) return;
+
+  /* 문서빈도(IDF) — 여러 항목에 흔한 키워드(예: 사용법·홈페이지)는 가중치를 낮춘다 */
+  var DF = {};
+  for(var d = 0; d < IDX.length; d++){
+    for(var dk = 0; dk < IDX[d].kwNorm.length; dk++){
+      var key = IDX[d].kwNorm[dk];
+      DF[key] = (DF[key] || 0) + 1;
+    }
+  }
+  function idf(k){
+    var df = DF[k] || 1;
+    return 1 + 0.32 * Math.log(1 + IDX.length / df);
+  }
+
+  /* 점수: (A) 제목·키워드에 검색어가 통째로 들어오는 부분 입력
+           (B) 문장 속에 항목 키워드가 들어있는 문장형 입력(예: 홈페이지전자계약서 사용법) */
+  function score(rec, qRaw){
+    var q = norm(qRaw);
+    if(!q) return 0;
+    var best = 0, hits = 0, maxW = 0, i, k, v, len, w;
+
+    if(rec.titleNorm){
+      if(rec.titleNorm === q) best = 130;
+      else if(rec.titleNorm.indexOf(q) === 0) best = 100;
+      else if(rec.titleNorm.indexOf(q) >= 0) best = 75;
+    }
+    for(i = 0; i < rec.kwNorm.length; i++){
+      k = rec.kwNorm[i];
+      if(k === q) v = 120;
+      else if(k.indexOf(q) === 0) v = 95;
+      else if(q.length >= 2 && k.indexOf(q) >= 0) v = 70;
+      else v = 0;
+      if(v > best) best = v;
+    }
+    if(best === 0 && q.length >= 2 && rec.hay.indexOf(q) >= 0) best = 65;
+    if(best === 0 && q.length >= 2 && /^[\u3131-\u314E]+$/.test(q)){
+      if(rec.titleCho.indexOf(q) >= 0) best = 95;
+      else if(rec.hayCho.indexOf(q) >= 0) best = 65;
+    }
+
+    for(i = 0; i < rec.kwNorm.length; i++){
+      k = rec.kwNorm[i];
+      len = k.length;
+      if(len < 2) continue;
+      if(q.indexOf(k) >= 0){
+        hits++;
+        w = (20 + len * 8) * idf(k);
+        if(w > maxW) maxW = w;
+      }
+    }
+    var bScore = 0;
+    if(hits > 0){
+      bScore = maxW + (hits - 1) * 10;
+      if(bScore > 220) bScore = 220;
+    }
+    return best > bScore ? best : bScore;
+  }
+
+  var autoOpenEl = null;
+
+  function clearAuto(){
+    if(autoOpenEl){
+      if(autoOpenEl.open) autoOpenEl.open = false;
+      autoOpenEl = null;
+    }
+  }
+
+  function syncClear(){ clearBtn.hidden = input.value.length === 0; }
+
+  function setStatus(html, empty){
+    if(!html){
+      statusEl.innerHTML = '';
+      statusEl.hidden = true;
+      statusEl.classList.remove('is-empty');
+      return;
+    }
+    statusEl.innerHTML = html;
+    statusEl.hidden = false;
+    statusEl.classList.toggle('is-empty', !!empty);
+  }
+
+  /* 모든 항목을 원래 목록·원래 순서로 되돌린다 (검색 결과에 있던 항목 포함) */
+  function resetItems(){
+    for(var i = 0; i < GROUPS.length; i++){
+      var g = GROUPS[i];
+      for(var j = 0; j < g.items.length; j++) g.list.appendChild(g.items[j]);
+    }
+  }
+
+  function restoreLists(){
+    resetItems();
+    for(var i = 0; i < GROUPS.length; i++){
+      GROUPS[i].list.hidden = false;
+      if(GROUPS[i].wrap) GROUPS[i].wrap.hidden = false;
+    }
+    results.hidden = true;
+  }
+
+  function showAll(){
+    clearAuto();
+    restoreLists();
+    input.value = '';
+    syncClear();
+    setStatus('');
+  }
+
+  function reveal(el){
+    window.setTimeout(function(){
+      if(!el.open) return;
+      var head = el.querySelector('summary') || el;
+      var r = head.getBoundingClientRect();
+      if(r.top < 6 || r.top > window.innerHeight - 90){
+        window.scrollTo({ top: Math.max(0, window.scrollY + r.top - 14), behavior: 'smooth' });
+      }
+    }, 90);
+  }
+
+  function apply(){
+    var raw = input.value;
+    syncClear();
+    if(!norm(raw)){ showAll(); return; }
+
+    var hits = [], i, s;
+    for(i = 0; i < IDX.length; i++){
+      s = score(IDX[i], raw);
+      if(s > 0) hits.push({ rec: IDX[i], s: s, i: i });
+    }
+    hits.sort(function(a, b){ return (b.s - a.s) || (a.i - b.i); });
+
+    /* 이전 검색 결과를 원래 자리로 되돌린 뒤, 일치 항목만 결과 목록에 순위대로 배치 */
+    resetItems();
+    /* 원래 목록은 숨기고, 일치 항목만 검색 결과 목록으로 옮겨 순위대로 배치 */
+    for(i = 0; i < GROUPS.length; i++){
+      GROUPS[i].list.hidden = true;
+      if(GROUPS[i].wrap) GROUPS[i].wrap.hidden = true;
+    }
+    for(i = 0; i < hits.length; i++) results.appendChild(hits[i].rec.el);
+    results.hidden = hits.length === 0;
+
+    var opened = null;
+    if(hits.length === 1){
+      opened = hits[0].rec;
+    } else if(hits.length > 1){
+      var top = hits[0].s, second = hits[1].s;
+      if(top >= 45 && (top >= second * 1.3 || top - second >= 10)) opened = hits[0].rec;
+    }
+
+    if(autoOpenEl && (!opened || autoOpenEl !== opened.el)){
+      if(autoOpenEl.open) autoOpenEl.open = false;
+      autoOpenEl = null;
+    }
+    if(opened){
+      autoOpenEl = opened.el;
+      if(!opened.el.open) opened.el.open = true;
+      reveal(opened.el);
+    }
+
+    if(hits.length === 0){
+      setStatus(ICON_WARN + '<span>' + EMPTY_MSG + '</span><button type="button" class="search-reset">전체 보기</button>', true);
+    } else {
+      var msg;
+      if(opened){
+        msg = '<b>' + esc(opened.label) + '</b> 항목을 펼쳤습니다';
+        if(hits.length > 1) msg = '<b class="hit">' + hits.length + '</b>개 중 가장 관련 있는 ' + msg;
+      } else {
+        msg = '<b class="hit">' + hits.length + '</b>개 항목이 일치합니다';
+      }
+      setStatus(ICON_FIND + '<span>' + msg + '</span>', false);
+    }
+  }
+
+  var timer = null;
+  function schedule(){
+    if(timer) clearTimeout(timer);
+    timer = setTimeout(apply, 100);
+  }
+
+  input.addEventListener('input', schedule);
+  input.addEventListener('search', schedule);
+  input.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' || e.key === 'Esc'){ input.value = ''; apply(); }
+  });
+  clearBtn.addEventListener('click', function(){ input.value = ''; apply(); input.focus(); });
+  statusEl.addEventListener('click', function(e){
+    var t = e.target;
+    while(t && t !== statusEl){
+      if(t.classList && t.classList.contains('search-reset')){ showAll(); return; }
+      t = t.parentNode;
+    }
+  });
+
+  function fitPlaceholder(){
+    var narrow = false;
+    try { narrow = window.matchMedia('(max-width: 460px)').matches; } catch(err){ narrow = false; }
+    input.placeholder = narrow ? PH_NARROW : PH_FULL;
+  }
+  fitPlaceholder();
+  window.addEventListener('resize', fitPlaceholder);
 })();
 
 </script>
