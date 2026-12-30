@@ -165,6 +165,30 @@ button{font-family:inherit}
 .b-sms-in:active{opacity:.88}
 .b-info-line{font-size:11.5px;color:var(--muted);margin-top:7px;line-height:1.5}
 .b-other{font-size:12.5px;color:var(--ink-2)}
+.b-pick-hint{font-size:11.5px;font-weight:700;color:var(--sage-deep);background:var(--sage-soft-2);border:1px dashed #C4D4BB;border-radius:8px;padding:5px 9px;margin:4px 0 6px;line-height:1.45;word-break:keep-all}
+.b-room.b-room-pick{display:flex;align-items:flex-start;gap:9px;width:100%;min-height:48px;margin:0 0 6px;padding:9px 10px;border:1.5px solid var(--line);border-radius:11px;background:#FCFBF7;text-align:left;font-family:inherit;color:var(--ink);cursor:pointer;-webkit-appearance:none;appearance:none;transition:background .14s,border-color .14s,box-shadow .14s,transform .08s}
+.b-room.b-room-pick:last-child{padding-bottom:9px;border-bottom:1.5px solid var(--line)}
+.b-room.b-room-pick:active{transform:scale(.99)}
+.b-room.b-room-pick[aria-pressed="true"]{background:var(--sage-soft);border-color:#7E9A74;box-shadow:0 0 0 2px rgba(94,115,85,.13)}
+.b-tick{flex:none;width:22px;height:22px;margin-top:1px;border-radius:50%;border:1.8px solid #B9C4B1;background:#fff;display:flex;align-items:center;justify-content:center;box-sizing:border-box;transition:background .14s,border-color .14s}
+.b-tick svg{width:14px;height:14px;stroke:#fff;stroke-width:3.2;display:none}
+.b-room.b-room-pick[aria-pressed="true"] .b-tick{background:var(--sage-deep);border-color:var(--sage-deep)}
+.b-room.b-room-pick[aria-pressed="true"] .b-tick svg{display:block}
+.b-room-body{flex:1;min-width:0;display:block}
+.b-room-body .b-roomname{display:block}
+.b-faq-card{margin-top:2px;padding:2px 11px;border:1px solid #D6E1CE;border-radius:12px;background:var(--sage-soft-2)}
+.b-faq-row{display:flex;align-items:flex-start;gap:9px;padding:9px 0;border-bottom:1px dashed #D3DFCB}
+.b-faq-row:last-child{border-bottom:0}
+.b-faq-k{flex:none;font-size:11px;font-weight:800;color:#fff;background:var(--sage);border-radius:999px;padding:2px 8px;line-height:1.55;white-space:nowrap;letter-spacing:-.1px}
+.b-faq-v{flex:1;min-width:0;font-size:12.5px;font-weight:600;color:var(--ink-2);line-height:1.55;word-break:keep-all}
+.b-faq-v b{font-weight:800;color:var(--sage-deep)}
+.b-faq-sub{display:block;font-size:11.5px;font-weight:600;color:var(--muted);margin-top:1px}
+.b-hour-list{display:flex;flex-direction:column;gap:6px;margin-top:7px}
+.b-hour{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:5px 9px 5px 11px;border:1px solid #CBDCC4;border-radius:10px;background:#fff}
+.b-hour-id{font-size:12.5px;font-weight:800;color:var(--sage-deep);letter-spacing:.1px;white-space:nowrap}
+.b-hour-btn{flex:none;display:inline-flex;align-items:center;gap:3px;min-height:34px;padding:6px 11px;border-radius:999px;background:var(--sage-deep);color:#F8F6EF;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.b-hour-btn:active{opacity:.88}
+.b-hour-btn span{font-size:11px;line-height:1}
 
 .hlbox{background:var(--sage-soft);border:1px solid #D6E1CE;border-radius:11px;padding:8px 10px;margin-bottom:9px}
 .hl-row{display:flex;gap:7px;font-size:12px;line-height:1.5}
@@ -427,6 +451,14 @@ function stdButtons(branchName){
     {label: '문자 보내기 (010-4917-9202)', sms: {branch: branchName || ''}, solid: true}
   ];
 }
+function branchButtons(branchName){
+  var out = [];
+  stdButtons(branchName).forEach(function(b){
+    if (b.sms) out.push({label: '자주 묻는 질문', act: 'faq'});
+    out.push(b);
+  });
+  return out;
+}
 function btnHtml(b){
   if (b.sms){
     var href = smsHref(b.sms.branch || '', b.sms.room || '');
@@ -458,6 +490,7 @@ function addUser(text){
 function addBot(reply){
   var el = document.createElement('div');
   el.className = 'msg bot';
+  if (reply.branchName) el.setAttribute('data-branch-name', reply.branchName);
   var btns = (reply.buttons || []).slice();
   var html = reply.html || '';
   var smsIdx = -1;
@@ -518,6 +551,7 @@ function welcome(){
       {label: GROUPS['region-west'].label, act: 'group', val: 'region-west'},
       {label: GROUPS['region-east'].label, act: 'group', val: 'region-east'},
       {label: GROUPS['region-capital'].label, act: 'group', val: 'region-capital'},
+      {label: '자주 묻는 질문 (이용 안내)', act: 'faq'},
       {label: '방문 예약 / 기타 문의', act: 'visit'}
     ]
   };
@@ -535,8 +569,55 @@ function groupReply(gid){
     buttons: G.ids.map(chip).concat(stdButtons())
   };
 }
+/* 시간제 피아노방 네이버 예약 (공식 스튜디오 페이지의 예약하기 링크 / 네이버 플레이스 예약 URL에서 확인) */
+var HOUR_BOOK = {
+  '염창1호점': 'https://m.booking.naver.com/booking/10/bizes/279551/search',
+  '영통1호점': 'https://m.booking.naver.com/booking/10/bizes/1188379/search'
+};
+function hourItem(branchId, roomLabel){
+  var url = HOUR_BOOK[branchId];
+  if (!url) return '';
+  return '<div class="b-hour"><span class="b-hour-id">' + esc(roomLabel) + '</span>'
+    + '<a class="b-hour-btn" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">네이버 예약 <span aria-hidden="true">↗</span></a></div>';
+}
+function pickableHtml(b){
+  if (!b.rooms || !b.rooms.length){
+    if (!(b.piano && b.piano.length && HOUR_BOOK[b.id])) return b.html;
+  }
+  var tmp = document.createElement('div');
+  tmp.innerHTML = b.html;
+  var rooms = tmp.querySelectorAll('.b-room');
+  Array.prototype.forEach.call(rooms, function(el){
+    var nm = el.querySelector('.b-roomname');
+    var rid = nm ? nm.textContent.replace(/^[\s▪]+/, '').trim() : '';
+    if (!rid) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'b-room b-room-pick';
+    btn.setAttribute('data-pick-room', rid);
+    btn.setAttribute('aria-pressed', 'false');
+    btn.innerHTML = '<span class="b-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="b-room-body">' + el.innerHTML + '</div>';
+    el.parentNode.replaceChild(btn, el);
+  });
+  var sec = tmp.querySelector('.b-sec');
+  if (sec){
+    var hint = document.createElement('div');
+    hint.className = 'b-pick-hint';
+    hint.textContent = '보고 싶은 방을 눌러 여러 개 선택할 수 있어요';
+    sec.parentNode.insertBefore(hint, sec.nextSibling);
+  }
+  var pb = tmp.querySelector('.b-piano');
+  if (pb && b.piano && b.piano.length && HOUR_BOOK[b.id]){
+    var rows = b.piano.map(function(n){ return hourItem(b.id, 'ROOM ' + n); }).join('');
+    pb.innerHTML = '<div class="b-piano-t">※ 시간제 피아노방 · 네이버 예약</div>'
+      + '<div class="b-hour-list">' + rows + '</div>'
+      + '<div class="b-piano-s">방 번호 옆 버튼을 누르면 네이버 예약 페이지로 바로 이동해요.</div>';
+  }
+  return tmp.innerHTML;
+}
 function branchReply(id, hlRows){
-  var b = BY_ID[id];
+  var b = (id && typeof id === 'object') ? id : BY_ID[id];
+  if (!b) return fallbackReply();
   state.branch = b.name;
   var hl = '';
   if (hlRows && hlRows.length){
@@ -544,7 +625,29 @@ function branchReply(id, hlRows){
       return '<div class="hl-row"><span class="hl-k">' + esc(h.k) + '</span><span class="hl-v">' + h.v + '</span></div>';
     }).join('') + '</div>';
   }
-  return { html: hl + b.html, buttons: stdButtons(b.name) };
+  return { html: hl + pickableHtml(b), buttons: branchButtons(b.name), branchName: b.name };
+}
+function faqReply(){
+  var html = '<div class="b-head"><div class="b-title">❓ 자주 묻는 질문 (이용 안내)</div></div>'
+    + '<div class="b-faq-card">'
+    + '<div class="b-faq-row"><span class="b-faq-k">드럼</span><span class="b-faq-v"><b>부평 지하, 염창4호점(드럼 전용)</b> 가능해요.<span class="b-faq-sub">(그 외 지점 불가)</span></span></div>'
+    + '<div class="b-faq-row"><span class="b-faq-k">관악기</span><span class="b-faq-v"><b>구래점</b>만 가능해요.<span class="b-faq-sub">(그 외 전 지점 불가)</span></span></div>'
+    + '<div class="b-faq-row"><span class="b-faq-k">이용 시간</span><span class="b-faq-v">전 지점 <b>24시간</b> 이용 가능해요.</span></div>'
+    + '<div class="b-faq-row"><span class="b-faq-k">관리비·전기세</span><span class="b-faq-v">전 지점 <b>포함</b>이에요.</span></div>'
+    + '</div>';
+  return { html: html, buttons: [
+    {label: '처음으로', act: 'home'},
+    {label: '다른 지점 보기', act: 'other'},
+    {label: '방문 예약 안내', act: 'visit'}
+  ]};
+}
+function isFaqQuery(q, c){
+  if (!/(드럼|관악기|24시간|이십사시간|관리비|전기세|전기요금|faq|자주묻는|자주하는|이용안내|이용시간)/.test(c)) return false;
+  var f = q.flags;
+  if (q.branchHits.length) return false;
+  if (f.piano || f.discount || f.parking || f.construction || f.deposit || f.hvac || f.visit || f.vacancy || f.addr || f.priceWord) return false;
+  if (q.feats.window !== null || q.feats.loft || q.feats.terrace || q.feats.pillar !== null || q.price || q.size || q.cheapest) return false;
+  return true;
 }
 function visitReply(branch){
   var html = '<div class="b-head"><div class="b-title">📍 SMC음악연습실 방문 예약 안내</div></div>'
@@ -561,8 +664,10 @@ function pianoReply(emphId){
   else if (emphId === '영통1호점') hl = '<div class="hlbox"><div class="hl-row"><span class="hl-k">영통1호점</span><span class="hl-v">시간제 피아노방 (ROOM 01) — 네이버 예약</span></div></div>';
   var html = hl
     + '<div class="b-head"><div class="b-title">🎹 시간제 피아노방 · 네이버 예약</div></div>'
-    + '<div class="b-room"><div class="b-roomname">▪ 염창1호점</div><div class="b-spec">시간제 피아노방 (ROOM 14 · 16)</div><div class="b-piano-s">네이버 예약으로 이용하실 수 있습니다.</div></div>'
-    + '<div class="b-room"><div class="b-roomname">▪ 영통1호점</div><div class="b-spec">시간제 피아노방 (ROOM 01)</div><div class="b-piano-s">네이버 예약으로 이용하실 수 있습니다.</div></div>'
+    + '<div class="b-room"><div class="b-roomname">▪ 염창1호점</div><div class="b-spec">시간제 피아노방 (ROOM 14 · 16)</div>'
+    + '<div class="b-hour-list">' + hourItem('염창1호점', 'ROOM 14') + hourItem('염창1호점', 'ROOM 16') + '</div></div>'
+    + '<div class="b-room"><div class="b-roomname">▪ 영통1호점</div><div class="b-spec">시간제 피아노방 (ROOM 01)</div>'
+    + '<div class="b-hour-list">' + hourItem('영통1호점', 'ROOM 01') + '</div></div>'
     + '<div class="b-info-line">※ 시간제 피아노방은 월 대여 공실에 포함되지 않습니다.</div>';
   return { html: html, buttons: [chip('염창1호점'), chip('영통1호점')].concat(stdButtons()) };
 }
@@ -1081,6 +1186,8 @@ function routeText(raw){
 
   var q = extractQuery(text);
 
+  if (isFaqQuery(q, c)) return faqReply();
+
   if (q.pianoTopic) return pianoReply(q.branchHits[0] || (c.indexOf('염창') >= 0 ? '염창1호점' : null));
 
   var hasFilter = (q.feats.window !== null) || q.feats.drum || q.feats.loft || q.feats.terrace
@@ -1201,6 +1308,8 @@ chat.addEventListener('click', function(e){
   switch (act){
     case 'other': reply = otherReply(); break;
     case 'visit': reply = visitReply(state.branch || ''); break;
+    case 'faq': reply = faqReply(); break;
+    case 'home': goHome(); return;
     case 'branch': reply = branchReply(val, null); break;
     case 'group': reply = groupReply(val); break;
     default: reply = fallbackReply();
@@ -1208,12 +1317,45 @@ chat.addEventListener('click', function(e){
   pushExchange(label, reply);
 });
 
-homeBtn.addEventListener('click', function(){
-  if (busy) return;
+function goHome(){
   state.branch = '';
   chat.innerHTML = '';
   addBot(welcome());
   chat.scrollTop = 0;
+}
+homeBtn.addEventListener('click', function(){
+  if (busy) return;
+  goHome();
+});
+
+/* ─────────── multi-room SMS pick ─────────── */
+function selectedRooms(msg){
+  return Array.prototype.map.call(msg.querySelectorAll('.b-room-pick[aria-pressed="true"]'), function(el){
+    return el.getAttribute('data-pick-room');
+  });
+}
+function updateMsgSms(msg){
+  var a = msg.querySelector('.b-sms-in');
+  if (!a) return;
+  var branch = msg.getAttribute('data-branch-name') || '';
+  var rooms = selectedRooms(msg);
+  a.setAttribute('href', smsHref(branch, rooms.join(', ')));
+  var lbl = a.querySelector('span');
+  if (lbl) lbl.textContent = rooms.length
+    ? ('선택한 ' + rooms.length + '개 방 문자 보내기 (' + PHONE + ')')
+    : ('문자 보내기 (' + PHONE + ')');
+}
+chat.addEventListener('click', function(e){
+  if (e.target && e.target.closest && e.target.closest('.b-hour-btn')){
+    e.stopPropagation();
+    return;
+  }
+  var pick = e.target && e.target.closest ? e.target.closest('.b-room-pick') : null;
+  if (!pick) return;
+  var msg = pick.closest('.msg');
+  if (!msg) return;
+  pick.setAttribute('aria-pressed', pick.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+  updateMsgSms(msg);
 });
 
 inputForm.addEventListener('submit', function(e){
@@ -1260,7 +1402,7 @@ if (startBranch){
   addBot(welcome());
 }
 document.documentElement.setAttribute('data-ready', '1');
-window.SMC_DEBUG = { routeText: routeText, extractQuery: extractQuery };
+window.SMC_DEBUG = { routeText: routeText, extractQuery: extractQuery, faqReply: faqReply };
 })();
 </script>
 </body>
