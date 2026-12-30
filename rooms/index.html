@@ -172,17 +172,22 @@ button{font-family:inherit}
 .b-sms-phone{display:inline-block;white-space:nowrap;font-size:12px;font-weight:600;opacity:.92}
 .b-info-line{font-size:11.5px;color:var(--muted);margin-top:7px;line-height:1.5}
 .b-other{font-size:12.5px;color:var(--ink-2)}
-.b-pick-hint{font-size:11.5px;font-weight:700;color:var(--sage-deep);background:var(--sage-soft-2);border:1px dashed #C4D4BB;border-radius:8px;padding:5px 9px;margin:4px 0 6px;line-height:1.45;word-break:keep-all}
-.b-room.b-room-pick{display:flex;align-items:flex-start;gap:9px;width:100%;min-height:48px;margin:0 0 6px;padding:9px 10px;border:1.5px solid var(--line);border-radius:11px;background:#FCFBF7;text-align:left;font-family:inherit;color:var(--ink);cursor:pointer;-webkit-appearance:none;appearance:none;transition:background .14s,border-color .14s,box-shadow .14s,transform .08s}
-.b-room.b-room-pick:last-child{padding-bottom:9px;border-bottom:1.5px solid var(--line)}
+.b-pick-hint{font-size:11px;font-weight:700;color:var(--sage-deep);background:var(--sage-soft-2);border:1px dashed #C4D4BB;border-radius:8px;padding:4px 8px;margin:3px 0 5px;line-height:1.4;word-break:keep-all}
+.b-room.b-room-pick{display:flex;align-items:center;gap:8px;width:100%;min-height:46px;margin:0 0 5px;padding:7px 10px;border:1.5px solid var(--line);border-radius:10px;background:#FCFBF7;text-align:left;font-family:inherit;color:var(--ink);cursor:pointer;-webkit-appearance:none;appearance:none;transition:background .14s,border-color .14s,box-shadow .14s,transform .08s}
+.b-room.b-room-pick:last-child{padding-bottom:7px;border-bottom:1.5px solid var(--line)}
 .b-room.b-room-pick:active{transform:scale(.99)}
 .b-room.b-room-pick[aria-pressed="true"]{background:var(--sage-soft);border-color:#7E9A74;box-shadow:0 0 0 2px rgba(94,115,85,.13)}
-.b-tick{flex:none;width:22px;height:22px;margin-top:1px;border-radius:50%;border:1.8px solid #B9C4B1;background:#fff;display:flex;align-items:center;justify-content:center;box-sizing:border-box;transition:background .14s,border-color .14s}
+.b-tick{flex:none;width:22px;height:22px;margin-top:0;border-radius:50%;border:1.8px solid #B9C4B1;background:#fff;display:flex;align-items:center;justify-content:center;box-sizing:border-box;transition:background .14s,border-color .14s}
 .b-tick svg{width:14px;height:14px;stroke:#fff;stroke-width:3.2;display:none}
 .b-room.b-room-pick[aria-pressed="true"] .b-tick{background:var(--sage-deep);border-color:var(--sage-deep)}
 .b-room.b-room-pick[aria-pressed="true"] .b-tick svg{display:block}
 .b-room-body{flex:1;min-width:0;display:block}
 .b-room-body .b-roomname{display:block}
+.b-room-top{display:flex;align-items:center;gap:6px;min-height:20px}
+.b-room-top .b-roomname{flex:0 1 auto;min-width:0;font-size:12.5px;line-height:1.3;white-space:nowrap}
+.b-room-top .b-price{margin:0 0 0 auto;flex:none;font-size:13px;font-weight:800;line-height:1.3;white-space:nowrap}
+.b-room-top .b-moveout{flex:none;margin:0;font-size:10px;font-weight:700;padding:1px 6px;line-height:1.4;letter-spacing:-.2px;white-space:nowrap}
+.b-room-body .b-spec{margin-top:2px;font-size:11px;line-height:1.35;word-break:keep-all}
 .b-hour-list{display:flex;flex-direction:column;gap:6px;margin-top:7px}
 .b-hour{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:5px 9px 5px 11px;border:1px solid #CBDCC4;border-radius:10px;background:#fff}
 .b-hour-id{font-size:12.5px;font-weight:800;color:var(--sage-deep);letter-spacing:.1px;white-space:nowrap}
@@ -654,7 +659,15 @@ function pickableHtml(b){
     btn.className = 'b-room b-room-pick';
     btn.setAttribute('data-pick-room', rid);
     btn.setAttribute('aria-pressed', 'false');
-    btn.innerHTML = '<span class="b-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="b-room-body">' + el.innerHTML + '</div>';
+    var specEl = el.querySelector('.b-spec');
+    var priceEl = el.querySelector('.b-price');
+    var mvEl = el.querySelector('.b-moveout');
+    var priceTxt = priceEl ? priceEl.textContent.replace(/\s*원\s*$/, '').trim() : '';
+    var compact = '<div class="b-room-top"><span class="b-roomname">' + nm.innerHTML.trim() + '</span>'
+      + (mvEl ? mvEl.outerHTML : '')
+      + (priceTxt ? '<span class="b-price">' + priceTxt + '</span>' : '') + '</div>'
+      + (specEl ? '<div class="b-spec">' + specEl.innerHTML + '</div>' : '');
+    btn.innerHTML = '<span class="b-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="b-room-body">' + compact + '</div>';
     el.parentNode.replaceChild(btn, el);
   });
   var sec = tmp.querySelector('.b-sec');
