@@ -1418,7 +1418,34 @@ inputForm.addEventListener('submit', function(e){
   pushExchange(v, routeText(v));
 });
 
+/* ─────────── 2-week rotating access code check ─────────── */
+var REQUIRED_KEY = '2701k9';
+function getQueryKey(){
+  try { return (new URLSearchParams(window.location.search).get('k') || '').trim(); } catch(e){ return ''; }
+}
+function isKeyValid(){
+  return !REQUIRED_KEY || getQueryKey() === REQUIRED_KEY;
+}
+function showExpiredScreen(){
+  var styleLock = document.createElement('style');
+  styleLock.textContent = '#homeBtn, .inputbar, .ft-note { display:none !important; }';
+  document.head.appendChild(styleLock);
+  var subEl = document.querySelector('.hd-status');
+  if (subEl) subEl.innerHTML = '<span class="dot" style="background:#B5A996" aria-hidden="true"></span>링크 만료 안내';
+  chat.innerHTML = '<div style="margin:auto 8px;padding:34px 22px;background:#FFFFFF;border:1.2px solid #E2DBD0;border-radius:20px;text-align:center;box-shadow:0 6px 24px rgba(45,42,36,.06)">'
+    + '<div style="font-size:32px;margin-bottom:10px">🔒</div>'
+    + '<div style="font-size:17px;font-weight:800;color:#1F241D;margin-bottom:8px">안내 기간이 만료된 링크입니다</div>'
+    + '<div style="font-size:13.5px;line-height:1.65;color:#5E6258;margin-bottom:20px">최신 공실·도면·할인 정보는<br>아래 번호로 문자 주시면<br>새 안내 링크를 바로 보내 드리겠습니다.</div>'
+    + '<a href="sms:01049179202?body=' + encodeURIComponent('안녕하세요! SMC음악연습실 최신 공실 안내 링크 요청드립니다.\n· 문의 지점: ') + '" '
+    + 'style="display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;max-width:260px;padding:13px 16px;border-radius:12px;background:#4A5F41;color:#FFFFFF;font-size:14px;font-weight:700;text-decoration:none">'
+    + '문자 보내기 (010-4917-9202)</a>'
+    + '</div>';
+}
+
 /* ─────────── init ─────────── */
+if (!isKeyValid()){
+  showExpiredScreen();
+} else {
 function findBranchFromQuery(){
   try {
     var qs = new URLSearchParams(window.location.search);
@@ -1449,6 +1476,7 @@ if (startBranch){
   chat.scrollTop = 0;
 } else {
   addBot(welcome());
+}
 }
 document.documentElement.setAttribute('data-ready', '1');
 window.SMC_DEBUG = { routeText: routeText, extractQuery: extractQuery };

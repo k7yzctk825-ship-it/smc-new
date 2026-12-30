@@ -42,7 +42,7 @@ h1{margin:0;font-size:16px;font-weight:800}
     <div class="logo"><img src="smc-mark.png" alt="SMC"></div>
     <div>
       <h1>지점 링크 1탭 복사판</h1>
-      <div class="sub">지점 누르면 인사말 + 전용 링크 즉시 복사!</div>
+      <div class="sub">현재 코드: 2701k9 · 다음 교체 2027-01-15</div>
     </div>
   </div>
   <input id="q" class="search" type="search" placeholder="지점 빠른 검색 (예: 부평, 홍대, 노원)">
@@ -58,7 +58,8 @@ h1{margin:0;font-size:16px;font-weight:800}
 </div>
 <div class="toast" id="toast">✅ 복사 완료! 문자에 붙여넣기 하세요</div>
 <script>
-var BASE = 'https://k7yzctk825-ship-it.github.io/smc-new/rooms/?b=';
+var KEY = '2701k9';
+var BASE = 'https://k7yzctk825-ship-it.github.io/smc-new/rooms/?k=' + KEY + '&b=';
 var GROUPS = [{"group": "west", "title": "서울 서부 (7)", "names": ["마포구청점", "홍대점", "까치산점", "등촌1호점", "염창1호점", "염창3호점", "염창4호점"]}, {"group": "east", "title": "서울 동부·북부·중구 (5)", "names": ["태릉입구점", "방이점", "잠실동점", "청구역점", "노원점"]}, {"group": "capital", "title": "경기·인천 (7)", "names": ["안양점", "부평시장점", "구래점", "영통1호점", "동오역점", "군포점", "예술회관점"]}];
 var toastEl = document.getElementById('toast');
 var timer = null;
