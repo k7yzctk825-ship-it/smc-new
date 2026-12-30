@@ -423,10 +423,36 @@ BRANCHES.forEach(function(b){
 ALIAS_PAIRS.sort(function(x, y){ return y.alias.length - x.alias.length; });
 
 /* ─────────── sms ─────────── */
+function smsRoomLabel(id){
+  var s = String(id || '').replace(/^ROOM\s+/i, '').trim();
+  if (/^\d+$/.test(s)) s = String(parseInt(s, 10));
+  return s + '번';
+}
+function smsRoomPrice(branch, id){
+  var b = BY_ID[branch] || null;
+  if (!b){
+    for (var i = 0; i < BRANCHES.length; i++){
+      if (BRANCHES[i].name === branch){ b = BRANCHES[i]; break; }
+    }
+  }
+  if (!b || !b.rooms) return null;
+  for (var j = 0; j < b.rooms.length; j++){
+    if (b.rooms[j].id === id) return b.rooms[j].price;
+  }
+  return null;
+}
 function smsHref(branch, room){
+  var list = Array.isArray(room) ? room : (room ? [room] : []);
+  var roomLine = '· 방 번호 : ';
+  if (list.length){
+    roomLine = '· 방 번호 :\n' + list.map(function(id){
+      var price = smsRoomPrice(branch, id);
+      return '  - ' + smsRoomLabel(id) + (price != null ? ' (월 ' + price + '만)' : '');
+    }).join('\n');
+  }
   var body = '안녕하세요,\nSMC음악연습실 방문 예약 문의드립니다.\n\n'
     + '· 지점명 : ' + (branch || '') + '\n'
-    + '· 방 번호 : ' + (room || '') + '\n'
+    + roomLine + '\n'
     + '· 방문 날짜 : \n'
     + '· 시간 : ';
   var ios = /iPhone|iPad|iPod/i.test(navigator.userAgent || '');
@@ -1326,7 +1352,7 @@ function updateMsgSms(msg){
   if (!a) return;
   var branch = msg.getAttribute('data-branch-name') || '';
   var rooms = selectedRooms(msg);
-  a.setAttribute('href', smsHref(branch, rooms.join(', ')));
+  a.setAttribute('href', smsHref(branch, rooms));
   var lbl = a.querySelector('span');
   if (lbl) lbl.innerHTML = rooms.length
     ? ('선택한 ' + rooms.length + '개 방 문자 보내기 <br><span class="b-sms-phone">(' + PHONE + ')</span>')
