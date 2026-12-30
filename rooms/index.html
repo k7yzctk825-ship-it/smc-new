@@ -163,6 +163,8 @@ button{font-family:inherit}
 .b-cta-sub{font-size:12.5px;color:#2E4226;font-weight:700;line-height:1.5}
 .b-sms-in{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin-top:8px;padding:11px 13px;border-radius:11px;background:var(--sage-deep);color:#F8F6EF;text-decoration:none;font-size:13px;font-weight:700;box-sizing:border-box;transition:opacity .12s}
 .b-sms-in:active{opacity:.88}
+.b-sms-in > span{line-height:1.4;word-break:keep-all;min-width:0}
+.b-sms-phone{display:inline-block;white-space:nowrap;font-size:12px;font-weight:600;opacity:.92}
 .b-info-line{font-size:11.5px;color:var(--muted);margin-top:7px;line-height:1.5}
 .b-other{font-size:12.5px;color:var(--ink-2)}
 .b-pick-hint{font-size:11.5px;font-weight:700;color:var(--sage-deep);background:var(--sage-soft-2);border:1px dashed #C4D4BB;border-radius:8px;padding:5px 9px;margin:4px 0 6px;line-height:1.45;word-break:keep-all}
@@ -1341,8 +1343,8 @@ function updateMsgSms(msg){
   var rooms = selectedRooms(msg);
   a.setAttribute('href', smsHref(branch, rooms.join(', ')));
   var lbl = a.querySelector('span');
-  if (lbl) lbl.textContent = rooms.length
-    ? ('선택한 ' + rooms.length + '개 방 문자 보내기 (' + PHONE + ')')
+  if (lbl) lbl.innerHTML = rooms.length
+    ? ('선택한 ' + rooms.length + '개 방 문자 보내기 <br><span class="b-sms-phone">(' + PHONE + ')</span>')
     : ('문자 보내기 (' + PHONE + ')');
 }
 chat.addEventListener('click', function(e){
