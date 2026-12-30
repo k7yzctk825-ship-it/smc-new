@@ -1378,23 +1378,22 @@ function findBranchFromQuery(){
     var clean = raw.replace(/\s+/g, '');
     for (var i = 0; i < BRANCHES.length; i++){
       var b = BRANCHES[i];
-      if (b.id === clean || b.name === clean || b.name.indexOf(clean) === 0 || b.id.replace(/(호점|점)$/, '') === clean.replace(/(호점|점)$/, '')) return b;
+      var bBase = b.id.replace(/(호점|점)$/, '');
+      var cBase = clean.replace(/(호점|점)$/, '');
+      if (b.id === clean || b.name === clean || b.name.indexOf(clean) === 0 || bBase === cBase) return b;
     }
-    var hit = findBranches(raw);
-    if (hit && hit.length === 1) return hit[0];
   } catch(e){}
   return null;
 }
 var startBranch = findBranchFromQuery();
 if (startBranch){
   state.branch = startBranch.id;
-  // 단일 지점 전용 모드: 다른 지점 보기 · 처음으로 · 하단 검색창 숨김
   var styleLock = document.createElement('style');
-  styleLock.textContent = '#resetBtn, .input-bar, .qrs button[data-act="other"], .qrs button[data-act="visit"] { display:none !important; }';
+  styleLock.textContent = '#homeBtn, .inputbar, .qrs button[data-act="other"], .qrs button[data-act="visit"] { display:none !important; }';
   document.head.appendChild(styleLock);
-  var subEl = document.querySelector('.h-sub');
-  if (subEl) subEl.innerHTML = '<span class="dot"></span> ' + esc(startBranch.name) + ' 공실 안내';
-  var r = branchReply(startBranch);
+  var subEl = document.querySelector('.hd-status');
+  if (subEl) subEl.innerHTML = '<span class="dot" aria-hidden="true"></span>' + esc(startBranch.name) + ' 공실 안내';
+  var r = branchReply(startBranch.id);
   r.buttons = (r.buttons || []).filter(function(bt){ return !!bt.sms; });
   addBot(r);
   chat.scrollTop = 0;
