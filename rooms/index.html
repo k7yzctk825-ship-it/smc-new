@@ -444,7 +444,7 @@ function smsRoomPrice(branch, id){
 var SMS_DIV = '────────────';
 function smsHref(branch, room){
   var list = Array.isArray(room) ? room : (room ? [room] : []);
-  var roomBlock = '방 번호 : \n';
+  var roomBlock = '방 번호 | \n';
   if (list.length){
     roomBlock = '방 번호\n' + list.map(function(id){
       var price = smsRoomPrice(branch, id);
@@ -452,13 +452,13 @@ function smsHref(branch, room){
     }).join('\n') + '\n';
   }
   var body = '안녕하세요,\nSMC음악연습실 방문 예약 문의드립니다.\n\n'
-    + '지점명 : ' + (branch || '') + '\n'
+    + '지점명 | ' + (branch || '') + '\n'
     + SMS_DIV + '\n'
     + roomBlock
     + SMS_DIV + '\n'
-    + '방문 날짜 : \n'
+    + '방문 날짜 | \n'
     + SMS_DIV + '\n'
-    + '시간 : ';
+    + '시간 | ';
   var ios = /iPhone|iPad|iPod/i.test(navigator.userAgent || '');
   return 'sms:' + PHONE_RAW + (ios ? '&' : '?') + 'body=' + encodeURIComponent(body);
 }
