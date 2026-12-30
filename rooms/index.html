@@ -437,15 +437,29 @@ function smsRoomLabel(id){
   if (/^\d+$/.test(s)) s = String(parseInt(s, 10));
   return s + '번';
 }
+function smsRoomPrice(branch, id){
+  var b = BY_ID[branch] || null;
+  if (!b){
+    for (var i = 0; i < BRANCHES.length; i++){
+      if (BRANCHES[i].name === branch){ b = BRANCHES[i]; break; }
+    }
+  }
+  if (!b || !b.rooms) return null;
+  for (var j = 0; j < b.rooms.length; j++){
+    if (b.rooms[j].id === id) return b.rooms[j].price;
+  }
+  return null;
+}
 function smsHref(branch, room){
   var list = Array.isArray(room) ? room : (room ? [room] : []);
   var roomLine = '· 방 번호 : ';
   if (list.length){
     roomLine = '· 방 번호 :\n' + list.map(function(id){
-      return smsRoomLabel(id);
+      var price = smsRoomPrice(branch, id);
+      return smsRoomLabel(id) + (price != null ? ' (월 ' + price + '만)' : '');
     }).join('\n');
   }
-  var body = '안녕하세요, SMC음악연습실 방문 예약 문의드립니다.\n'
+  var body = '안녕하세요,\nSMC음악연습실 방문 예약 드립니다.\n'
     + '· 지점명 : ' + (branch || '') + '\n'
     + roomLine + '\n'
     + '· 방문 날짜 : \n'
@@ -593,21 +607,20 @@ function hourItem(branchId, roomLabel){
 }
 /* 지점 카드 안에 표시하는 지점별 이용 안내 */
 var BRANCH_NOTES = {
-  '부평시장점': [{k: '드럼', v: '부평 지하 가능', no: '관악기 불가'}],
-  '염창4호점': [{k: '드럼', v: '드럼 전용'}],
-  '구래점': [{k: '관악기', v: '관악기 가능', no: '타악기 불가'}],
-  '동오역점': [{k: '드럼', v: '드럼 가능 (1~8번 방)', no: '관악기 불가'}]
+  '부평시장점': [{k: '🥁 드럼·관악기·타악기', v: '가능 (지하 드럼 전용)', inst: true}],
+  '염창4호점': [{k: '🥁 드럼·관악기·타악기', v: '가능 (드럼 전용)', inst: true}],
+  '구래점': [{k: '🎷 관악기', v: '관악기만 가능', no: '타악기 불가', inst: true}],
+  '동오역점': [{k: '🥁 드럼·관악기', v: '가능 (1~8번 드럼 전용)', inst: true}]
 };
 var INSTR_PLAIN = {k: '악기', v: '관악기·타악기 불가'};
 function branchFactsHtml(b){
   var notes = BRANCH_NOTES[b.id] || [];
   var rows = [{k: '이용 시간', v: '24시간 이용 가능'}].concat(notes.length ? notes : [INSTR_PLAIN]);
   return rows.map(function(r){
-    var inst = (r.k === '드럼' || r.k === '관악기');
-    var icon = r.k === '드럼' ? '🥁 ' : (r.k === '관악기' ? '🎷 ' : '');
+    var inst = !!r.inst;
     var wide = r.k.replace(/\s+/g, '').length >= 4 ? ' b-kv-wide' : '';
     var vHtml = esc(r.v) + (r.no ? ' <span class="b-inst-no">· ' + esc(r.no) + '</span>' : '');
-    return '<div class="b-kv' + wide + (inst ? ' b-kv-inst' : '') + '"><span class="k">' + esc(icon + r.k) + '</span><span class="v">' + vHtml + '</span></div>';
+    return '<div class="b-kv' + wide + (inst ? ' b-kv-inst' : '') + '"><span class="k">' + esc(r.k) + '</span><span class="v">' + vHtml + '</span></div>';
   }).join('');
 }
 /* 장기계약 할인 박스를 방 목록 아래 → 도면 보기 바로 아래(방 목록 위)로 이동 */
