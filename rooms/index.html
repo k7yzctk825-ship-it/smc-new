@@ -133,6 +133,7 @@ button{font-family:inherit}
 .b-kv{display:flex;gap:8px;font-size:12.5px;line-height:1.55;margin-top:3px}
 .b-kv .k{flex:none;width:44px;color:var(--sage);font-weight:700;letter-spacing:-.2px;white-space:nowrap}
 .b-kv .v{color:var(--ink-2);word-break:keep-all}
+.b-kv-wide .k{width:56px}
 .b-maprow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:4px}
 .b-map,.b-place{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:700;text-decoration:none;-webkit-tap-highlight-color:transparent;line-height:1.5}
 .b-map{background:#F0F5ED;border:1px solid #B8CCB0;color:#2E4226}
@@ -178,13 +179,6 @@ button{font-family:inherit}
 .b-room.b-room-pick[aria-pressed="true"] .b-tick svg{display:block}
 .b-room-body{flex:1;min-width:0;display:block}
 .b-room-body .b-roomname{display:block}
-.b-faq-card{margin-top:2px;padding:2px 11px;border:1px solid #D6E1CE;border-radius:12px;background:var(--sage-soft-2)}
-.b-faq-row{display:flex;align-items:flex-start;gap:9px;padding:9px 0;border-bottom:1px dashed #D3DFCB}
-.b-faq-row:last-child{border-bottom:0}
-.b-faq-k{flex:none;font-size:11px;font-weight:800;color:#fff;background:var(--sage);border-radius:999px;padding:2px 8px;line-height:1.55;white-space:nowrap;letter-spacing:-.1px}
-.b-faq-v{flex:1;min-width:0;font-size:12.5px;font-weight:600;color:var(--ink-2);line-height:1.55;word-break:keep-all}
-.b-faq-v b{font-weight:800;color:var(--sage-deep)}
-.b-faq-sub{display:block;font-size:11.5px;font-weight:600;color:var(--muted);margin-top:1px}
 .b-hour-list{display:flex;flex-direction:column;gap:6px;margin-top:7px}
 .b-hour{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:5px 9px 5px 11px;border:1px solid #CBDCC4;border-radius:10px;background:#fff}
 .b-hour-id{font-size:12.5px;font-weight:800;color:var(--sage-deep);letter-spacing:.1px;white-space:nowrap}
@@ -454,12 +448,7 @@ function stdButtons(branchName){
   ];
 }
 function branchButtons(branchName){
-  var out = [];
-  stdButtons(branchName).forEach(function(b){
-    if (b.sms) out.push({label: '자주 묻는 질문', act: 'faq'});
-    out.push(b);
-  });
-  return out;
+  return stdButtons(branchName);
 }
 function btnHtml(b){
   if (b.sms){
@@ -553,7 +542,6 @@ function welcome(){
       {label: GROUPS['region-west'].label, act: 'group', val: 'region-west'},
       {label: GROUPS['region-east'].label, act: 'group', val: 'region-east'},
       {label: GROUPS['region-capital'].label, act: 'group', val: 'region-capital'},
-      {label: '자주 묻는 질문 (이용 안내)', act: 'faq'},
       {label: '방문 예약 / 기타 문의', act: 'visit'}
     ]
   };
@@ -581,6 +569,28 @@ function hourItem(branchId, roomLabel){
   if (!url) return '';
   return '<div class="b-hour"><span class="b-hour-id">' + esc(roomLabel) + '</span>'
     + '<a class="b-hour-btn" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">네이버 예약 <span aria-hidden="true">↗</span></a></div>';
+}
+/* 지점 카드 안에 표시하는 지점별 이용 안내 */
+var BRANCH_NOTES = {
+  '부평시장점': [{k: '드럼', v: '부평 지하 가능'}],
+  '염창4호점': [{k: '드럼', v: '드럼 전용'}],
+  '구래점': [{k: '관악기', v: '관악기 가능'}],
+  '동오역점': [{k: '드럼', v: '드럼 가능 (1~8번 방)'}]
+};
+function branchFactsHtml(b){
+  var rows = [{k: '이용 시간', v: '24시간 이용 가능'}].concat(BRANCH_NOTES[b.id] || []);
+  return rows.map(function(r){
+    var wide = r.k.replace(/\s+/g, '').length >= 4 ? ' b-kv-wide' : '';
+    return '<div class="b-kv' + wide + '"><span class="k">' + esc(r.k) + '</span><span class="v">' + esc(r.v) + '</span></div>';
+  }).join('');
+}
+function withBranchFacts(b){
+  if (!b || !b.html) return b;
+  var html = b.html.replace('</div><div class="bp">', branchFactsHtml(b) + '</div><div class="bp">');
+  var copy = {};
+  for (var key in b){ if (Object.prototype.hasOwnProperty.call(b, key)) copy[key] = b[key]; }
+  copy.html = html;
+  return copy;
 }
 function pickableHtml(b){
   if (!b.rooms || !b.rooms.length){
@@ -627,29 +637,7 @@ function branchReply(id, hlRows){
       return '<div class="hl-row"><span class="hl-k">' + esc(h.k) + '</span><span class="hl-v">' + h.v + '</span></div>';
     }).join('') + '</div>';
   }
-  return { html: hl + pickableHtml(b), buttons: branchButtons(b.name), branchName: b.name };
-}
-function faqReply(){
-  var html = '<div class="b-head"><div class="b-title">❓ 자주 묻는 질문 (이용 안내)</div></div>'
-    + '<div class="b-faq-card">'
-    + '<div class="b-faq-row"><span class="b-faq-k">드럼</span><span class="b-faq-v"><b>부평 지하, 염창4호점(드럼 전용)</b> 가능해요.<span class="b-faq-sub">(그 외 지점 불가)</span></span></div>'
-    + '<div class="b-faq-row"><span class="b-faq-k">관악기</span><span class="b-faq-v"><b>구래점</b>만 가능해요.<span class="b-faq-sub">(그 외 전 지점 불가)</span></span></div>'
-    + '<div class="b-faq-row"><span class="b-faq-k">이용 시간</span><span class="b-faq-v">전 지점 <b>24시간</b> 이용 가능해요.</span></div>'
-    + '<div class="b-faq-row"><span class="b-faq-k">관리비·전기세</span><span class="b-faq-v">전 지점 <b>포함</b>이에요.</span></div>'
-    + '</div>';
-  return { html: html, buttons: [
-    {label: '처음으로', act: 'home'},
-    {label: '다른 지점 보기', act: 'other'},
-    {label: '방문 예약 안내', act: 'visit'}
-  ]};
-}
-function isFaqQuery(q, c){
-  if (!/(드럼|관악기|24시간|이십사시간|관리비|전기세|전기요금|faq|자주묻는|자주하는|이용안내|이용시간)/.test(c)) return false;
-  var f = q.flags;
-  if (q.branchHits.length) return false;
-  if (f.piano || f.discount || f.parking || f.construction || f.deposit || f.hvac || f.visit || f.vacancy || f.addr || f.priceWord) return false;
-  if (q.feats.window !== null || q.feats.loft || q.feats.terrace || q.feats.pillar !== null || q.price || q.size || q.cheapest) return false;
-  return true;
+  return { html: hl + pickableHtml(withBranchFacts(b)), buttons: branchButtons(b.name), branchName: b.name };
 }
 function visitReply(branch){
   var html = '<div class="b-head"><div class="b-title">📍 SMC음악연습실 방문 예약 안내</div></div>'
@@ -1188,8 +1176,6 @@ function routeText(raw){
 
   var q = extractQuery(text);
 
-  if (isFaqQuery(q, c)) return faqReply();
-
   if (q.pianoTopic) return pianoReply(q.branchHits[0] || (c.indexOf('염창') >= 0 ? '염창1호점' : null));
 
   var hasFilter = (q.feats.window !== null) || q.feats.drum || q.feats.loft || q.feats.terrace
@@ -1310,7 +1296,6 @@ chat.addEventListener('click', function(e){
   switch (act){
     case 'other': reply = otherReply(); break;
     case 'visit': reply = visitReply(state.branch || ''); break;
-    case 'faq': reply = faqReply(); break;
     case 'home': goHome(); return;
     case 'branch': reply = branchReply(val, null); break;
     case 'group': reply = groupReply(val); break;
@@ -1403,7 +1388,7 @@ if (startBranch){
   addBot(welcome());
 }
 document.documentElement.setAttribute('data-ready', '1');
-window.SMC_DEBUG = { routeText: routeText, extractQuery: extractQuery, faqReply: faqReply };
+window.SMC_DEBUG = { routeText: routeText, extractQuery: extractQuery };
 })();
 </script>
 </body>
