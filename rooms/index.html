@@ -1368,7 +1368,30 @@ inputForm.addEventListener('submit', function(e){
 });
 
 /* ─────────── init ─────────── */
-addBot(welcome());
+function findBranchFromQuery(){
+  try {
+    var qs = new URLSearchParams(window.location.search);
+    var raw = (qs.get('b') || qs.get('branch') || '').trim();
+    if (!raw) return null;
+    if (BY_ID[raw]) return BY_ID[raw];
+    var clean = raw.replace(/\s+/g, '');
+    for (var i = 0; i < BRANCHES.length; i++){
+      var b = BRANCHES[i];
+      if (b.id === clean || b.name === clean || b.name.indexOf(clean) === 0 || b.id.replace(/(호점|점)$/, '') === clean.replace(/(호점|점)$/, '')) return b;
+    }
+    var hit = findBranches(raw);
+    if (hit && hit.length === 1) return hit[0];
+  } catch(e){}
+  return null;
+}
+var startBranch = findBranchFromQuery();
+if (startBranch){
+  state.branch = startBranch.id;
+  addBot(branchReply(startBranch));
+  chat.scrollTop = 0;
+} else {
+  addBot(welcome());
+}
 document.documentElement.setAttribute('data-ready', '1');
 window.SMC_DEBUG = { routeText: routeText, extractQuery: extractQuery, faqReply: faqReply };
 })();
