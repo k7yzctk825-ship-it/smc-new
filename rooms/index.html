@@ -157,7 +157,7 @@ button{font-family:inherit}
 .b-piano-s{font-size:11.5px;color:var(--muted);margin-top:1px}
 .b-note{margin:8px 0 2px;padding:8px 10px;border-radius:10px;font-size:12px;line-height:1.5}
 .b-construct{background:var(--amber-soft);border:1px solid #EEDCBC;color:#7A5416}
-.b-discount{margin-top:10px;font-size:13px;font-weight:700;color:#7A4B00;background:#FFF4DC;border:1.5px solid #E5B95C;padding:10px 12px;border-radius:11px;line-height:1.55;box-shadow:0 1px 4px rgba(200,140,20,0.12)}
+.b-discount{margin:2px 0 10px;font-size:13px;font-weight:700;color:#7A4B00;background:#FFF4DC;border:1.5px solid #E5B95C;padding:10px 12px;border-radius:11px;line-height:1.55;box-shadow:0 1px 4px rgba(200,140,20,0.12)}
 .b-disc-t{font-size:11.5px;font-weight:800;color:#9A5B00;letter-spacing:0.2px;margin-bottom:2px}
 .b-closed-t{font-size:13.5px;font-weight:700;color:var(--ink-2)}
 .b-closed-s{font-size:12px;color:var(--muted);margin-top:1px}
@@ -632,12 +632,28 @@ function branchFactsHtml(b){
     return '<div class="b-kv' + wide + (inst ? ' b-kv-inst' : '') + '"><span class="k">' + esc(icon + r.k) + '</span><span class="v">' + esc(r.v) + '</span></div>';
   }).join('');
 }
+/* 장기계약 할인 박스를 방 목록 아래 → 도면 보기 바로 아래(방 목록 위)로 이동 */
+function moveDiscountAboveRooms(html){
+  var start = html.indexOf('<div class="b-discount">');
+  if (start < 0) return html;
+  var end = html.indexOf('</div></div>', start);
+  if (end < 0) return html;
+  end += '</div></div>'.length;
+  var disc = html.slice(start, end);
+  var rest = html.slice(0, start) + html.slice(end);
+  var HR = '<div class="b-hr"></div>';
+  var hrIdx = rest.indexOf(HR);
+  if (hrIdx < 0) return html;
+  var at = hrIdx + HR.length;
+  return rest.slice(0, at) + disc + rest.slice(at);
+}
 function withBranchFacts(b){
   if (!b || !b.html) return b;
   var html = b.html.replace('</div><div class="bp">', branchFactsHtml(b) + '</div><div class="bp">');
   if (BRANCH_BADGES[b.id]){
     html = html.replace('</div></div><div class="b-kvs">', '</div><div class="b-inst-badge">' + esc(BRANCH_BADGES[b.id]) + '</div></div><div class="b-kvs">');
   }
+  html = moveDiscountAboveRooms(html);
   var copy = {};
   for (var key in b){ if (Object.prototype.hasOwnProperty.call(b, key)) copy[key] = b[key]; }
   copy.html = html;
