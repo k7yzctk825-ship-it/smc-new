@@ -46,6 +46,6 @@ python3 build/verify.py
 
 ## rooms/ — 16개 지점 공실 안내 (채팅형)
 
-`rooms/index.html`은 SMC음악연습실 16개 지점의 공실을 채널톡처럼 대화형으로 안내하는 페이지입니다. 외부 API·서버·결제 없이 단일 HTML과 `rooms/floorplans/`(지점 도면 16장 + 썸네일)만으로 동작합니다.
+`rooms/index.html`은 SMC음악연습실 16개 지점의 공실을 채널톡처럼 대화형으로 안내하는 페이지입니다. 외부 API·서버·결제 없이 단일 HTML과 `rooms/floorplans/`(도면 19장(16개 지점 전원) + 썸네일)만으로 동작합니다.
 - 주소: https://k7yzctk825-ship-it.github.io/smc-new/rooms/
 - 원본 빌드: `/workspace/smc-16-rooms/build.py` · `template.html` (시트 `channel_works_16_final.json` → `index.html`)
