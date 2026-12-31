@@ -86,10 +86,14 @@ h1{margin:0;font-size:16px;font-weight:800}
 </div>
 <div class="toast" id="toast">✅ 복사 완료! 문자에 붙여넣기 하세요</div>
 <script>
-var BASE = 'https://k7yzctk825-ship-it.github.io/smc-new/my/?b=';
+var BASE = 'https://k7yzctk825-ship-it.github.io/smc-new/my/';
 var ALLURL = 'https://k7yzctk825-ship-it.github.io/smc-new/my/';
 var TOTAL_VACANT = 16;
-var BRANCHES = [{"name":"광명사거리 1호점","vacant":1},{"name":"신림 1호점","vacant":2},{"name":"구로 신도림점","vacant":7},{"name":"신림 5호점","vacant":6}];
+var BRANCHES = [{"name":"광명사거리 1호점","slug":"gwangmyeong","vacant":1},{"name":"신림 1호점","slug":"sillim1","vacant":2},{"name":"구로 신도림점","slug":"guro","vacant":7},{"name":"신림 5호점","slug":"sillim5","vacant":6}];
+function branchUrl(name){
+  for (var i = 0; i < BRANCHES.length; i++){ if (BRANCHES[i].name === name) return BASE + BRANCHES[i].slug + '/'; }
+  return BASE;
+}
 var toastEl = document.getElementById('toast');
 var timer = null;
 function showToast(msg){
@@ -117,7 +121,7 @@ function fallback(text, label){
 function makeMsg(name){
   return '안녕하세요, SMC음악연습실입니다!\n'
     + '문의하신 ' + name + ' 실시간 공실·가격표·도면·사진·할인 정보는 아래 링크에서 바로 확인하실 수 있습니다.\n\n'
-    + BASE + name + '\n\n'
+    + branchUrl(name) + '\n\n'
     + '직접 보시는 게 제일 정확합니다. 편하게 방문해 보세요!\n'
     + '방문 예약은 지점명 / 방 번호 / 방문 날짜 / 시간 적어서 답장해 주시면 안내해 드리겠습니다.';
 }
@@ -139,7 +143,7 @@ function render(filter){
     html += '<div class="row">'
       + '<button class="btn-main" type="button" data-msg="' + b.name + '"><span>' + b.name + '<span class="vac' + (b.vacant > 0 ? '' : ' zero') + '">' + vac + '</span></span><span class="tag">문자 복사</span></button>'
       + '<button class="btn-url" type="button" data-url="' + b.name + '">링크만</button>'
-      + '<a class="btn-open" href="' + BASE + encodeURIComponent(b.name) + '" target="_blank" rel="noopener noreferrer" aria-label="' + b.name + ' 페이지 열기">열기</a>'
+      + '<a class="btn-open" href="' + branchUrl(b.name) + '" target="_blank" rel="noopener noreferrer" aria-label="' + b.name + ' 페이지 열기">열기</a>'
       + '</div>';
   });
   html += '</div>';
@@ -150,7 +154,7 @@ document.getElementById('list').addEventListener('click', function(e){
   var m = e.target.closest('[data-msg]');
   if (m){ var n = m.getAttribute('data-msg'); copyText(makeMsg(n), '✅ ' + n + ' 문자 복사 완료!'); return; }
   var u = e.target.closest('[data-url]');
-  if (u){ var n2 = u.getAttribute('data-url'); copyText(BASE + n2, '🔗 ' + n2 + ' 링크만 복사!'); }
+  if (u){ var n2 = u.getAttribute('data-url'); copyText(branchUrl(n2), '🔗 ' + n2 + ' 링크만 복사!'); }
 });
 document.getElementById('q').addEventListener('input', function(e){ render(e.target.value); });
 render('');
