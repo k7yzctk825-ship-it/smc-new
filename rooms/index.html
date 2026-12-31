@@ -1412,30 +1412,7 @@ inputForm.addEventListener('submit', function(e){
   pushExchange(v, routeText(v));
 });
 
-/* ─────────── 2-week rotating access code check ─────────── */
-var REQUIRED_KEY = '2701k9';
-function getQueryKey(){
-  try { return (new URLSearchParams(window.location.search).get('k') || '').trim(); } catch(e){ return ''; }
-}
-function isKeyValid(){
-  return !REQUIRED_KEY || getQueryKey() === REQUIRED_KEY;
-}
-function showExpiredScreen(){
-  var styleLock = document.createElement('style');
-  styleLock.textContent = '#homeBtn, .inputbar, .ft-note { display:none !important; }';
-  document.head.appendChild(styleLock);
-  var subEl = document.querySelector('.hd-status');
-  if (subEl) subEl.innerHTML = '<span class="dot" style="background:#B5A996" aria-hidden="true"></span>링크 만료 안내';
-  chat.innerHTML = '<div style="margin:auto 8px;padding:38px 22px;background:#FFFFFF;border:1.2px solid #E2DBD0;border-radius:20px;text-align:center;box-shadow:0 6px 24px rgba(45,42,36,.06)">'
-    + '<div style="font-size:32px;margin-bottom:12px">🔒</div>'
-    + '<div style="font-size:17px;font-weight:800;color:#1F241D">안내 기간이 만료된 링크입니다</div>'
-    + '</div>';
-}
-
 /* ─────────── init ─────────── */
-if (!isKeyValid()){
-  showExpiredScreen();
-} else {
 function findBranchFromQuery(){
   try {
     var qs = new URLSearchParams(window.location.search);
