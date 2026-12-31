@@ -1222,16 +1222,43 @@ function topicOnlyReplies(q){
 }
 
 /* ─────────── routing ─────────── */
+function lockReplyButtons(res){
+  if (!state.lockedBranch || !res) return res;
+  var list = Array.isArray(res) ? res : [res];
+  list.forEach(function(r){
+    if (r && r.buttons) r.buttons = r.buttons.filter(function(bt){ return !!bt.sms; });
+  });
+  return Array.isArray(res) ? list : list[0];
+}
 function routeText(raw){
   var text = String(raw || '').trim();
   var c = text.toLowerCase().replace(/\s+/g, '');
   if (!c) return fallbackReply();
 
+  var q = extractQuery(text);
+  if (state.lockedBranch){
+    var lbId = state.lockedBranch;
+    var lbObj = BY_ID[lbId];
+    var otherHits = q.branchHits.filter(function(id){ return id !== lbId; });
+    var hasFilterL = (q.feats.window !== null) || q.feats.drum || q.feats.loft || q.feats.terrace
+      || (q.feats.pillar !== null) || !!q.price || !!q.size || q.cheapest;
+    q.branchHits = [lbId];
+    q.groupHits = [];
+    if (q.pianoTopic) return lockReplyButtons(pianoReply(lbId));
+    if (hasFilterL){
+      var fRes = filterReply(q, [lbId]);
+      return lockReplyButtons(fRes);
+    }
+    var bRes = branchReply(lbId, highlightFor(lbObj, q));
+    if (otherHits.length){
+      bRes.html = '<div style="margin-bottom:8px;padding:7px 10px;background:#F4F0E7;border-radius:8px;font-size:12px;color:#5D5549">현재 페이지는 <b>' + esc(lbObj.name) + ' 전용 안내</b>입니다. 아래 ' + esc(lbObj.name) + ' 정보로 안내해 드려요.</div>' + bRes.html;
+    }
+    return lockReplyButtons(bRes);
+  }
+
   if (c.indexOf('서울서부') >= 0) return groupReply('region-west');
   if (c.indexOf('서울동부') >= 0) return groupReply('region-east');
   if (c.indexOf('경기인천') >= 0) return groupReply('region-capital');
-
-  var q = extractQuery(text);
 
   if (q.pianoTopic) return pianoReply(q.branchHits[0] || (c.indexOf('염창') >= 0 ? '염창1호점' : null));
 
@@ -1432,11 +1459,14 @@ function findBranchFromQuery(){
 var startBranch = findBranchFromQuery();
 if (startBranch){
   state.branch = startBranch.id;
+  state.lockedBranch = startBranch.id;
   var styleLock = document.createElement('style');
-  styleLock.textContent = '#homeBtn, .inputbar, .qrs button[data-act="other"], .qrs button[data-act="visit"] { display:none !important; }';
+  styleLock.textContent = '#homeBtn, .qrs button[data-act="other"], .qrs button[data-act="visit"], .chip-other { display:none !important; }';
   document.head.appendChild(styleLock);
   var subEl = document.querySelector('.hd-status');
   if (subEl) subEl.innerHTML = '<span class="dot" aria-hidden="true"></span>' + esc(startBranch.name) + ' 공실 안내';
+  var inpEl = document.getElementById('chatInput');
+  if (inpEl) inpEl.placeholder = startBranch.name + ' 궁금한 점을 편하게 물어보세요';
   var r = branchReply(startBranch.id);
   r.buttons = (r.buttons || []).filter(function(bt){ return !!bt.sms; });
   addBot(r);
