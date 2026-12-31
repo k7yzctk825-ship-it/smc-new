@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SMC 내 지점 링크 1탭 복사판</title>
+<meta name="theme-color" content="#F4F1EA">
+<style>
+:root{--bg:#F4F1EA;--card:#FFFFFF;--ink:#1F241D;--muted:#6E7368;--line:#E2DBD0;--sage:#4A5F41;--sage-soft:#EFF4EC;--gold:#FFF1D6;--gold-line:#E9CF9A;--gold-ink:#8A5A12;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Noto Sans KR',sans-serif;background:var(--bg);color:var(--ink);padding:14px 14px 90px}
+.wrap{max-width:480px;margin:0 auto}
+.hd{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.logo{height:34px;background:#fff;border:1px solid #DDD6C7;border-radius:10px;padding:4px 7px;display:flex;align-items:center}
+.logo img{height:100%;width:auto;display:block}
+h1{margin:0;font-size:16px;font-weight:800}
+.sub{font-size:12px;color:var(--muted);margin-top:2px}
+.search{width:100%;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-size:14px;outline:none;margin-bottom:12px}
+.search:focus{border-color:var(--sage)}
+.first-card{background:var(--sage);color:#F8F6EF;border-radius:14px;padding:12px 14px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;border:none;width:100%;text-align:left;font-family:inherit}
+.first-card:active{opacity:.88}
+.first-t{font-size:13px;font-weight:800}
+.first-s{font-size:11.5px;opacity:.9;margin-top:2px}
+.pill{background:rgba(255,255,255,.2);padding:5px 10px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.all-row{display:flex;gap:6px;margin-bottom:14px}
+.all-card{flex:1;background:var(--sage);border:1.5px solid var(--sage);border-radius:13px;padding:11px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;text-align:left;font-family:inherit;color:#F8F6EF;text-decoration:none;min-width:0}
+.all-card:active{opacity:.88}
+.all-t{font-size:12.5px;font-weight:800}
+.all-s{font-size:11px;opacity:.9;margin-top:2px}
+.all-card .pill{background:rgba(255,255,255,.2);color:#fff}
+.all-copy{flex:none;background:#EFEBE0;border:1.2px solid #D6CEC0;border-radius:13px;padding:0 12px;font-size:12px;font-weight:700;color:#4E4A40;cursor:pointer;font-family:inherit;white-space:nowrap}
+.all-copy:active{opacity:.75}
+.btn-open{flex:none;display:flex;align-items:center;justify-content:center;background:var(--sage);border:1.2px solid var(--sage);border-radius:12px;padding:0 9px;font-size:11.5px;font-weight:700;color:#F8F6EF;text-decoration:none;white-space:nowrap;cursor:pointer}
+.btn-open:active{opacity:.8}
+.sec{font-size:12px;font-weight:800;color:var(--muted);margin:14px 2px 7px;letter-spacing:.2px}
+.grid{display:flex;flex-direction:column;gap:7px}
+.row{display:flex;gap:6px}
+.btn-main{flex:1;background:var(--card);border:1.2px solid var(--line);border-radius:12px;padding:12px 14px;text-align:left;font-size:14px;font-weight:700;color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;font-family:inherit}
+.btn-main:active{background:var(--sage-soft);border-color:var(--sage)}
+.vac{display:inline-block;margin-left:5px;font-size:11px;font-weight:800;color:var(--gold-ink);background:var(--gold);border:1px solid var(--gold-line);border-radius:999px;padding:2px 8px;vertical-align:1px;line-height:1.5}
+.vac.zero{color:var(--muted);background:#F0EEE8;border-color:#DDD9CE}
+.btn-main span.tag{font-size:11.5px;font-weight:700;color:var(--sage);background:var(--sage-soft);padding:3px 8px;border-radius:999px;white-space:nowrap}
+.btn-url{flex:none;background:#EFEBE0;border:1.2px solid #D6CEC0;border-radius:12px;padding:0 12px;font-size:12px;font-weight:700;color:#4E4A40;cursor:pointer;font-family:inherit}
+.btn-url:active{opacity:.75}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#1F241D;color:#fff;padding:11px 18px;border-radius:999px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:all .18s;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.22);z-index:50;max-width:90vw;overflow:hidden;text-overflow:ellipsis}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.tip{margin-top:18px;font-size:11.5px;color:var(--muted);line-height:1.55;text-align:center}
+.btn-main{padding:11px 10px;font-size:13px;gap:5px}
+.btn-main>span:first-child{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn-main span.tag{font-size:10.5px;padding:3px 6px;flex:none}
+.vac{font-size:10px;margin-left:3px;padding:1px 6px}
+.btn-url{flex:none;padding:0 8px;font-size:11.5px;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hd">
+    <div class="logo"><img src="smc-mark.png" alt="SMC"></div>
+    <div>
+      <h1>내 지점 링크 1탭 복사판</h1>
+      <div class="sub">전용 링크 바로 복사 · 주소 고정 · 사장님 전용</div>
+    </div>
+  </div>
+  <input id="q" class="search" type="search" placeholder="지점 빠른 검색 (예: 광명, 신림, 구로)">
+  <button class="first-card" id="firstBtn" type="button">
+    <div>
+      <div class="first-t">1단계 · 지점 모를 때</div>
+      <div class="first-s">"어느 지점 문의 주셨을까요?"</div>
+    </div>
+    <span class="pill">복사</span>
+  </button>
+  <div class="all-row">
+    <a class="all-card" id="allOpen" href="https://k7yzctk825-ship-it.github.io/smc-new/my/" target="_blank" rel="noopener noreferrer">
+      <div>
+        <div class="all-t">전체 지점 링크</div>
+        <div class="all-s">4개 지점 전체 페이지 바로 열기</div>
+      </div>
+      <span class="pill">열기</span>
+    </a>
+    <button class="all-copy" id="allBtn" type="button">링크 복사</button>
+  </div>
+  <div class="sec">내 지점 4곳</div>
+  <div id="list"></div>
+  <div class="tip">오른쪽 위 <b>⋮ → 홈 화면에 추가</b> 해 두시면<br>문자 답장할 때마다 앱처럼 1초 만에 열려요!</div>
+</div>
+<div class="toast" id="toast">✅ 복사 완료! 문자에 붙여넣기 하세요</div>
+<script>
+var BASE = 'https://k7yzctk825-ship-it.github.io/smc-new/my/?b=';
+var ALLURL = 'https://k7yzctk825-ship-it.github.io/smc-new/my/';
+var TOTAL_VACANT = 16;
+var BRANCHES = [{"name":"광명사거리 1호점","vacant":1},{"name":"신림 1호점","vacant":2},{"name":"구로 신도림점","vacant":7},{"name":"신림 5호점","vacant":6}];
+var toastEl = document.getElementById('toast');
+var timer = null;
+function showToast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(timer);
+  timer = setTimeout(function(){ toastEl.classList.remove('show'); }, 1700);
+}
+function copyText(text, label){
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ showToast(label); }).catch(function(){ fallback(text, label); });
+  } else {
+    fallback(text, label);
+  }
+}
+function fallback(text, label){
+  var ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); showToast(label); } catch(e){ showToast('길게 눌러 복사해 주세요'); }
+  document.body.removeChild(ta);
+}
+function makeMsg(name){
+  return '안녕하세요, SMC음악연습실입니다!\n'
+    + '문의하신 ' + name + ' 실시간 공실·가격표·도면·사진·할인 정보는 아래 링크에서 바로 확인하실 수 있습니다.\n\n'
+    + BASE + name + '\n\n'
+    + '직접 보시는 게 제일 정확합니다. 편하게 방문해 보세요!\n'
+    + '방문 예약은 지점명 / 방 번호 / 방문 날짜 / 시간 적어서 답장해 주시면 안내해 드리겠습니다.';
+}
+document.getElementById('firstBtn').addEventListener('click', function(){
+  copyText('안녕하세요, SMC음악연습실입니다!\n어느 지점 문의 주셨을까요? 말씀해 주시면 해당 지점 공실·가격표·도면·사진·할인 안내 링크를 바로 보내 드리겠습니다.', '✅ 첫 인사말 복사 완료!');
+});
+document.getElementById('allBtn').addEventListener('click', function(){
+  copyText('안녕하세요, SMC음악연습실입니다!\nSMC음악연습실 4개 지점 실시간 공실·가격표·도면·사진 안내는 아래 링크에서 바로 확인하실 수 있습니다.\n\n' + ALLURL + '\n\n직접 보시는 게 제일 정확합니다. 편하게 방문해 보세요!', '✅ 전체 안내 링크 복사 완료!');
+});
+function render(filter){
+  var list = document.getElementById('list');
+  var f = (filter || '').trim().replace(/\s+/g, '');
+  var html = '<div class="grid">';
+  var shown = 0;
+  BRANCHES.forEach(function(b){
+    if (f && b.name.replace(/\s+/g, '').indexOf(f) < 0) return;
+    shown++;
+    var vac = b.vacant > 0 ? ('공실 ' + b.vacant + '실') : '공실 없음';
+    html += '<div class="row">'
+      + '<button class="btn-main" type="button" data-msg="' + b.name + '"><span>' + b.name + '<span class="vac' + (b.vacant > 0 ? '' : ' zero') + '">' + vac + '</span></span><span class="tag">문자 복사</span></button>'
+      + '<button class="btn-url" type="button" data-url="' + b.name + '">링크만</button>'
+      + '<a class="btn-open" href="' + BASE + encodeURIComponent(b.name) + '" target="_blank" rel="noopener noreferrer" aria-label="' + b.name + ' 페이지 열기">열기</a>'
+      + '</div>';
+  });
+  html += '</div>';
+  if (!shown) html = '<div class="tip" style="margin-top:8px">검색 결과가 없어요. 4개 지점: 광명사거리 1호점 · 신림 1호점 · 구로 신도림점 · 신림 5호점</div>';
+  list.innerHTML = html;
+}
+document.getElementById('list').addEventListener('click', function(e){
+  var m = e.target.closest('[data-msg]');
+  if (m){ var n = m.getAttribute('data-msg'); copyText(makeMsg(n), '✅ ' + n + ' 문자 복사 완료!'); return; }
+  var u = e.target.closest('[data-url]');
+  if (u){ var n2 = u.getAttribute('data-url'); copyText(BASE + n2, '🔗 ' + n2 + ' 링크만 복사!'); }
+});
+document.getElementById('q').addEventListener('input', function(e){ render(e.target.value); });
+render('');
+</script>
+</body>
+</html>
