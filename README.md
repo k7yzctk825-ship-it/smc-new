@@ -49,3 +49,12 @@ python3 build/verify.py
 `rooms/index.html`은 SMC음악연습실 16개 지점의 공실을 채널톡처럼 대화형으로 안내하는 페이지입니다. 외부 API·서버·결제 없이 단일 HTML과 `rooms/floorplans/`(도면 19장(16개 지점 전원) + 썸네일)만으로 동작합니다.
 - 주소: https://k7yzctk825-ship-it.github.io/smc-new/rooms/
 - 원본 빌드: `/workspace/smc-16-rooms/build.py` · `template.html` (시트 `channel_works_16_final.json` → `index.html`)
+
+## calc/ — SMC 수익률 계산기 (공개 웹페이지)
+
+`calc/index.html`은 음악연습실 도면 기반 수익률 계산기(V3)를 휴대폰·PC에서 링크만 열면 바로 쓰도록 단일 HTML로 다시 만든 페이지입니다. 외부 라이브러리·서버 없이 동작합니다.
+- 주소: https://k7yzctk825-ship-it.github.io/smc-new/calc/
+- 도면 PDF·이미지 첨부 → 파일명으로 도면 제목 자동 변경, 제목 옆에 평당 단가(배수) 실시간 표시
+- 방별 치수·대여료(창문/기둥/삼각 토글), 치수 일괄 붙여넣기, 월 고정지출, KPI·보고서 미리보기
+- 지점별 저장함(브라우저 localStorage `proj_<id>` 키) — 링크를 연 사람의 브라우저에 각자 저장됩니다
+- 보고서 PDF 저장/인쇄(A4 레이아웃, `window.print()`·파일명 자동), CSV 다운로드, 카톡 요약 복사
