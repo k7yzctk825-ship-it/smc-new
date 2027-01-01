@@ -48,6 +48,21 @@ h1{margin:0;font-size:16px;font-weight:800}
 .btn-main>span:first-child{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .btn-main span.tag{font-size:10.5px;padding:3px 6px;flex:none}
 .btn-url{flex:none;padding:0 8px;font-size:11.5px;white-space:nowrap}
+/* 고객 응대 멘트 아코디언 */
+.acc{border:1.2px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:7px;overflow:hidden}
+.acc summary{list-style:none;display:flex;align-items:center;gap:8px;padding:11px 13px;font-size:13.5px;font-weight:800;color:var(--ink);cursor:pointer}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::marker{content:''}
+.acc-c{margin-left:auto;font-size:11px;font-weight:700;color:var(--sage);background:var(--sage-soft);padding:2px 8px;border-radius:999px;white-space:nowrap}
+.acc-chev{flex:none;font-size:11px;color:#98A390;transition:transform .15s}
+.acc[open] .acc-chev{transform:rotate(180deg)}
+.acc-body{border-top:1px solid var(--line);padding:4px 8px 8px}
+.srow{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:#FCFBF7;border:1px solid #EDE7DB;border-radius:10px;padding:8px 10px;margin-top:6px;font-family:inherit;cursor:pointer}
+.srow:active{background:var(--sage-soft);border-color:#C8D5BF}
+.srow-tx{flex:1;min-width:0;display:block}
+.srow-t{display:block;font-size:12.5px;font-weight:800;color:var(--ink);line-height:1.35}
+.srow-p{display:block;font-size:11px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.35}
+.srow-b{flex:none;font-size:11px;font-weight:800;color:#F8F6EF;background:var(--sage);border-radius:999px;padding:5px 10px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -56,7 +71,7 @@ h1{margin:0;font-size:16px;font-weight:800}
     <div class="logo"><img src="smc-mark.png" alt="SMC"></div>
     <div>
       <h1>내 지점 링크 1탭 복사판</h1>
-      <div class="sub">전용 링크 바로 복사 · 주소 고정 · 사장님 전용</div>
+      <div class="sub">전용 링크 · 고객 응대 멘트 1탭 복사 · 사장님 전용</div>
     </div>
   </div>
   <input id="q" class="search" type="search" placeholder="지점 빠른 검색 (예: 광명, 신림, 구로)">
@@ -79,6 +94,8 @@ h1{margin:0;font-size:16px;font-weight:800}
   </div>
   <div class="sec">내 지점 4곳</div>
   <div id="list"></div>
+  <div class="sec">고객 응대 멘트 · 1탭 복사</div>
+  <div id="scripts"></div>
   <div class="tip">오른쪽 위 <b>⋮ → 홈 화면에 추가</b> 해 두시면<br>문자 답장할 때마다 앱처럼 1초 만에 열려요!</div>
 </div>
 <div class="toast" id="toast">✅ 복사 완료! 문자에 붙여넣기 하세요</div>
@@ -150,6 +167,61 @@ document.getElementById('list').addEventListener('click', function(e){
   if (m){ var n = m.getAttribute('data-msg'); copyText(makeMsg(n), '✅ ' + n + ' 문자 복사 완료!'); return; }
   var u = e.target.closest('[data-url]');
   if (u){ var n2 = u.getAttribute('data-url'); copyText(branchUrl(n2), '🔗 ' + n2 + ' 링크만 복사!'); }
+});
+/* ── 고객 응대 멘트 (공개 가능한 순수 응대 문구만) ── */
+var MANSEUL = function(name){ return '안녕하세요 :)\n현재 SMC' + name + '은 만실입니다!\n이러다가 갑자기 공실 나기도해서\n선호하시는방 (큰방/작은방) 타입 과 연락처 남겨주시면 연락드리고있어요 🍀\n문자드릴까요?'; };
+var SCRIPT_GROUPS = [
+  { title: '초기 문의 · 상담', open: true, items: [
+    { t: '첫 인사 · 지점 확인', x: '안녕하세요 어느지점보셨을까요?' },
+    { t: '작업 · 예산 확인', x: '혹시 작업은 어떤거하세요?\n예산은 얼마나잡으셨을까요~?' },
+    { t: '공실 · 보증금 안내', x: '네 현재 공실 있습니다!\n보증금은 30만원 입니다!' },
+    { t: '방문 유도 (기본)', x: '직접 오셔서 보시는게 제일 정확합니다!\n시간 되실때 편하게 보러 오세요!' },
+    { t: '방문 유도 (오픈특가 -1만)', x: '이렇게인데 직접 오셔서 보시면\n여기서 -1만원씩 더 해드리고 있습니다 :)\n편한시간에 직접 오셔서 보세요!\n시간 언제 괜찮으세요~?' }
+  ]},
+  { title: '홈페이지 접수 답장', items: [
+    { t: '구로 신도림점', x: '안녕하세요 SMC구로 신도림점입니다!\n홈페이지 접수 해주셔서 연락 드렸습니다 :)\n저희 입구가 여러개라서 안내문 보내드리고 있습니다 :)\n한번 읽어봐주세요!' },
+    { t: '신림 1호점', x: '안녕하세요 SMC신림역1호점입니다!\n홈페이지 접수 해주셔서 연락 드렸습니다 :)' },
+    { t: '신림 5호점', x: '안녕하세요 SMC신림역5호점입니다!\n홈페이지 접수 해주셔서 연락 드렸습니다 :)' },
+    { t: '광명사거리점', x: '안녕하세요 SMC광명사거리점입니다!\n홈페이지 접수 해주셔서 연락 드렸습니다 :)' }
+  ]},
+  { title: '만실 안내', items: [
+    { t: '신림 1호점', x: MANSEUL('신림역1호점') },
+    { t: '신림 5호점', x: MANSEUL('신림역5호점') },
+    { t: '구로 신도림점', x: MANSEUL('구로 신도림점') },
+    { t: '광명사거리점', x: MANSEUL('광명사거리점') }
+  ]},
+  { title: '기존 입실자 관리', items: [
+    { t: '월세 납부 안내', x: '월세 납부일은 매월 1일입니다\n확인 부탁드립니다\n감사합니다🍀' },
+    { t: '계약 만료 1달 전 (광명)', x: '안녕하세요 SMC 광명사거리역점 입니다.\n곧 계약만료 1달전 입니다!\n재계약 의사 있으신지 물어보려고 연락드려요~!\n편하게 답변 부탁드립니다.' },
+    { t: '계약 만료 1달 전 (신림)', x: '안녕하세요 SMC 신림역점 입니다.\n곧 계약만료 1달전 입니다!\n재계약 의사 있으신지 물어보려고 연락드려요~!\n편하게 답변 부탁드립니다.' },
+    { t: '퇴실 1달 전 통보 · 자동연장', x: '계약기간이 끝날 때도 퇴실 한 달 전에는 연장 여부 및 퇴실 여부를 말씀해 주셔야 합니다!\n한 달 전까지 따로 말씀이 없으시면 한 달 단위로 자동 연장됩니다!' },
+    { t: '방 보기 협조 요청', x: '방보러 가시는분 계시면 미리 말씀드릴게요!\n근데 갑자기 보고싶다는 분들이 종종계셔서\n그럴땐 혹시 계신지 노크하고 안 계시면 비밀번호 알려드리고 보여드려도 괜찮으실까요?' }
+  ]}
+];
+var SCRIPT_FLAT = [];
+function escHtml(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function renderScripts(){
+  var html = '';
+  SCRIPT_GROUPS.forEach(function(g, gi){
+    html += '<details class="acc"' + (g.open ? ' open' : '') + '><summary><span>' + escHtml(g.title) + '</span><span class="acc-c">' + g.items.length + '개</span><span class="acc-chev" aria-hidden="true">▼</span></summary><div class="acc-body">';
+    g.items.forEach(function(it){
+      var idx = SCRIPT_FLAT.length;
+      SCRIPT_FLAT.push(it.x);
+      var prev = it.x.replace(/\n/g, ' / ');
+      html += '<button class="srow" type="button" data-script="' + idx + '"><span class="srow-tx"><span class="srow-t">' + escHtml(it.t) + '</span><span class="srow-p">' + escHtml(prev) + '</span></span><span class="srow-b">복사</span></button>';
+    });
+    html += '</div></details>';
+  });
+  document.getElementById('scripts').innerHTML = html;
+}
+renderScripts();
+document.getElementById('scripts').addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('[data-script]') : null;
+  if (!b) return;
+  var idx = parseInt(b.getAttribute('data-script'), 10);
+  var txt = SCRIPT_FLAT[idx];
+  if (typeof txt !== 'string') return;
+  copyText(txt, '✅ 멘트 복사 완료! 문자에 붙여넣기 하세요');
 });
 document.getElementById('q').addEventListener('input', function(e){ render(e.target.value); });
 render('');
