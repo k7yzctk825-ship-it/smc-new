@@ -113,14 +113,6 @@ button{font-family:inherit;letter-spacing:inherit}
 .photo:active img{transform:scale(1.01)}
 .photo-duo{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0 0 0;background:#EFECE4}
 .photo-duo .photo{border-radius:0}
-.photo-duo .zoom-chip{top:7px;right:7px;bottom:auto}
-.zoom-chip{
-  position:absolute;right:9px;bottom:9px;display:inline-flex;align-items:center;gap:4px;
-  padding:5px 9px;border-radius:999px;background:rgba(24,26,22,.72);color:#fff;
-  font-size:10.5px;font-weight:600;letter-spacing:-0.02em;line-height:1.2;pointer-events:none;
-  backdrop-filter:blur(4px);
-}
-.zoom-chip svg{width:11px;height:11px}
 
 .lines{padding:12px 15px 14px}
 .l1{font-size:14.5px;font-weight:700;letter-spacing:-0.02em;color:var(--ink);line-height:1.45;word-break:keep-all}
@@ -167,17 +159,13 @@ button{font-family:inherit;letter-spacing:inherit}
 .warn-rules .k{flex:none;display:inline-block;padding:2px 8px 3px;border-radius:8px;background:#FEE2E2;border:1px solid #FCA5A5;font-size:13px;font-weight:800;color:#B91C1C;line-height:1.35;white-space:nowrap}
 .warn-rules .tx{flex:1;min-width:0;font-weight:600;color:#991B1B}
 .warn-rules .tx b{font-weight:800;color:#B91C1C}
-.waste .photo{display:block;width:-moz-fit-content;width:fit-content;max-width:210px;margin:14px auto 0;border-radius:14px;border-top:0;box-shadow:0 0 0 1px rgba(40,36,24,.1), 0 3px 10px rgba(52,46,32,.1)}
-.waste .photo img{width:auto;height:auto;max-width:210px;max-height:220px}
-.waste .photo .zoom-chip{top:6px;right:6px;bottom:auto;padding:4px 8px;font-size:10px;gap:3px}
-.waste .photo .zoom-chip svg{width:10px;height:10px}
+.waste .photo{display:block;width:-moz-fit-content;width:fit-content;max-width:280px;margin:14px auto 0;border-radius:14px;border-top:0;box-shadow:0 0 0 1px rgba(40,36,24,.1), 0 3px 10px rgba(52,46,32,.1)}
+.waste .photo img{width:100%;height:auto;max-width:280px;max-height:300px;margin:0 auto;object-fit:contain}
 .waste .cap{padding:7px 15px 13px;margin:0;text-align:center;font-size:11.5px}
 
 /* ── 구분선 아래 사진 아담하게 ───────── */
 .photo.photo-map{display:block;width:-moz-fit-content;width:fit-content;max-width:100%;margin:2px auto 10px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px rgba(40,36,24,.1), 0 2px 8px rgba(52,46,32,.08)}
-.photo-map img{width:auto;height:180px;max-height:180px;max-width:100%;margin:0 auto}
-.photo-map .zoom-chip{right:6px;bottom:6px;padding:4px 8px;font-size:10px;gap:3px}
-.photo-map .zoom-chip svg{width:10px;height:10px}
+.photo-map img{width:100%;height:260px;max-height:260px;object-fit:contain;max-width:100%;margin:0 auto}
 .photo-duo .photo{aspect-ratio:4/3}
 .photo-duo .photo img{width:100%;height:100%;object-fit:cover;object-position:center}
 .g3-note{font-size:10.5px}
@@ -190,8 +178,6 @@ button{font-family:inherit;letter-spacing:inherit}
 .visit .dot{width:12px;height:12px}
 .visit .photo{aspect-ratio:4/5}
 .visit .photo img{width:100%;height:100%;object-fit:cover;object-position:right center}
-.visit .zoom-chip{right:6px;bottom:6px;padding:5px 8px;font-size:10.5px;gap:3px}
-.visit .zoom-chip svg{width:11px;height:11px}
 .visit .lines{flex:1;padding:12px 12px 14px}
 .visit .l1{font-size:14px;line-height:1.45;letter-spacing:-0.02em}
 .visit .l2{font-size:13px;line-height:1.5;letter-spacing:-0.02em;margin-top:4px}
@@ -259,7 +245,6 @@ button{font-family:inherit;letter-spacing:inherit}
         <div class="hd"><span class="dot d1" aria-hidden="true"></span><h2>1층 입구</h2></div>
         <button type="button" class="photo js-lb" data-src="guide-img/1f-entrance.jpg" data-cap="1층 입구 — 구로구 재활용센터 정문, 빨간 동그라미 문" aria-label="1층 입구 사진 크게 보기">
           <img src="guide-img/1f-entrance.jpg" alt="1층 입구 사진. 구로구 재활용센터 정문에 빨간 동그라미 표시" width="1099" height="1061">
-          <span class="zoom-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>크게 보기</span>
         </button>
         <div class="lines">
           <div class="l1"><span class="nb">구로구 재활용센터 정문</span> <span class="arr">→</span> <span class="nb">엘베 4층</span></div>
@@ -272,7 +257,6 @@ button{font-family:inherit;letter-spacing:inherit}
         <div class="hd"><span class="dot d2" aria-hidden="true"></span><h2>2층 입구</h2></div>
         <button type="button" class="photo js-lb" data-src="guide-img/2f-entrance.jpg" data-cap="2층 입구 — 건물 옆 하얀 난간 반계단, 초록 동그라미 자리" aria-label="2층 입구 사진 크게 보기">
           <img src="guide-img/2f-entrance.jpg" alt="2층 입구 사진. 건물 옆 하얀 난간 반계단 위 입구에 초록 동그라미 표시" width="1179" height="1155" loading="lazy">
-          <span class="zoom-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>크게 보기</span>
         </button>
         <div class="lines">
           <div class="l1"><span class="nb">건물 옆 반계단</span> <span class="arr">→</span> <span class="nb">계단 2층 (24시간)</span></div>
@@ -295,16 +279,13 @@ button{font-family:inherit;letter-spacing:inherit}
         <div class="hd"><span class="dot d3" aria-hidden="true"></span><h2>3층 입구</h2></div>
         <button type="button" class="photo photo-map js-lb" data-src="guide-img/map-3f.jpg" data-cap="약도 — 빨강 1층 입구 · 초록 2층 입구 · 파랑 3층 입구(파란 점선 길)" aria-label="약도 크게 보기">
           <img src="guide-img/map-3f.jpg" alt="구로동 557-11 약도. 빨강 선 1층 입구, 초록 선 2층 입구, 파랑 선 3층 입구, 파란 점선 이동 경로" width="341" height="378" loading="lazy">
-          <span class="zoom-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>크게</span>
         </button>
         <div class="photo-duo">
           <button type="button" class="photo js-lb" data-src="guide-img/3f-entrance.jpg" data-cap="3층 입구 — 셔터로 들어가는 입구" aria-label="3층 입구 사진 크게 보기">
             <img src="guide-img/3f-entrance.jpg" alt="3층 입구 사진. 셔터가 열린 창고형 입구" width="768" height="1024" loading="lazy">
-            <span class="zoom-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>크게</span>
           </button>
           <button type="button" class="photo js-lb" data-src="guide-img/3f-elevator.jpg" data-cap="3층 입구 엘베 — 셔터 안쪽 엘리베이터" aria-label="3층 입구 엘베 사진 크게 보기">
             <img src="guide-img/3f-elevator.jpg" alt="3층 입구 엘베 사진. 셔터 안쪽의 엘리베이터 문" width="768" height="1024" loading="lazy">
-            <span class="zoom-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>크게</span>
           </button>
         </div>
         <div class="lines">
@@ -343,7 +324,6 @@ button{font-family:inherit;letter-spacing:inherit}
           </div>
           <button type="button" class="photo js-lb" data-src="guide-img/1f-waste.jpg" data-cap="폐기물 배출 위치 — 사진 속 분홍 동그라미 자리" aria-label="폐기물 배출 위치 사진 크게 보기">
             <img src="guide-img/1f-waste.jpg" alt="폐기물 배출 위치 사진. 건물 옆 계단 아래 바닥에 분홍색 타원 표시" width="993" height="1154" loading="lazy">
-            <span class="zoom-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>크게 보기</span>
           </button>
           <div class="cap">사진 속 <b>분홍 동그라미</b> 자리</div>
         </div>
