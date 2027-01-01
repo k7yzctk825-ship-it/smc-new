@@ -11,9 +11,8 @@
 <meta property="og:url" content="https://k7yzctk825-ship-it.github.io/smc-new/my/guro/guide.html">
 <meta name="theme-color" content="#F5F2EB">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%235e7355'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23f8f6ef' font-family='Georgia,serif' font-weight='700'%3ES%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{
   --bg:#F5F2EB;
@@ -36,12 +35,13 @@
 html{scroll-behavior:smooth}
 body{
   margin:0;padding:0;
-  font-family:'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','맑은 고딕',sans-serif;
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','맑은 고딕',sans-serif;
+  letter-spacing:-0.02em;
   background:var(--bg-outer);color:var(--ink);font-size:14px;line-height:1.55;
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
 }
 img{display:block;max-width:100%}
-button{font-family:inherit}
+button{font-family:inherit;letter-spacing:inherit}
 .page{
   width:100%;max-width:480px;margin:0 auto;min-height:100vh;
   background:
@@ -62,18 +62,18 @@ button{font-family:inherit}
 }
 .top-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
 .title{
-  margin:0;font-family:'Noto Serif KR',Georgia,serif;font-weight:700;
-  font-size:21px;letter-spacing:-.3px;line-height:1.28;color:var(--ink);
+  margin:0;font-family:inherit;font-weight:800;
+  font-size:21px;letter-spacing:-0.02em;line-height:1.3;color:var(--ink);
 }
 .addr{
   margin-top:6px;display:inline-flex;align-items:center;gap:5px;
-  font-size:12.5px;font-weight:600;color:var(--ink-2);letter-spacing:-.1px;
+  font-size:12.5px;font-weight:500;color:var(--ink-2);letter-spacing:-0.02em;
 }
 .addr svg{width:14px;height:14px;color:var(--sage);flex:none}
 .nav-btn{
   flex:none;display:inline-flex;align-items:center;gap:3px;margin-top:2px;
   padding:7px 11px;border-radius:999px;text-decoration:none;
-  background:#03C75A;color:#fff;font-size:12px;font-weight:800;letter-spacing:-.1px;
+  background:#03C75A;color:#fff;font-size:12px;font-weight:700;letter-spacing:-0.02em;
   box-shadow:0 3px 10px rgba(3,199,90,.26);white-space:nowrap;line-height:1.2;
   transition:transform .1s, filter .15s;
 }
@@ -87,7 +87,7 @@ button{font-family:inherit}
   box-shadow:var(--shadow);overflow:hidden;margin-bottom:12px;
 }
 .hd{display:flex;align-items:center;gap:8px;padding:13px 15px 11px}
-.hd h2{margin:0;font-family:'Noto Serif KR',Georgia,serif;font-size:18.5px;font-weight:700;letter-spacing:-.3px;line-height:1.25}
+.hd h2{margin:0;font-family:inherit;font-size:18px;font-weight:700;letter-spacing:-0.02em;line-height:1.3}
 .dot{display:inline-block;flex:none;width:13px;height:13px;border-radius:50%}
 .dot.d1{background:var(--c1)} .dot.d2{background:var(--c2)} .dot.d3{background:var(--c3)}
 .dot.dw{background:var(--sage)}
@@ -96,7 +96,7 @@ button{font-family:inherit}
 .split{
   display:flex;align-items:center;gap:12px;
   margin:10px 16px 4px;padding-top:16px;
-  color:var(--sage-deep);font-size:13px;font-weight:800;letter-spacing:-.1px;
+  color:var(--sage-deep);font-size:13px;font-weight:700;letter-spacing:-0.02em;
   border-top:1px solid var(--line-2);
   justify-content:center;text-align:center;white-space:nowrap;
 }
@@ -117,20 +117,20 @@ button{font-family:inherit}
 .zoom-chip{
   position:absolute;right:9px;bottom:9px;display:inline-flex;align-items:center;gap:4px;
   padding:5px 9px;border-radius:999px;background:rgba(24,26,22,.72);color:#fff;
-  font-size:10.5px;font-weight:700;letter-spacing:-.1px;line-height:1.2;pointer-events:none;
+  font-size:10.5px;font-weight:600;letter-spacing:-0.02em;line-height:1.2;pointer-events:none;
   backdrop-filter:blur(4px);
 }
 .zoom-chip svg{width:11px;height:11px}
 
 .lines{padding:12px 15px 14px}
-.l1{font-size:14.5px;font-weight:800;letter-spacing:-.2px;color:var(--ink);line-height:1.45;word-break:keep-all}
-.l2{margin-top:3px;font-size:13px;font-weight:600;color:var(--ink-2);letter-spacing:-.1px;line-height:1.45;word-break:keep-all}
+.l1{font-size:14.5px;font-weight:700;letter-spacing:-0.02em;color:var(--ink);line-height:1.45;word-break:keep-all}
+.l2{margin-top:3px;font-size:13px;font-weight:500;color:var(--ink-2);letter-spacing:-0.02em;line-height:1.45;word-break:keep-all}
 .l2 b,.l1 b{color:var(--ink);font-weight:800}
 .arr{color:var(--muted);font-weight:700;padding:0 1px}
 .no{color:var(--c1-deep);font-weight:800}
 .pw{
   display:inline-block;padding:0 7px 1px;border-radius:7px;background:var(--c2-soft);border:1px solid var(--c2-line);
-  font-size:13.5px;font-weight:800;letter-spacing:.05em;color:var(--ink);line-height:1.4;
+  font-size:13.5px;font-weight:700;letter-spacing:.02em;color:var(--ink);line-height:1.4;
 }
 .pw em{font-style:normal;color:var(--c2)}
 
@@ -143,22 +143,39 @@ button{font-family:inherit}
 .move:first-child{border-top:0;padding-top:2px}
 .mlab{
   flex:none;display:inline-flex;align-items:center;gap:5px;min-width:64px;
-  padding-top:1px;font-size:12.5px;font-weight:800;color:var(--ink-2);letter-spacing:-.2px;line-height:1.5;white-space:nowrap;
+  padding-top:1px;font-size:12.5px;font-weight:700;color:var(--ink-2);letter-spacing:-0.02em;line-height:1.5;white-space:nowrap;
 }
 .mlab .dot{width:9px;height:9px}
-.mtxt{flex:1;min-width:0;font-size:13.5px;font-weight:600;color:var(--ink-2);letter-spacing:-.1px;line-height:1.55;word-break:keep-all}
+.mtxt{flex:1;min-width:0;font-size:13.5px;font-weight:500;color:var(--ink-2);letter-spacing:-0.02em;line-height:1.55;word-break:keep-all}
 .mtxt b{color:var(--ink);font-weight:800}
 .move.waste{display:block}
 .move.waste .mlab{margin-bottom:7px}
 .waste .mtxt{padding-bottom:8px}
 .waste .photo{border-radius:13px;margin:0}
-.cap{margin-top:6px;font-size:11px;color:var(--muted);line-height:1.45}
+.cap{margin-top:6px;font-size:11px;font-weight:400;color:var(--muted);line-height:1.45}
 .cap b{color:var(--ink-2);font-weight:700}
-.waste .rule{margin-top:5px;font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.5}
+.waste .rule{margin-top:5px;font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.5}
+
+/* ── 1·2층 입구 나란히 2열 ──────────── */
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:stretch}
+.visit .card{display:flex;flex-direction:column;margin-bottom:0;border-radius:16px}
+.visit .hd{padding:11px 11px 9px;gap:6px}
+.visit .hd h2{font-size:15.5px;font-weight:700;letter-spacing:-0.02em}
+.visit .dot{width:11px;height:11px}
+.visit .photo{aspect-ratio:1/1}
+.visit .photo img{width:100%;height:100%;object-fit:cover;object-position:78% center}
+.visit .zoom-chip{right:6px;bottom:6px;padding:4px 7px;font-size:9.5px;gap:3px}
+.visit .zoom-chip svg{width:10px;height:10px}
+.visit .lines{flex:1;padding:10px 11px 12px}
+.visit .l1{font-size:13px;line-height:1.42;letter-spacing:-0.02em}
+.visit .l2{font-size:11.5px;line-height:1.45;letter-spacing:-0.02em;margin-top:3px}
+.visit .nb{white-space:nowrap}
+.visit .pw{font-size:11.5px;padding:0 5px 1px;border-radius:6px}
+.note{margin:9px 2px 0;text-align:center;font-size:11px;font-weight:400;color:var(--muted);letter-spacing:-0.02em;line-height:1.45}
 
 /* ── 하단 ───────────────────────────── */
 .end{padding:18px 14px 4px;text-align:center}
-.date{font-size:11.5px;color:var(--muted);letter-spacing:.01em}
+.date{font-size:11.5px;font-weight:500;color:var(--muted);letter-spacing:-0.02em}
 .date b{font-weight:600;color:var(--ink-2)}
 
 /* ── 라이트박스 ─────────────────────── */
@@ -174,7 +191,7 @@ button{font-family:inherit}
 }
 .lb-cap{
   position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));text-align:center;
-  padding:0 24px;font-size:12.5px;font-weight:600;color:#EFEDE6;line-height:1.5;
+  padding:0 24px;font-size:12.5px;font-weight:500;color:#EFEDE6;line-height:1.5;
 }
 .lb-close{
   position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;
@@ -209,6 +226,8 @@ button{font-family:inherit}
     <!-- 그룹 1 · 방문 -->
     <section class="group" aria-label="방문 안내">
 
+      <div class="visit">
+
       <!-- 1층 입구 -->
       <article class="card">
         <div class="hd"><span class="dot d1" aria-hidden="true"></span><h2>1층 입구</h2></div>
@@ -217,8 +236,8 @@ button{font-family:inherit}
           <span class="zoom-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>크게 보기</span>
         </button>
         <div class="lines">
-          <div class="l1">구로구 재활용센터 정문 <span class="arr">→</span> 엘베 4층</div>
-          <div class="l2">월–토 9:30–18:00 · 일 11:30–17:00</div>
+          <div class="l1"><span class="nb">구로구 재활용센터 정문</span> <span class="arr">→</span> <span class="nb">엘베 4층</span></div>
+          <div class="l2"><span class="nb">월–토 9:30–18:00</span> <span class="nb">· 일 11:30–17:00</span></div>
         </div>
       </article>
 
@@ -230,10 +249,14 @@ button{font-family:inherit}
           <span class="zoom-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>크게 보기</span>
         </button>
         <div class="lines">
-          <div class="l1">건물 옆 반계단 <span class="arr">→</span> 계단 2층 (24시간)</div>
+          <div class="l1"><span class="nb">건물 옆 반계단</span> <span class="arr">→</span> <span class="nb">계단 2층 (24시간)</span></div>
           <div class="l2">비밀번호: <span class="pw">5656<em>*</em></span></div>
         </div>
       </article>
+
+      </div>
+
+      <p class="note">* 1층~3층 영업장 영업시간에 따라 변동될 수 있습니다.</p>
     </section>
 
     <div class="split" role="heading" aria-level="2"><span>큰 짐 · 이사 · 택배 · 폐기물</span></div>
