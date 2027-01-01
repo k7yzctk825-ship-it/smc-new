@@ -48,6 +48,10 @@ h1{margin:0;font-size:16px;font-weight:800}
 .btn-main>span:first-child{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .btn-main span.tag{font-size:10.5px;padding:3px 6px;flex:none}
 .btn-url{flex:none;padding:0 8px;font-size:11.5px;white-space:nowrap}
+.guide-row .btn-main{min-width:0}
+.guide-row .btn-main>span:first-child{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.3}
+.guide-row .gw{white-space:nowrap}
+@media (max-width:339px){.guide-row .tag{display:none}}
 /* 고객 응대 멘트 아코디언 */
 .acc{border:1.2px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:7px;overflow:hidden}
 .acc summary{list-style:none;display:flex;align-items:center;gap:8px;padding:11px 13px;font-size:13.5px;font-weight:800;color:var(--ink);cursor:pointer}
@@ -102,6 +106,15 @@ h1{margin:0;font-size:16px;font-weight:800}
 <script>
 var BASE = 'https://k7yzctk825-ship-it.github.io/smc-new/my/';
 var ALLURL = 'https://k7yzctk825-ship-it.github.io/smc-new/my/';
+var GUIDE_URL = 'https://k7yzctk825-ship-it.github.io/smc-new/my/guro/guide.html';
+var GUIDE_KEY = '구로신도림점방문입구이사안내';
+function guideMsg(){
+  return '안녕하세요, SMC음악연습실 구로 신도림점입니다!\n'
+    + '방문·입구 위치 및 큰 짐/이사·택배·폐기물 안내는 아래 링크에서 한눈에 확인하실 수 있습니다.\n\n'
+    + GUIDE_URL + '\n\n'
+    + '* 1층~3층 영업장 영업시간에 따라 출입 경로가 변동될 수 있습니다.\n'
+    + '궁금한 점은 편하게 문자 주세요!';
+}
 var BRANCHES = [{"name":"광명사거리 1호점","slug":"gwangmyeong"},{"name":"신림 1호점","slug":"sillim1"},{"name":"구로 신도림점","slug":"guro"},{"name":"신림 5호점","slug":"sillim5"}];
 function branchUrl(name){
   for (var i = 0; i < BRANCHES.length; i++){ if (BRANCHES[i].name === name) return BASE + BRANCHES[i].slug + '/'; }
@@ -158,11 +171,23 @@ function render(filter){
       + '<a class="btn-open" href="' + branchUrl(b.name) + '" target="_blank" rel="noopener noreferrer" aria-label="' + b.name + ' 페이지 열기">열기</a>'
       + '</div>';
   });
+  var showGuide = !f || GUIDE_KEY.indexOf(f) >= 0;
+  if (showGuide){
+    html += '<div class="row guide-row">'
+      + '<button class="btn-main" type="button" data-guide-msg="1"><span><span class="gw">🚪 구로 신도림점</span> <span class="gw">방문·입구·이사 안내</span></span><span class="tag">문자 복사</span></button>'
+      + '<button class="btn-url" type="button" data-guide-url="1">링크만</button>'
+      + '<a class="btn-open" href="' + GUIDE_URL + '" target="_blank" rel="noopener noreferrer" aria-label="구로 신도림점 방문·입구·이사 안내 페이지 열기">열기</a>'
+      + '</div>';
+  }
   html += '</div>';
-  if (!shown) html = '<div class="tip" style="margin-top:8px">검색 결과가 없어요. 4개 지점: 광명사거리 1호점 · 신림 1호점 · 구로 신도림점 · 신림 5호점</div>';
+  if (!shown && !showGuide) html = '<div class="tip" style="margin-top:8px">검색 결과가 없어요. 4개 지점: 광명사거리 1호점 · 신림 1호점 · 구로 신도림점 · 신림 5호점</div>';
   list.innerHTML = html;
 }
 document.getElementById('list').addEventListener('click', function(e){
+  var gm = e.target.closest('[data-guide-msg]');
+  if (gm){ copyText(guideMsg(), '✅ 구로 신도림점 방문·이사 안내 복사 완료!'); return; }
+  var gu = e.target.closest('[data-guide-url]');
+  if (gu){ copyText(GUIDE_URL, '🔗 구로 신도림점 방문·이사 안내 링크만 복사!'); return; }
   var m = e.target.closest('[data-msg]');
   if (m){ var n = m.getAttribute('data-msg'); copyText(makeMsg(n), '✅ ' + n + ' 문자 복사 완료!'); return; }
   var u = e.target.closest('[data-url]');
