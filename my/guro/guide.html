@@ -148,29 +148,43 @@ button{font-family:inherit;letter-spacing:inherit}
 .mlab .dot{width:9px;height:9px}
 .mtxt{flex:1;min-width:0;font-size:13.5px;font-weight:500;color:var(--ink-2);letter-spacing:-0.02em;line-height:1.55;word-break:keep-all}
 .mtxt b{color:var(--ink);font-weight:800}
-.move.waste{display:block}
-.move.waste .mlab{margin-bottom:7px}
-.waste .mtxt{padding-bottom:8px}
-.waste .photo{border-radius:13px;margin:0}
 .cap{margin-top:6px;font-size:11px;font-weight:400;color:var(--muted);line-height:1.45}
 .cap b{color:var(--ink-2);font-weight:700}
-.waste .rule{margin-top:5px;font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.5}
+
+/* ── 폐기물 경고 박스 ───────────────── */
+.waste{border-top:1px solid var(--line)}
+.waste-in{padding:13px 15px 0}
+.wlab{display:flex;align-items:center;gap:5px;margin-bottom:8px;font-size:12.5px;font-weight:700;color:var(--ink-2);letter-spacing:-0.02em;line-height:1.5}
+.wlab .dot{width:9px;height:9px}
+.warn{
+  background:#FEF2F2;border:2px solid #DC2626;border-left:8px solid #DC2626;border-radius:14px;
+  padding:14px 14px 14px 13px;color:#B91C1C;
+}
+.warn-t{margin:0;font-size:19px;font-weight:800;letter-spacing:-0.02em;line-height:1.3;color:#B91C1C;word-break:keep-all}
+.warn-lead{margin-top:6px;font-size:14.5px;font-weight:700;letter-spacing:-0.02em;line-height:1.45;color:#B91C1C;word-break:keep-all}
+.warn-rules{list-style:none;margin:11px 0 0;padding:11px 0 0;border-top:1.5px dashed #FCA5A5;display:grid;gap:7px}
+.warn-rules li{display:flex;flex-wrap:wrap;align-items:center;gap:3px 7px;font-size:13.5px;font-weight:700;letter-spacing:-0.02em;line-height:1.4;color:#B91C1C;word-break:keep-all}
+.warn-rules .k{flex:none;display:inline-block;padding:2px 8px 3px;border-radius:8px;background:#FEE2E2;border:1px solid #FCA5A5;font-size:13px;font-weight:800;color:#B91C1C;line-height:1.35;white-space:nowrap}
+.warn-rules .tx{flex:1;min-width:0;font-weight:600;color:#991B1B}
+.warn-rules .tx b{font-weight:800;color:#B91C1C}
+.waste .photo{display:block;border-radius:0;margin:13px 0 0;border-top:1px solid #F3C6BE}
+.waste .cap{padding:8px 15px 13px;margin:0;text-align:center;font-size:11.5px}
 
 /* ── 1·2층 입구 나란히 2열 ──────────── */
-.visit{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:stretch}
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}
 .visit .card{display:flex;flex-direction:column;margin-bottom:0;border-radius:16px}
-.visit .hd{padding:11px 11px 9px;gap:6px}
-.visit .hd h2{font-size:15.5px;font-weight:700;letter-spacing:-0.02em}
-.visit .dot{width:11px;height:11px}
-.visit .photo{aspect-ratio:1/1}
-.visit .photo img{width:100%;height:100%;object-fit:cover;object-position:78% center}
-.visit .zoom-chip{right:6px;bottom:6px;padding:4px 7px;font-size:9.5px;gap:3px}
-.visit .zoom-chip svg{width:10px;height:10px}
-.visit .lines{flex:1;padding:10px 11px 12px}
-.visit .l1{font-size:13px;line-height:1.42;letter-spacing:-0.02em}
-.visit .l2{font-size:11.5px;line-height:1.45;letter-spacing:-0.02em;margin-top:3px}
+.visit .hd{padding:13px 12px 11px;gap:7px}
+.visit .hd h2{font-size:17px;font-weight:700;letter-spacing:-0.02em}
+.visit .dot{width:12px;height:12px}
+.visit .photo{aspect-ratio:4/5}
+.visit .photo img{width:100%;height:100%;object-fit:cover;object-position:right center}
+.visit .zoom-chip{right:6px;bottom:6px;padding:5px 8px;font-size:10.5px;gap:3px}
+.visit .zoom-chip svg{width:11px;height:11px}
+.visit .lines{flex:1;padding:12px 12px 14px}
+.visit .l1{font-size:14px;line-height:1.45;letter-spacing:-0.02em}
+.visit .l2{font-size:13px;line-height:1.5;letter-spacing:-0.02em;margin-top:4px}
 .visit .nb{white-space:nowrap}
-.visit .pw{font-size:11.5px;padding:0 5px 1px;border-radius:6px}
+.visit .pw{font-size:13px;padding:1px 6px 2px;border-radius:7px}
 .note{margin:9px 2px 0;text-align:center;font-size:11px;font-weight:400;color:var(--muted);letter-spacing:-0.02em;line-height:1.45}
 
 /* ── 하단 ───────────────────────────── */
@@ -299,17 +313,26 @@ button{font-family:inherit;letter-spacing:inherit}
             <span class="mlab"><span class="dot d2" aria-hidden="true"></span>2층·택배</span>
             <div class="mtxt">24시간 오픈 · 택배는 <b>“건물 옆 2층 입구”</b> 기재 · 비밀번호 <span class="pw">5656<em>*</em></span></div>
           </div>
-          <div class="move waste">
-            <span class="mlab"><span class="dot dw" aria-hidden="true"></span>폐기물</span>
-            <div class="mtxt">
-              <button type="button" class="photo js-lb" data-src="guide-img/1f-waste.jpg" data-cap="폐기물 배출 위치 — 사진 속 분홍 동그라미 자리" aria-label="폐기물 배출 위치 사진 크게 보기">
-                <img src="guide-img/1f-waste.jpg" alt="폐기물 배출 위치 사진. 건물 옆 계단 아래 바닥에 분홍색 타원 표시" width="993" height="1154" loading="lazy">
-                <span class="zoom-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>크게 보기</span>
-              </button>
-              <div class="cap">사진 속 <b>분홍 동그라미</b> 자리</div>
-              <div class="rule">박스 비우기 · 큰 폐기물 스티커 부착 · <span class="no" style="white-space:nowrap">3층 금지!</span></div>
+        </div>
+
+        <!-- 폐기물 배출 경고 -->
+        <div class="waste">
+          <div class="waste-in">
+            <div class="wlab"><span class="dot dw" aria-hidden="true"></span>폐기물</div>
+            <div class="warn" role="note">
+              <div class="warn-t">🚨 3층 입구 배출 절대 금지!</div>
+              <div class="warn-lead">반드시 아래 분홍색 동그라미(1층 지정 위치)에만 놓아 주세요.</div>
+              <ul class="warn-rules">
+                <li><span class="k">큰 박스</span> <span class="tx">— 안의 쓰레기 꼭 비우기</span></li>
+                <li><span class="k">큰 폐기물(가구 등)</span> <span class="tx">— <b>폐기물 스티커 부착 필수</b></span></li>
+              </ul>
             </div>
           </div>
+          <button type="button" class="photo js-lb" data-src="guide-img/1f-waste.jpg" data-cap="폐기물 배출 위치 — 사진 속 분홍 동그라미 자리" aria-label="폐기물 배출 위치 사진 크게 보기">
+            <img src="guide-img/1f-waste.jpg" alt="폐기물 배출 위치 사진. 건물 옆 계단 아래 바닥에 분홍색 타원 표시" width="993" height="1154" loading="lazy">
+            <span class="zoom-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>크게 보기</span>
+          </button>
+          <div class="cap">사진 속 <b>분홍 동그라미</b> 자리</div>
         </div>
       </article>
     </section>
