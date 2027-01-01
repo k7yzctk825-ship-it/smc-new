@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>SMC 구로 신도림점 · 방문 · 입구 · 이사 안내</title>
+<title>SMC 구로 신도림점 · 방문 안내</title>
 <meta property="og:type" content="website">
-<meta property="og:title" content="SMC 구로 신도림점 · 방문 · 입구 · 이사 안내">
-<meta property="og:description" content="1층 · 2층 · 3층 입구와 이사 · 택배 · 폐기물 안내">
+<meta property="og:title" content="SMC 구로 신도림점 · 방문 안내">
+<meta property="og:description" content="1층 · 2층 입구, 3층 입구, 이사 · 택배 · 폐기물 안내">
 <meta property="og:url" content="https://k7yzctk825-ship-it.github.io/smc-new/my/guro/guide.html">
 <meta name="theme-color" content="#F5F2EB">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%235e7355'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23f8f6ef' font-family='Georgia,serif' font-weight='700'%3ES%3C/text%3E%3C/svg%3E">
@@ -27,11 +27,9 @@
   --sage:#5E7355;
   --sage-deep:#44563D;
   --sage-soft:#E8EEE2;
-  /* 입구 색 (약도 선 색과 동일) */
   --c1:#D7372A; --c1-soft:#FDEEEA; --c1-line:#F3C6BE; --c1-deep:#A6281D;
   --c2:#199A47; --c2-soft:#E6F6EA; --c2-line:#B7E2C3; --c2-deep:#11743A;
   --c3:#2A4CD3; --c3-soft:#E8EDFD; --c3-line:#BFCBF6; --c3-deep:#1D379E;
-  --amber:#8A5A12; --amber-soft:#FBF1DE; --amber-line:#EBD6AE;
   --shadow:0 1px 2px rgba(52,46,32,.05), 0 8px 22px rgba(52,46,32,.06);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -45,12 +43,12 @@ body{
 img{display:block;max-width:100%}
 button{font-family:inherit}
 .page{
-  width:100%;max-width:520px;margin:0 auto;min-height:100vh;
+  width:100%;max-width:480px;margin:0 auto;min-height:100vh;
   background:
     radial-gradient(520px 260px at 50% -70px, #FCFBF7 0%, rgba(252,251,247,0) 72%),
     var(--bg);
   box-shadow:0 0 0 1px rgba(120,110,90,.08), 0 30px 60px rgba(50,44,30,.14);
-  padding-bottom:26px;
+  padding-bottom:22px;
 }
 @media (min-width:560px){
   .page{margin:20px auto;border-radius:26px;overflow:hidden;min-height:calc(100vh - 40px)}
@@ -58,72 +56,64 @@ button{font-family:inherit}
 
 /* ── 헤더 ───────────────────────────── */
 .top{
-  padding:calc(18px + env(safe-area-inset-top)) 16px 16px;
+  padding:calc(20px + env(safe-area-inset-top)) 16px 16px;
   background:linear-gradient(180deg,#FFFFFF 0%,rgba(255,255,255,0) 100%);
   border-bottom:1px solid var(--line);
 }
 .top-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-.brand{display:flex;align-items:center;gap:11px;min-width:0}
-.logo{
-  flex:none;height:40px;width:48px;padding:5px;border-radius:12px;
-  background:#fff;border:1px solid #DDD6C7;display:flex;align-items:center;justify-content:center;
-  box-shadow:0 1px 2px rgba(52,46,32,.05);
-}
-.logo img{height:100%;width:100%;object-fit:contain}
-.eyebrow{font-size:11px;font-weight:700;letter-spacing:.34em;color:var(--sage);line-height:1}
 .title{
-  margin:5px 0 0;font-family:'Noto Serif KR',Georgia,serif;font-weight:700;
-  font-size:20px;letter-spacing:-.3px;line-height:1.28;color:var(--ink);
+  margin:0;font-family:'Noto Serif KR',Georgia,serif;font-weight:700;
+  font-size:21px;letter-spacing:-.3px;line-height:1.28;color:var(--ink);
 }
-.sub{margin-top:4px;font-size:12.5px;font-weight:600;color:var(--ink-2);letter-spacing:-.1px}
 .addr{
-  margin-top:10px;display:inline-flex;align-items:center;gap:5px;
-  font-size:12px;font-weight:600;color:var(--ink-2);letter-spacing:-.1px;
+  margin-top:6px;display:inline-flex;align-items:center;gap:5px;
+  font-size:12.5px;font-weight:600;color:var(--ink-2);letter-spacing:-.1px;
 }
 .addr svg{width:14px;height:14px;color:var(--sage);flex:none}
 .nav-btn{
-  flex:none;display:inline-flex;align-items:center;gap:4px;margin-top:2px;
-  padding:8px 12px 8px 9px;border-radius:999px;text-decoration:none;
+  flex:none;display:inline-flex;align-items:center;gap:3px;margin-top:2px;
+  padding:7px 11px;border-radius:999px;text-decoration:none;
   background:#03C75A;color:#fff;font-size:12px;font-weight:800;letter-spacing:-.1px;
-  box-shadow:0 3px 10px rgba(3,199,90,.28);white-space:nowrap;line-height:1.2;
+  box-shadow:0 3px 10px rgba(3,199,90,.26);white-space:nowrap;line-height:1.2;
   transition:transform .1s, filter .15s;
 }
-.nav-btn svg{width:14px;height:14px}
+.nav-btn svg{width:12px;height:12px}
 .nav-btn:active{transform:scale(.96);filter:brightness(.96)}
 
-/* ── 탭 ─────────────────────────────── */
-.tabs{
-  position:sticky;top:0;z-index:20;display:flex;gap:6px;
-  margin:0;padding:9px 14px;
-  background:rgba(245,242,235,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--line);
+/* ── 그룹 ───────────────────────────── */
+.group{padding:14px 14px 0}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:18px;
+  box-shadow:var(--shadow);overflow:hidden;margin-bottom:12px;
 }
-.tab{
-  flex:1;display:flex;align-items:center;justify-content:center;gap:6px;
-  padding:11px 8px;border-radius:12px;border:1px solid var(--line-2);background:#fff;
-  font-size:13.5px;font-weight:700;color:var(--ink-2);letter-spacing:-.2px;cursor:pointer;
-  transition:background .15s,color .15s,border-color .15s,box-shadow .15s;
-}
-.tab svg{width:16px;height:16px;flex:none}
-.tab[aria-selected="true"]{
-  background:var(--sage-deep);border-color:var(--sage-deep);color:#FBF9F3;
-  box-shadow:0 4px 12px rgba(68,86,61,.25);
-}
-.panel{display:none;padding:14px 14px 0}
-.panel.on{display:block;animation:fadeIn .22s ease both}
-@keyframes fadeIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.hd{display:flex;align-items:center;gap:8px;padding:13px 15px 11px}
+.hd h2{margin:0;font-family:'Noto Serif KR',Georgia,serif;font-size:18.5px;font-weight:700;letter-spacing:-.3px;line-height:1.25}
+.dot{display:inline-block;flex:none;width:13px;height:13px;border-radius:50%}
+.dot.d1{background:var(--c1)} .dot.d2{background:var(--c2)} .dot.d3{background:var(--c3)}
+.dot.dw{background:var(--sage)}
+.box{font-size:15px;line-height:1;flex:none}
 
-/* ── 약도 ───────────────────────────── */
-.map-card{
-  background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;
-  box-shadow:var(--shadow);margin-bottom:14px;
+.split{
+  display:flex;align-items:center;gap:12px;
+  margin:10px 16px 4px;padding-top:16px;
+  color:var(--sage-deep);font-size:13px;font-weight:800;letter-spacing:-.1px;
+  border-top:1px solid var(--line-2);
+  justify-content:center;text-align:center;white-space:nowrap;
 }
-.map-shot{position:relative;background:#F2F1EE;padding:6px 6px 0}
-.map-shot button{
-  display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;position:relative;
-  border-radius:12px;overflow:hidden;
+.split::before,.split::after{content:"";flex:1;height:1px;background:var(--line)}
+.split span{padding:0 2px}
+
+/* ── 사진 ───────────────────────────── */
+.photo{
+  position:relative;display:block;width:100%;padding:0;border:0;background:#EFECE4;
+  overflow:hidden;cursor:zoom-in;box-shadow:inset 0 0 0 1px rgba(40,36,24,.08);
 }
-.map-shot img{width:100%;height:auto}
+.card > .photo{border-radius:0}
+.photo img{width:100%;height:auto}
+.photo:active img{transform:scale(1.01)}
+.photo-duo{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0 0 0;background:#EFECE4}
+.photo-duo .photo{border-radius:0}
+.photo-duo .zoom-chip{top:7px;right:7px;bottom:auto}
 .zoom-chip{
   position:absolute;right:9px;bottom:9px;display:inline-flex;align-items:center;gap:4px;
   padding:5px 9px;border-radius:999px;background:rgba(24,26,22,.72);color:#fff;
@@ -131,63 +121,43 @@ button{font-family:inherit}
   backdrop-filter:blur(4px);
 }
 .zoom-chip svg{width:11px;height:11px}
-.legend-line{
-  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px 7px;
-  padding:10px 10px 11px;font-size:12px;font-weight:700;color:var(--ink-2);letter-spacing:-.2px;line-height:1.3;
-}
-.legend-line span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
-.legend-line .sep{color:var(--line-2);font-weight:800}
-.dot{display:inline-block;flex:none;width:11px;height:11px;border-radius:50%}
-.dot.d1{background:var(--c1)} .dot.d2{background:var(--c2)} .dot.d3{background:var(--c3)}
-.dot.dw{background:var(--sage)}
-
-/* ── 입구 카드 ───────────────────────── */
-.card{
-  background:var(--surface);border:1px solid var(--line);border-radius:18px;
-  box-shadow:var(--shadow);overflow:hidden;margin-bottom:12px;
-}
-.hd{display:flex;align-items:center;gap:9px;padding:14px 15px 11px}
-.hd .dot{width:13px;height:13px}
-.hd h3{margin:0;font-family:'Noto Serif KR',Georgia,serif;font-size:18px;font-weight:700;letter-spacing:-.3px;line-height:1.25}
-.bd{padding:0 15px 15px}
-.bd.flush{padding:0 0 4px}
-
-.photo{
-  position:relative;display:block;width:100%;padding:0;border:0;background:#EFECE4;border-radius:14px;
-  overflow:hidden;cursor:zoom-in;box-shadow:inset 0 0 0 1px rgba(40,36,24,.08);
-}
-.photo img{width:100%;height:auto}
-.photo:active img{transform:scale(1.01)}
-.photo-duo{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.photo-duo .photo{border-radius:12px}
-.photo-duo .zoom-chip{top:7px;right:7px;bottom:auto}
 
 .lines{padding:12px 15px 14px}
 .l1{font-size:14.5px;font-weight:800;letter-spacing:-.2px;color:var(--ink);line-height:1.45;word-break:keep-all}
 .l2{margin-top:3px;font-size:13px;font-weight:600;color:var(--ink-2);letter-spacing:-.1px;line-height:1.45;word-break:keep-all}
-.l2 b{color:var(--ink);font-weight:800}
+.l2 b,.l1 b{color:var(--ink);font-weight:800}
 .arr{color:var(--muted);font-weight:700;padding:0 1px}
 .no{color:var(--c1-deep);font-weight:800}
-.pwrow{margin-top:9px;display:flex;align-items:center;gap:7px}
-.pwlab{font-size:12.5px;font-weight:800;color:var(--c2-deep);letter-spacing:-.1px}
 .pw{
-  display:inline-block;padding:1px 8px 2px;border-radius:7px;background:var(--c2-soft);border:1px solid var(--c2-line);
-  font-size:14px;font-weight:800;letter-spacing:.05em;color:var(--ink);line-height:1.35;
+  display:inline-block;padding:0 7px 1px;border-radius:7px;background:var(--c2-soft);border:1px solid var(--c2-line);
+  font-size:13.5px;font-weight:800;letter-spacing:.05em;color:var(--ink);line-height:1.4;
 }
 .pw em{font-style:normal;color:var(--c2)}
 
-.cap{margin-top:7px;font-size:11px;color:var(--muted);line-height:1.45;padding:0 2px}
-.cap b{color:var(--ink-2);font-weight:700}
-.alert{
-  margin-top:10px;display:flex;gap:8px;align-items:flex-start;
-  padding:10px 12px;border-radius:13px;background:#FDECEA;border:1.5px solid #F1BFB8;
+/* ── 이사·택배·폐기물 3줄 ─────────────── */
+.moves{padding:0 15px 4px}
+.move{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:12px 0;border-top:1px solid var(--line);
 }
-.alert svg{flex:none;width:17px;height:17px;color:var(--c1);margin-top:1px}
-.alert p{margin:0;font-size:12.5px;font-weight:800;color:var(--c1-deep);line-height:1.5;word-break:keep-all}
-.alert p span{display:block;font-weight:600;color:#7C241B}
+.move:first-child{border-top:0;padding-top:2px}
+.mlab{
+  flex:none;display:inline-flex;align-items:center;gap:5px;min-width:64px;
+  padding-top:1px;font-size:12.5px;font-weight:800;color:var(--ink-2);letter-spacing:-.2px;line-height:1.5;white-space:nowrap;
+}
+.mlab .dot{width:9px;height:9px}
+.mtxt{flex:1;min-width:0;font-size:13.5px;font-weight:600;color:var(--ink-2);letter-spacing:-.1px;line-height:1.55;word-break:keep-all}
+.mtxt b{color:var(--ink);font-weight:800}
+.move.waste{display:block}
+.move.waste .mlab{margin-bottom:7px}
+.waste .mtxt{padding-bottom:8px}
+.waste .photo{border-radius:13px;margin:0}
+.cap{margin-top:6px;font-size:11px;color:var(--muted);line-height:1.45}
+.cap b{color:var(--ink-2);font-weight:700}
+.waste .rule{margin-top:5px;font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.5}
 
 /* ── 하단 ───────────────────────────── */
-.end{padding:16px 14px 4px;text-align:center}
+.end{padding:18px 14px 4px;text-align:center}
 .date{font-size:11.5px;color:var(--muted);letter-spacing:.01em}
 .date b{font-weight:600;color:var(--ink-2)}
 
@@ -197,6 +167,7 @@ button{font-family:inherit}
   background:rgba(14,15,12,.93);padding:16px;
 }
 .lb.on{display:flex;animation:fadeIn .16s ease both}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
 .lb img{
   max-width:min(96vw,720px);max-height:82vh;width:auto;height:auto;
   border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.5);background:#fff;
@@ -220,93 +191,66 @@ button{font-family:inherit}
   <!-- 헤더 -->
   <header class="top">
     <div class="top-row">
-      <div class="brand">
-        <div class="logo" aria-hidden="true"><img src="../smc-mark.png" alt=""></div>
-        <div>
-          <div class="eyebrow">SMC</div>
-          <h1 class="title">SMC 구로 신도림점</h1>
-          <div class="sub">방문 · 입구 · 이사 안내</div>
+      <div>
+        <h1 class="title">SMC 구로 신도림점</h1>
+        <div class="addr">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.4-6.5-10.4A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.6C18.5 15.6 12 21 12 21z"/></svg>
+          구로동 557-11 4층
         </div>
       </div>
-      <a class="nav-btn" href="https://naver.me/FJOj77Uy" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.4-6.5-10.4A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.6C18.5 15.6 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/></svg>
+      <a class="nav-btn" href="https://naver.me/FJOj77Uy" target="_blank" rel="noopener" aria-label="네이버 지도 열기">
         네이버 지도
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
       </a>
-    </div>
-    <div class="addr">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.4-6.5-10.4A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.6C18.5 15.6 12 21 12 21z"/></svg>
-      서울 구로구 구로동 557-11 4층
     </div>
   </header>
 
-  <!-- 탭 -->
-  <div class="tabs" role="tablist" aria-label="안내 구분" id="tabs">
-    <button class="tab" role="tab" id="tab-visit" aria-controls="panel-visit" aria-selected="true" data-panel="panel-visit">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10.5V20h13v-9.5"/><path d="M10 20v-5h4v5"/></svg>
-      입구 찾기
-    </button>
-    <button class="tab" role="tab" id="tab-moving" aria-controls="panel-moving" aria-selected="false" data-panel="panel-moving" tabindex="-1">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5 12 4l9 4.5v9L12 21l-9-3.5z"/><path d="M3 8.5 12 13l9-4.5M12 13v8"/></svg>
-      이사·택배·폐기물
-    </button>
-  </div>
+  <main>
+    <!-- 그룹 1 · 방문 -->
+    <section class="group" aria-label="방문 안내">
 
-  <!-- 탭 1: 입구 찾기 -->
-  <section class="panel on" id="panel-visit" role="tabpanel" aria-labelledby="tab-visit">
-
-    <div class="map-card">
-      <div class="map-shot">
-        <button type="button" class="js-lb" data-src="guide-img/map-3f.jpg" data-cap="약도 — 빨강 1층 입구 · 초록 2층 입구 · 파랑 3층 입구(파란 점선 길)" aria-label="약도 크게 보기">
-          <img src="guide-img/map-3f.jpg" alt="구로동 557-11 약도. 빨강 선 1층 입구, 초록 선 2층 입구, 파랑 선 3층 입구, 파란 점선 이동 경로" width="341" height="378">
+      <!-- 1층 입구 -->
+      <article class="card">
+        <div class="hd"><span class="dot d1" aria-hidden="true"></span><h2>1층 입구</h2></div>
+        <button type="button" class="photo js-lb" data-src="guide-img/1f-entrance.jpg" data-cap="1층 입구 — 구로구 재활용센터 정문, 빨간 동그라미 문" aria-label="1층 입구 사진 크게 보기">
+          <img src="guide-img/1f-entrance.jpg" alt="1층 입구 사진. 구로구 재활용센터 정문에 빨간 동그라미 표시" width="1099" height="1061">
           <span class="zoom-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>크게 보기</span>
         </button>
-      </div>
-      <div class="legend-line" aria-label="약도 색깔 범례">
-        <span><i class="dot d1" aria-hidden="true"></i>1층 매장</span>
-        <span class="sep" aria-hidden="true">·</span>
-        <span><i class="dot d2" aria-hidden="true"></i>2층 반계단</span>
-        <span class="sep" aria-hidden="true">·</span>
-        <span><i class="dot d3" aria-hidden="true"></i>3층 뒷길</span>
-      </div>
-    </div>
+        <div class="lines">
+          <div class="l1">구로구 재활용센터 정문 <span class="arr">→</span> 엘베 4층</div>
+          <div class="l2">월–토 9:30–18:00 · 일 11:30–17:00</div>
+        </div>
+      </article>
 
-    <!-- 1층 -->
-    <article class="card">
-      <div class="hd"><span class="dot d1" aria-hidden="true"></span><h3>1층 입구</h3></div>
-      <div class="bd" style="padding-bottom:0">
-        <button type="button" class="photo js-lb" data-src="guide-img/1f-entrance.jpg" data-cap="1층 입구 — 구로구 재활용센터(한국생활용품재활용협동조합) 매장 정문, 빨간 동그라미 문" aria-label="1층 입구 사진 크게 보기">
-          <img src="guide-img/1f-entrance.jpg" alt="1층 입구 사진. 구로구 재활용센터 매장 정문 오른쪽 문에 빨간 동그라미 표시" width="1099" height="1061" loading="lazy">
-          <span class="zoom-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>크게 보기</span>
-        </button>
-      </div>
-      <div class="lines">
-        <div class="l1">구로구 재활용센터 정문 <span class="arr">→</span> 엘베 4층</div>
-        <div class="l2">월–토 9:30–18:00 · 일 11:30–17:00</div>
-      </div>
-    </article>
-
-    <!-- 2층 -->
-    <article class="card">
-      <div class="hd"><span class="dot d2" aria-hidden="true"></span><h3>2층 입구</h3></div>
-      <div class="bd" style="padding-bottom:0">
+      <!-- 2층 입구 -->
+      <article class="card">
+        <div class="hd"><span class="dot d2" aria-hidden="true"></span><h2>2층 입구</h2></div>
         <button type="button" class="photo js-lb" data-src="guide-img/2f-entrance.jpg" data-cap="2층 입구 — 건물 옆 하얀 난간 반계단, 초록 동그라미 자리" aria-label="2층 입구 사진 크게 보기">
           <img src="guide-img/2f-entrance.jpg" alt="2층 입구 사진. 건물 옆 하얀 난간 반계단 위 입구에 초록 동그라미 표시" width="1179" height="1155" loading="lazy">
           <span class="zoom-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>크게 보기</span>
         </button>
-      </div>
-      <div class="lines">
-        <div class="l1">건물 옆 반계단 <span class="arr">→</span> 계단 2층 (24시간)</div>
-        <div class="l2">비밀번호: <span class="pw">5656<em>*</em></span></div>
-      </div>
-    </article>
+        <div class="lines">
+          <div class="l1">건물 옆 반계단 <span class="arr">→</span> 계단 2층 (24시간)</div>
+          <div class="l2">비밀번호: <span class="pw">5656<em>*</em></span></div>
+        </div>
+      </article>
+    </section>
 
-    <!-- 3층 -->
-    <article class="card">
-      <div class="hd"><span class="dot d3" aria-hidden="true"></span><h3>3층 입구</h3></div>
-      <div class="bd" style="padding-bottom:0">
+    <div class="split" role="heading" aria-level="2"><span>큰 짐 · 이사 · 택배 · 폐기물</span></div>
+
+    <!-- 그룹 2 · 큰 짐 · 이사 · 택배 · 폐기물 -->
+    <section class="group" aria-label="큰 짐 · 이사 · 택배 · 폐기물 안내">
+
+      <!-- 3층 입구 -->
+      <article class="card">
+        <div class="hd"><span class="dot d3" aria-hidden="true"></span><h2>3층 입구</h2></div>
+        <button type="button" class="photo js-lb" data-src="guide-img/map-3f.jpg" data-cap="약도 — 빨강 1층 입구 · 초록 2층 입구 · 파랑 3층 입구(파란 점선 길)" aria-label="약도 크게 보기">
+          <img src="guide-img/map-3f.jpg" alt="구로동 557-11 약도. 빨강 선 1층 입구, 초록 선 2층 입구, 파랑 선 3층 입구, 파란 점선 이동 경로" width="341" height="378" loading="lazy">
+          <span class="zoom-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>크게 보기</span>
+        </button>
         <div class="photo-duo">
           <button type="button" class="photo js-lb" data-src="guide-img/3f-entrance.jpg" data-cap="3층 입구 — 셔터로 들어가는 입구" aria-label="3층 입구 사진 크게 보기">
-            <img src="guide-img/3f-entrance.jpg" alt="3층 입구 사진. 초록색 문틀과 셔터가 열린 창고형 입구" width="768" height="1024" loading="lazy">
+            <img src="guide-img/3f-entrance.jpg" alt="3층 입구 사진. 셔터가 열린 창고형 입구" width="768" height="1024" loading="lazy">
             <span class="zoom-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>크게</span>
           </button>
           <button type="button" class="photo js-lb" data-src="guide-img/3f-elevator.jpg" data-cap="3층 입구 엘베 — 셔터 안쪽 엘리베이터" aria-label="3층 입구 엘베 사진 크게 보기">
@@ -314,71 +258,44 @@ button{font-family:inherit}
             <span class="zoom-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>크게</span>
           </button>
         </div>
-      </div>
-      <div class="lines">
-        <div class="l1">뒤쪽 셔터 <span class="arr">→</span> 엘베 4층 (큰 짐·차량)</div>
-        <div class="l2">월–금 9:30–18:00</div>
-      </div>
-    </article>
-  </section>
-
-  <!-- 탭 2: 이사·택배·폐기물 -->
-  <section class="panel" id="panel-moving" role="tabpanel" aria-labelledby="tab-moving">
-
-    <!-- 1층 -->
-    <article class="card">
-      <div class="hd"><span class="dot d1" aria-hidden="true"></span><h3>1층 입구</h3></div>
-      <div class="bd">
-        <div class="l1">영업장이라 <span class="no">1층 입구로는 짐 이동 불가</span></div>
-      </div>
-    </article>
-
-    <!-- 2층 · 택배 -->
-    <article class="card">
-      <div class="hd"><span class="dot d2" aria-hidden="true"></span><h3>2층 입구 · 택배</h3></div>
-      <div class="bd">
-        <div class="l1">택배 주문 시 <b>“건물 옆 2층 입구”</b> 문구 기재</div>
-        <div class="l2">계단 24시간 상시 오픈</div>
-        <div class="pwrow"><span class="pwlab">비밀번호</span><span class="pw">5656<em>*</em></span></div>
-      </div>
-    </article>
-
-    <!-- 3층 · 큰 짐 -->
-    <article class="card">
-      <div class="hd"><span class="dot d3" aria-hidden="true"></span><h3>3층 입구 · 큰 짐</h3></div>
-      <div class="bd">
-        <div class="l1">차량 이동 시 3층 입구 앞 잠시 정차 가능</div>
-        <div class="l2">쇼파·매트리스·책상·의자·악기 등 큰 짐</div>
-        <div class="l2">엘베 월–금 9:30–18:00</div>
-      </div>
-    </article>
-
-    <!-- 폐기물 -->
-    <article class="card">
-      <div class="hd"><span class="dot dw" aria-hidden="true"></span><h3>폐기물 · 큰 박스</h3></div>
-      <div class="bd">
-        <button type="button" class="photo js-lb" data-src="guide-img/1f-waste.jpg" data-cap="폐기물 배출 위치 — 1층 보라색 표시(사진 속 분홍 동그라미) 자리" aria-label="폐기물 배출 위치 사진 크게 보기">
-          <img src="guide-img/1f-waste.jpg" alt="폐기물 배출 위치 사진. 건물 옆 계단 아래 바닥에 분홍색 타원 표시" width="993" height="1154" loading="lazy">
-          <span class="zoom-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>크게 보기</span>
-        </button>
-        <div class="cap">사진 속 <b>분홍 동그라미</b> 자리</div>
-        <div class="lines" style="padding:8px 0 0">
-          <div class="l1">1층 보라색 표시 위치에 배출</div>
-          <div class="l2">큰 박스 <span class="arr">→</span> 안에 <b>쓰레기 비우기</b></div>
-          <div class="l2">큰 폐기물(가구 등) <span class="arr">→</span> <b>폐기물 스티커 부착 필수</b></div>
+        <div class="lines">
+          <div class="l1">뒤쪽 셔터 <span class="arr">→</span> 엘베 4층 (큰 짐·차량 잠시 정차)</div>
+          <div class="l2">엘베 월–금 9:30–18:00</div>
         </div>
-        <div class="alert">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 3 19h18z"/><path d="M12 10v4"/><circle cx="12" cy="16.6" r=".9" fill="currentColor" stroke="none"/></svg>
-          <p>3층 입구에 내놓으면 절대 안 됩니다!<span>꼭 1층 보라색 표시 위치에 배출해 주세요.</span></p>
+      </article>
+
+      <!-- 이사·택배·폐기물 -->
+      <article class="card">
+        <div class="hd"><span class="box" aria-hidden="true">📦</span><h2>이사·택배·폐기물</h2></div>
+        <div class="moves">
+          <div class="move">
+            <span class="mlab"><span class="dot d1" aria-hidden="true"></span>1층</span>
+            <div class="mtxt">영업장이라 <b>짐 이동 불가</b></div>
+          </div>
+          <div class="move">
+            <span class="mlab"><span class="dot d2" aria-hidden="true"></span>2층·택배</span>
+            <div class="mtxt">24시간 오픈 · 택배는 <b>“건물 옆 2층 입구”</b> 기재 · 비밀번호 <span class="pw">5656<em>*</em></span></div>
+          </div>
+          <div class="move waste">
+            <span class="mlab"><span class="dot dw" aria-hidden="true"></span>폐기물</span>
+            <div class="mtxt">
+              <button type="button" class="photo js-lb" data-src="guide-img/1f-waste.jpg" data-cap="폐기물 배출 위치 — 사진 속 분홍 동그라미 자리" aria-label="폐기물 배출 위치 사진 크게 보기">
+                <img src="guide-img/1f-waste.jpg" alt="폐기물 배출 위치 사진. 건물 옆 계단 아래 바닥에 분홍색 타원 표시" width="993" height="1154" loading="lazy">
+                <span class="zoom-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>크게 보기</span>
+              </button>
+              <div class="cap">사진 속 <b>분홍 동그라미</b> 자리</div>
+              <div class="rule">박스 비우기 · 큰 폐기물 스티커 부착 · <span class="no" style="white-space:nowrap">3층 금지!</span></div>
+            </div>
+          </div>
         </div>
-      </div>
-    </article>
-  </section>
+      </article>
+    </section>
+  </main>
 
   <!-- 하단 -->
-  <div class="end">
+  <footer class="end">
     <div class="date"><b>SMC음악연습실 · 2027년 1월 1일 기준</b></div>
-  </div>
+  </footer>
 </div>
 
 <!-- 라이트박스 -->
@@ -392,32 +309,6 @@ button{font-family:inherit}
 
 <script>
 (function(){
-  /* 탭 전환 */
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
-  function activate(tab){
-    tabs.forEach(function(t){
-      var on = t === tab;
-      t.setAttribute('aria-selected', on ? 'true' : 'false');
-      t.tabIndex = on ? 0 : -1;
-      document.getElementById(t.dataset.panel).classList.toggle('on', on);
-    });
-  }
-  tabs.forEach(function(t, i){
-    t.addEventListener('click', function(){
-      activate(t);
-      var bar = document.getElementById('tabs');
-      if (bar.getBoundingClientRect().top < 0) bar.scrollIntoView({block:'start'});
-    });
-    t.addEventListener('keydown', function(e){
-      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-      e.preventDefault();
-      var n = (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
-      tabs[n].focus(); activate(tabs[n]);
-    });
-  });
-  if (location.hash === '#moving') activate(document.getElementById('tab-moving'));
-
-  /* 라이트박스 */
   var lb = document.getElementById('lb');
   var lbImg = document.getElementById('lbImg');
   var lbCap = document.getElementById('lbCap');
