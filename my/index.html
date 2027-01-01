@@ -775,20 +775,14 @@ function parkingReply(bid){
 }
 function washerReply(bid){
   var yes = BRANCHES.filter(function(b){ return b.washer === 'O'; });
-  var no = BRANCHES.filter(function(b){ return b.washer !== 'O'; });
   var body;
-  if (bid){
+  if (bid && BY_ID[bid].washer === 'O'){
     var b = BY_ID[bid];
-    if (b.washer === 'O'){
-      body = '<div class="b-greet"><b>' + esc(b.name) + '</b>은 <b>세탁기 · 건조기 O</b>입니다.</div>'
-        + '<div class="disc-big" style="margin-top:6px">🧺 세탁기 · 건조기 구비</div>';
-    } else {
-      body = '<div class="b-greet"><b>' + esc(b.name) + '</b>은 <b>세탁기 X</b>(없음)입니다.<br>세탁기 · 건조기는 <b>신림 5호점</b>만 있어요.</div>';
-    }
+    body = '<div class="b-greet"><b>' + esc(b.name) + '</b>은 <b>세탁기 · 건조기 O</b>입니다.</div>'
+      + '<div class="disc-big" style="margin-top:6px">🧺 세탁기 · 건조기 구비</div>';
   } else {
     body = '<div class="b-greet">세탁기 · 건조기는 <b>신림 5호점만 O</b>입니다.</div>'
-      + '<div class="b-sec">세탁기 · 건조기 O</div><div class="disc-big">🧺 신림 5호점 (세탁기 · 건조기)</div>'
-      + '<div class="b-sec">세탁기 X</div><div class="b-names">' + names(no.map(function(b){ return b.name; })) + '</div>';
+      + '<div class="disc-big" style="margin-top:6px">🧺 신림 5호점 (세탁기 · 건조기)</div>';
   }
   var btns = (bid ? [] : yes.map(function(b){ return chip(b.id); })).concat(stdButtons(bid || ''));
   return topicReply('🧺 세탁기 · 건조기 안내', body, btns);
@@ -1054,7 +1048,7 @@ function extrasHtml(q, ids){
   var bs = ids.map(function(id){ return BY_ID[id]; });
   var f = q.flags;
   var rows = [];
-  if (f.washer) rows.push(['🧺 세탁기', bs.map(function(b){ return '<b>' + esc(b.name) + '</b> ' + (b.washer === 'O' ? '세탁기·건조기 O' : '세탁기 X'); }).join(' · ') + ' — 세탁기·건조기는 신림 5호점만 O']);
+  if (f.washer) rows.push(['🧺 세탁기', '세탁기·건조기는 <b>신림 5호점만 O</b>입니다']);
   if (f.microwave) rows.push(['🍽️ 전자레인지', '전 지점 O']);
   if (f.purifier) rows.push(['💧 냉온정수기', '전 지점 O']);
   if (f.coffee) rows.push(['☕ 커피·카누·티백', '구로 신도림점에 구비']);
