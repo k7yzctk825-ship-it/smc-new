@@ -188,7 +188,7 @@ button{font-family:inherit}
 .b-room-top .b-roomname{flex:none;font-size:12.5px;font-weight:800;line-height:1.2;white-space:nowrap}
 .b-room-top .b-price{margin:0 0 0 auto;flex:none;font-size:13px;font-weight:800;line-height:1.3;white-space:nowrap}
 .b-room-top .b-moveout{flex:none;margin:0;font-size:10px;font-weight:700;padding:0 5px;line-height:1.5;letter-spacing:-.2px;white-space:nowrap}
-/* 계약 기간 선택 칩 — 원래 금액 / 6개월 / 1년 (탭 선택 · 세이지 그린 강조) */
+/* 계약 기간 선택 칩 — 기본 금액 / 6개월 계약 시 / 1년 계약 시 (탭 선택 · 세이지 그린 강조) */
 .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:4px}
 .price-grid.three{grid-template-columns:repeat(3,1fr)}
 .pr{display:block;box-sizing:border-box;width:100%;margin:0;background:#fff;border:1px solid #E7DCC4;border-radius:7px;padding:3px 4px;text-align:center;min-width:0;font-family:inherit;color:inherit;line-height:normal;cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent;box-shadow:0 1px 2px rgba(0,0,0,.05);transition:background .12s,border-color .12s,box-shadow .12s,transform .08s}
@@ -511,21 +511,21 @@ function roomDiscountMode(b){
   return (b && b.discount && b.discount.m6 > 0) ? 'monthly' : 'event';
 }
 /* 방 번호 + 계약 기간 선택에 따른 SMS 가격 문구
-   - 기간 미선택 : 6번 (원래 금액 42만)
-   - 원래 금액   : 6번 (원래 금액 42만 희망)
-   - 6개월      : 6번 (원래 금액 42만 / 6개월 희망 40만)   · 군포·예술회관: 6개월 첫 달 50% 희망
-   - 1년        : 6번 (원래 금액 42만 / 1년 희망 39만)     · 군포·예술회관: 1년 첫 달 무료 희망 */
+   - 기간 미선택 : 6번 (기본 금액 42만)
+   - 기본 금액   : 6번 (기본 금액 42만)
+   - 6개월 계약 시 : 6번 (기본 금액 42만 / 6개월 계약 시 40만)   · 군포·예술회관: 6개월 계약 시 첫 달 50%
+   - 1년 계약 시   : 6번 (기본 금액 42만 / 1년 계약 시 39만)     · 군포·예술회관: 1년 계약 시 첫 달 무료 */
 function smsRoomText(branch, pick){
   var id = pick.id, term = pick.term || '';
   var label = smsRoomLabel(id);
   var b = findBranchObj(branch);
   var r = smsRoomObj(branch, id);
   if (!b || !r || r.price == null) return label;
-  var base = '원래 금액 ' + r.price + '만';
+  var base = '기본 금액 ' + r.price + '만';
   var ev = roomDiscountMode(b) === 'event';
-  if (term === 'p6') return label + ' (' + base + ' / ' + (ev ? '6개월 첫 달 50% 희망' : ('6개월 희망 ' + (r.price - b.discount.m6) + '만')) + ')';
-  if (term === 'p12') return label + ' (' + base + ' / ' + (ev ? '1년 첫 달 무료 희망' : ('1년 희망 ' + (r.price - b.discount.m12) + '만')) + ')';
-  if (term === 'orig') return label + ' (' + base + ' 희망)';
+  if (term === 'p6') return label + ' (' + base + ' / ' + (ev ? '6개월 계약 시 첫 달 50%' : ('6개월 계약 시 ' + (r.price - b.discount.m6) + '만')) + ')';
+  if (term === 'p12') return label + ' (' + base + ' / ' + (ev ? '1년 계약 시 첫 달 무료' : ('1년 계약 시 ' + (r.price - b.discount.m12) + '만')) + ')';
+  if (term === 'orig') return label + ' (' + base + ')';
   return label + ' (' + base + ')';
 }
 function smsHref(branch, room){
@@ -707,16 +707,16 @@ function withBranchFacts(b){
   copy.html = html;
   return copy;
 }
-/* 방 카드 안 3열 미니칩 — 원래 금액 / 6개월 / 1년 (탭해서 계약 기간 선택)
+/* 방 카드 안 3열 미니칩 — 기본 금액 / 6개월 계약 시 / 1년 계약 시 (탭해서 계약 기간 선택)
    · 일반 지점: 6개월 = 기본금액 - 2만 / 1년 = - 3만 · 부평시장점: -4만 / -6만
    · 군포점 · 예술회관점(이벤트): 6개월 '첫 달 50%' / 1년 '첫 달 무료' */
 function priceGridHtml(b, price){
   if (price == null) return '';
   var ev = roomDiscountMode(b) === 'event';
   var cells = [
-    ['orig', '원래 금액', price + '만', false],
-    ['p6', '6개월', ev ? '첫 달 50%' : ((price - b.discount.m6) + '만'), ev],
-    ['p12', '1년', ev ? '첫 달 무료' : ((price - b.discount.m12) + '만'), ev]
+    ['orig', '기본 금액', price + '만', false],
+    ['p6', '6개월 계약 시', ev ? '첫 달 50%' : ((price - b.discount.m6) + '만'), ev],
+    ['p12', '1년 계약 시', ev ? '첫 달 무료' : ((price - b.discount.m12) + '만'), ev]
   ];
   var h = '<div class="price-grid three" role="group" aria-label="계약 기간 선택">';
   cells.forEach(function(c){
@@ -1571,7 +1571,7 @@ function updateMsgSms(msg){
     ? (rooms.length + '개 방 문자 보내기 (' + PHONE + ')')
     : ('문자 보내기 (' + PHONE + ')');
 }
-/* 방 안의 기간 칩(원래 금액 / 6개월 / 1년) 단일 선택 상태 지정 (빈 term이면 전부 해제) */
+/* 방 안의 기간 칩(기본 금액 / 6개월 계약 시 / 1년 계약 시) 단일 선택 상태 지정 (빈 term이면 전부 해제) */
 function setRoomTerm(pick, term){
   var chips = pick.querySelectorAll('[data-term]');
   for (var i = 0; i < chips.length; i++){
@@ -1625,7 +1625,7 @@ chat.addEventListener('click', function(e){
     e.stopPropagation();
     return;
   }
-  // 계약 기간 칩(원래 금액 / 6개월 / 1년) → 방도 자동 선택 (방 해제되지 않음)
+  // 계약 기간 칩(기본 금액 / 6개월 계약 시 / 1년 계약 시) → 방도 자동 선택 (방 해제되지 않음)
   var termEl = e.target && e.target.closest ? e.target.closest('[data-term]') : null;
   if (termEl){
     e.stopPropagation();
