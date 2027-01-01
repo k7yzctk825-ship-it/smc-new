@@ -38,8 +38,6 @@ h1{margin:0;font-size:16px;font-weight:800}
 .row{display:flex;gap:6px}
 .btn-main{flex:1;background:var(--card);border:1.2px solid var(--line);border-radius:12px;padding:12px 14px;text-align:left;font-size:14px;font-weight:700;color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;font-family:inherit}
 .btn-main:active{background:var(--sage-soft);border-color:var(--sage)}
-.vac{display:inline-block;margin-left:5px;font-size:11px;font-weight:800;color:var(--gold-ink);background:var(--gold);border:1px solid var(--gold-line);border-radius:999px;padding:2px 8px;vertical-align:1px;line-height:1.5}
-.vac.zero{color:var(--muted);background:#F0EEE8;border-color:#DDD9CE}
 .btn-main span.tag{font-size:11.5px;font-weight:700;color:var(--sage);background:var(--sage-soft);padding:3px 8px;border-radius:999px;white-space:nowrap}
 .btn-url{flex:none;background:#EFEBE0;border:1.2px solid #D6CEC0;border-radius:12px;padding:0 12px;font-size:12px;font-weight:700;color:#4E4A40;cursor:pointer;font-family:inherit}
 .btn-url:active{opacity:.75}
@@ -49,7 +47,6 @@ h1{margin:0;font-size:16px;font-weight:800}
 .btn-main{padding:11px 10px;font-size:13px;gap:5px}
 .btn-main>span:first-child{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .btn-main span.tag{font-size:10.5px;padding:3px 6px;flex:none}
-.vac{font-size:10px;margin-left:3px;padding:1px 6px}
 .btn-url{flex:none;padding:0 8px;font-size:11.5px;white-space:nowrap}
 </style>
 </head>
@@ -88,8 +85,7 @@ h1{margin:0;font-size:16px;font-weight:800}
 <script>
 var BASE = 'https://k7yzctk825-ship-it.github.io/smc-new/my/';
 var ALLURL = 'https://k7yzctk825-ship-it.github.io/smc-new/my/';
-var TOTAL_VACANT = 16;
-var BRANCHES = [{"name":"광명사거리 1호점","slug":"gwangmyeong","vacant":1},{"name":"신림 1호점","slug":"sillim1","vacant":2},{"name":"구로 신도림점","slug":"guro","vacant":7},{"name":"신림 5호점","slug":"sillim5","vacant":6}];
+var BRANCHES = [{"name":"광명사거리 1호점","slug":"gwangmyeong"},{"name":"신림 1호점","slug":"sillim1"},{"name":"구로 신도림점","slug":"guro"},{"name":"신림 5호점","slug":"sillim5"}];
 function branchUrl(name){
   for (var i = 0; i < BRANCHES.length; i++){ if (BRANCHES[i].name === name) return BASE + BRANCHES[i].slug + '/'; }
   return BASE;
@@ -139,9 +135,8 @@ function render(filter){
   BRANCHES.forEach(function(b){
     if (f && b.name.replace(/\s+/g, '').indexOf(f) < 0) return;
     shown++;
-    var vac = b.vacant > 0 ? ('공실 ' + b.vacant + '실') : '공실 없음';
     html += '<div class="row">'
-      + '<button class="btn-main" type="button" data-msg="' + b.name + '"><span>' + b.name + '<span class="vac' + (b.vacant > 0 ? '' : ' zero') + '">' + vac + '</span></span><span class="tag">문자 복사</span></button>'
+      + '<button class="btn-main" type="button" data-msg="' + b.name + '"><span>' + b.name + '</span><span class="tag">문자 복사</span></button>'
       + '<button class="btn-url" type="button" data-url="' + b.name + '">링크만</button>'
       + '<a class="btn-open" href="' + branchUrl(b.name) + '" target="_blank" rel="noopener noreferrer" aria-label="' + b.name + ' 페이지 열기">열기</a>'
       + '</div>';

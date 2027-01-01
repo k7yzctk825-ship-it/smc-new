@@ -6,14 +6,14 @@
 <title>구로 신도림점 · SMC음악연습실 실시간 공실 안내</title>
 <meta property="og:type" content="website">
 <meta property="og:title" content="구로 신도림점 · SMC음악연습실 실시간 공실 안내">
-<meta property="og:description" content="구로 신도림점 실시간 공실·가격표·도면·사진·할인 안내">
+<meta property="og:description" content="구로 신도림점 실시간 공실·가격표·도면·사진 안내">
 <meta property="og:image" content="https://k7yzctk825-ship-it.github.io/smc-new/my/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://k7yzctk825-ship-it.github.io/smc-new/my/guro/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="구로 신도림점 · SMC음악연습실 실시간 공실 안내">
-<meta name="twitter:description" content="구로 신도림점 실시간 공실·가격표·도면·사진·할인 안내">
+<meta name="twitter:description" content="구로 신도림점 실시간 공실·가격표·도면·사진 안내">
 <meta name="twitter:image" content="https://k7yzctk825-ship-it.github.io/smc-new/my/og-image.png">
 <link rel="canonical" href="https://k7yzctk825-ship-it.github.io/smc-new/my/guro/">
 <meta name="theme-color" content="#F7F4EE">
@@ -260,95 +260,132 @@ button{font-family:inherit}
 .lb-stage.z2 img{width:210%}
 .lb-stage.z3 img{width:330%}
 .lb-hint{flex:none;text-align:center;font-size:11px;color:rgba(244,242,234,.6);padding:8px 12px calc(10px + env(safe-area-inset-bottom,0px))}
-/* ── 지점 페이지 추가 스타일 ───────────────── */
-.b-badges{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 8px}
-.bdg{display:inline-flex;align-items:center;gap:3px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;background:#F2F6EE;color:#3B4E34;border:1px solid #D6E1CE;letter-spacing:-.1px;line-height:1.35;white-space:nowrap}
+/* ── 본인 4개 지점 페이지 스타일 (컴팩트 v2) ───────────── */
+
+/* 전체 세로 압축 */
+.chat{padding:10px 10px 14px;gap:10px}
+.msg{gap:10px}
+.col{gap:6px}
+.bubble{padding:10px 12px;border-radius:14px;font-size:12.5px;line-height:1.5}
+.b-greet{font-size:13px;line-height:1.55}
+.b-head{margin-bottom:3px}
+.b-title{font-size:14px;line-height:1.35}
+.b-kvs{margin-top:1px}
+.b-kv{font-size:12px;line-height:1.45;margin-top:2px}
+.b-sec{font-size:11.5px;margin:8px 0 2px}
+.b-info-line{font-size:11px;margin-top:5px;line-height:1.45}
+.hd{padding:max(10px, env(safe-area-inset-top)) 12px 9px}
+.logo{height:32px}
+.dock{padding:6px 10px calc(5px + env(safe-area-inset-bottom, 0px))}
+.foot{margin-top:4px;font-size:10px}
+.qr{font-size:12.5px;padding:9px 11px;border-radius:11px}
+.qrs{gap:5px}
+.qr.chip{padding:7px 11px;font-size:12px}
+.inputbar{padding:3px 4px 3px 12px}
+.chat-input{font-size:13.5px;padding:7px 0}
+.send-btn{width:34px;height:34px}
+.send-btn svg{width:17px;height:17px}
+.disc-big{font-size:12px;padding:6px 9px;margin-top:3px}
+.xline{font-size:11.5px;margin-top:6px;padding-top:6px}
+.qrs + .qrs{margin-top:5px}
+
+/* 상단 정보 */
+.b-badges{display:flex;flex-wrap:wrap;gap:4px;margin:5px 0 4px}
+.bdg{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:#F2F6EE;color:#3B4E34;border:1px solid #D6E1CE;letter-spacing:-.1px;line-height:1.3;white-space:nowrap}
 .bdg.gold{background:#FFF1D6;border-color:#E9CF9A;color:#8A5A12}
 .bdg.ok{background:#EDF4E9;border-color:#C7D8BD;color:#34492D}
 .bdg.no{background:#F7F2ED;border-color:#E4D8CB;color:#7E6B5B}
-.b-event{margin-top:6px;padding:9px 11px;border-radius:11px;background:#FFF4DC;border:1.5px solid #E5B95C;color:#7A4B00;font-size:12.5px;font-weight:800;line-height:1.5;box-shadow:0 1px 4px rgba(200,140,20,.12)}
-.b-event small{display:block;font-weight:600;font-size:11px;color:#96661F;margin-top:2px}
-.b-sec-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:11px 0 2px}
+.b-pills{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:5px 0 1px}
+.b-pills .b-map,.b-pills .b-place{font-size:11px;padding:3px 9px;line-height:1.45}
+.b-event{margin-top:5px;padding:6px 9px;border-radius:9px;background:#FFF4DC;border:1px solid #E5B95C;color:#7A4B00;font-size:12px;font-weight:800;line-height:1.45;box-shadow:none}
+.b-sec-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:8px 0 2px}
 .b-sec-row .b-sec{margin:0}
 .b-sec-c{font-size:10.5px;font-weight:600;color:var(--muted);white-space:nowrap}
 
-/* 공실 방 카드 */
-.room-card{border:1.5px solid #DCC48E;background:linear-gradient(180deg,#FFFDF7,#FFF8E9);border-radius:12px;padding:10px 12px;margin-top:6px;box-shadow:0 1px 4px rgba(170,130,40,.10)}
-.room-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.room-id{font-size:14px;font-weight:800;letter-spacing:.1px;color:#2B2A22}
-.room-badge{display:inline-flex;align-items:center;font-size:10.5px;font-weight:800;color:#8A5A12;background:#FFE8B8;border:1px solid #E5C068;border-radius:999px;padding:1px 7px;line-height:1.6}
-.room-pg{margin-left:auto;font-size:11.5px;font-weight:700;color:#7A6A48;white-space:nowrap}
-.room-spec{font-size:11.5px;color:#6E6350;margin-top:2px;line-height:1.45}
-.price-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:7px}
+/* 공실 방 카드 (눌러서 선택) */
+.pick-hint{font-size:10.5px;font-weight:700;color:var(--sage-deep);background:var(--sage-soft-2);border:1px dashed #C4D4BB;border-radius:7px;padding:3px 7px;margin:2px 0 4px;line-height:1.4;word-break:keep-all}
+.room-card{display:block;width:100%;text-align:left;font-family:inherit;color:var(--ink);border:1.5px solid #DCC48E;background:linear-gradient(180deg,#FFFDF7,#FFF8E9);border-radius:10px;padding:7px 9px;margin-top:4px;box-shadow:0 1px 3px rgba(170,130,40,.08);-webkit-appearance:none;appearance:none}
+button.room-card{cursor:pointer;transition:transform .08s,background .14s,border-color .14s,box-shadow .14s}
+button.room-card:active{transform:scale(.995)}
+.room-card[aria-pressed="true"]{border-color:#7E9A74;background:linear-gradient(180deg,#F6FAF3,#ECF3E7);box-shadow:0 0 0 2px rgba(94,115,85,.16)}
+.room-top{display:flex;align-items:center;gap:5px;flex-wrap:nowrap}
+.room-id{font-size:13px;font-weight:800;letter-spacing:.1px;color:#2B2A22;white-space:nowrap}
+.room-badge{display:inline-flex;align-items:center;font-size:10px;font-weight:800;color:#8A5A12;background:#FFE8B8;border:1px solid #E5C068;border-radius:999px;padding:0 6px;line-height:1.55;white-space:nowrap}
+.room-pg{margin-left:auto;font-size:11px;font-weight:700;color:#7A6A48;white-space:nowrap}
+.pick-tick{flex:none;width:17px;height:17px;border-radius:50%;border:1.6px solid #B9C4B1;background:#fff;color:transparent;font-size:10px;font-weight:800;line-height:1;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
+.room-card[aria-pressed="true"] .pick-tick{background:var(--sage-deep);border-color:var(--sage-deep);color:#fff}
+.room-spec{font-size:11px;color:#6E6350;margin-top:1px;line-height:1.35;word-break:keep-all}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:4px}
 .price-grid.three{grid-template-columns:repeat(3,1fr)}
-.pr{background:#fff;border:1px solid #E7DCC4;border-radius:8px;padding:5px 2px 4px;text-align:center;min-width:0}
-.pr-k{display:block;font-size:9.5px;font-weight:700;color:#8B7F66;letter-spacing:-.1px;line-height:1.2;white-space:nowrap}
-.pr-v{display:block;font-size:12.5px;font-weight:800;color:#3A3B30;line-height:1.35;margin-top:1px;white-space:nowrap}
+.pr{background:#fff;border:1px solid #E7DCC4;border-radius:7px;padding:2px 1px;text-align:center;min-width:0}
+.pr-k{display:block;font-size:9px;font-weight:700;color:#8B7F66;letter-spacing:-.2px;line-height:1.25;white-space:nowrap}
+.pr-v{display:block;font-size:12px;font-weight:800;color:#3A3B30;line-height:1.25;margin-top:0;white-space:nowrap}
 .pr.hot{background:#FFEEC8;border-color:#DFB055}
 .pr.hot .pr-v{color:#8A5200}
 .pr.hot .pr-k{color:#9A6A1A}
 
-.rm-row{padding:8px 0;border-bottom:1px dashed var(--line)}
-.rm-row:last-child{border-bottom:0}
-.rm-row.is-vacant{background:#FFFBF0;margin:0 -10px;padding:8px 10px;border-bottom:1px solid #F1E4C6;border-top:1px solid #F1E4C6}
+/* 하단 주차 안내 (1줄) */
+.park-note{display:flex;gap:6px;align-items:baseline;font-size:11px;line-height:1.45;margin:6px 2px 0}
+.park-note .k{flex:none;font-weight:700;color:var(--sage);letter-spacing:-.2px}
+.park-note .v{color:var(--ink-2)}
+
+/* 필터 결과 방 행 */
 .rm-l1{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
-.rm-id{font-size:12.8px;font-weight:800;color:var(--ink)}
-.rm-pg{margin-left:auto;font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap}
-.rm-spec{font-size:11px;color:var(--muted);margin-top:1px;line-height:1.4}
-.rm-chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
-.pc{display:inline-flex;align-items:baseline;gap:3px;font-size:11px;font-weight:800;color:#45443A;background:#fff;border:1px solid #E3DCC9;border-radius:7px;padding:2px 6px;line-height:1.4;white-space:nowrap}
-.pc i{font-style:normal;font-size:9.5px;font-weight:700;color:#8B7F66}
+.rm-id{font-size:12.5px;font-weight:800;color:var(--ink)}
+.rm-pg{margin-left:auto;font-size:10.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+.rm-spec{font-size:10.5px;color:var(--muted);margin-top:1px;line-height:1.35}
+.rm-chips{display:flex;flex-wrap:wrap;gap:3px;margin-top:3px}
+.pc{display:inline-flex;align-items:baseline;gap:3px;font-size:10.5px;font-weight:800;color:#45443A;background:#fff;border:1px solid #E3DCC9;border-radius:6px;padding:1px 5px;line-height:1.4;white-space:nowrap}
+.pc i{font-style:normal;font-size:9px;font-weight:700;color:#8B7F66}
 .pc.hot{background:#FFEEC8;border-color:#DFB055;color:#7A4B00}
 .pc.hot i{color:#9A6A1A}
 .rb{display:inline-flex;font-size:10px;font-weight:800;border-radius:999px;padding:1px 6px;line-height:1.5;white-space:nowrap}
 .rb-av{color:#8A5A12;background:#FFE8B8;border:1px solid #E5C068}
 .rb-in{color:#8A867B;background:#EFEDE6;border:1px solid #DFDBD0}
+.rroom{display:block;padding:6px 0;border-bottom:1px dashed var(--line)}
+.rroom:last-child{border-bottom:0}
+.rroom .rm-chips{margin-top:3px}
+.rgroup{margin-top:7px}
+.rgroup-h{padding-bottom:3px;margin-bottom:1px}
+.rgroup-name{font-size:12.5px}
+.rgroup-c{font-size:10.5px}
 
-/* 편의시설 */
-.fac-box{margin-top:10px;border:1px solid #DCE6D6;background:var(--sage-soft-2);border-radius:11px;padding:9px 11px}
-.fac-h{font-size:12px;font-weight:800;color:var(--sage-deep);margin-bottom:4px}
-.fac-row{display:flex;gap:8px;font-size:12px;line-height:1.55;margin-top:2px}
-.fac-k{flex:none;width:74px;font-weight:700;color:var(--sage);white-space:nowrap;letter-spacing:-.2px}
-.fac-v{color:var(--ink-2);word-break:keep-all}
-.fac-v b{font-weight:700;color:var(--ink)}
-.fac-v .no{color:#9A5B3A;font-weight:700}
-.fac-v .ok{color:var(--sage-deep);font-weight:700}
-
-/* 사진 갤러리 */
-.gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
-.gitem{position:relative;display:block;width:100%;padding:0;border:1px solid var(--line-2);border-radius:9px;overflow:hidden;background:#EFECE4;cursor:pointer;aspect-ratio:4/3;-webkit-appearance:none;appearance:none}
+/* 사진 갤러리 (3열 컴팩트 · 라이트박스) */
+.gal{margin-top:8px}
+.gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.gitem{position:relative;display:block;width:100%;padding:0;border:1px solid var(--line-2);border-radius:8px;overflow:hidden;background:#EFECE4;cursor:pointer;height:68px;-webkit-appearance:none;appearance:none}
 .gitem img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .2s}
 .gitem:active img{transform:scale(1.04)}
-.gitem .gn{position:absolute;right:4px;bottom:3px;font-size:9.5px;font-weight:700;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.65);line-height:1}
+.gitem .gn{position:absolute;right:3px;bottom:2px;font-size:8.5px;font-weight:700;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.65);line-height:1}
 .gitem.grest{display:none}
 .gal-grid.open .gitem.grest{display:block}
-.gal-more{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;margin-top:6px;padding:8px 10px;border-radius:10px;border:1px solid var(--line-2);background:#fff;font-size:12px;font-weight:700;color:var(--ink-2);cursor:pointer;font-family:inherit}
+.gal-more{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;margin-top:4px;padding:5px 8px;border-radius:8px;border:1px solid var(--line-2);background:#fff;font-size:11px;font-weight:700;color:var(--ink-2);cursor:pointer;font-family:inherit}
 .gal-more:active{background:var(--sage-soft)}
 
-/* FAQ */
-.faq{border-top:1px solid var(--line);margin-top:2px}
-.faq-item{border-bottom:1px solid var(--line);padding:0}
-.faq-item:last-child{border-bottom:0}
-.faq-item summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 0;font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.45;word-break:keep-all}
-.faq-item summary::-webkit-details-marker{display:none}
-.faq-item summary .fi-ic{flex:none;font-size:15px;font-weight:400;color:#98A390;line-height:1}
-.faq-item[open] summary{color:var(--sage-deep)}
-.faq-item[open] summary .fi-ic{color:var(--sage);transform:rotate(45deg);display:inline-block}
-.faq-a{font-size:12px;line-height:1.6;color:var(--ink-2);padding:0 0 10px;word-break:keep-all}
-.faq-a b{font-weight:700;color:var(--ink)}
+/* 도면 (컴팩트 · 탭 확대) */
+.bp{margin-top:7px;padding-top:6px;border-top:1px solid var(--line)}
+.bp-h{margin-bottom:4px}
+.bp-t{font-size:11.5px}
+.bp-sub{font-size:10px}
+.bp-item img{height:92px}
+.bp-cap{padding:11px 6px 4px;font-size:10px}
 
-/* 링크 버튼 그리드 */
-.lk-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:11px}
-.lk{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:48px;padding:8px 6px;border-radius:11px;border:1.5px solid var(--line-2);background:#fff;color:var(--ink-2);text-decoration:none;font-size:12.5px;font-weight:700;line-height:1.3;text-align:center;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
-.lk small{font-size:10px;font-weight:600;color:var(--muted);line-height:1.2}
-.lk:active{background:var(--sage-soft);transform:scale(.985)}
-.lk-sms{background:linear-gradient(160deg,#66795C,#54684D);border-color:#4C5F45;color:#FBFAF6;box-shadow:0 4px 12px rgba(70,90,60,.22)}
-.lk-sms small{color:rgba(251,250,246,.88)}
-
-/* 필터 결과 방 행 */
-.rroom{display:block;padding:7px 0;border-bottom:1px dashed var(--line)}
-.rroom:last-child{border-bottom:0}
-.rroom .rm-chips{margin-top:4px}
+/* 하단 방문 예약 바 */
+.bookbar{margin-bottom:6px;padding:6px 8px;border-radius:13px;background:#fff;border:1.5px solid #C7D8BD;box-shadow:0 3px 12px rgba(60,80,50,.12)}
+.bookbar[hidden]{display:none}
+.bb-row{display:flex;align-items:center;gap:6px}
+.bb-chips{flex:1;min-width:0;display:flex;gap:4px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;-ms-overflow-style:none}
+.bb-chips::-webkit-scrollbar{display:none}
+.bb-chip{flex:none;display:inline-flex;align-items:center;gap:3px;border:1px solid #C7D8BD;background:var(--sage-soft);color:#2E4226;border-radius:999px;padding:3px 7px 3px 8px;font-size:11px;font-weight:700;font-family:inherit;line-height:1.4;cursor:pointer}
+.bb-chip b{font-weight:800}
+.bb-chip span{font-size:12px;line-height:1;color:#7A8E72}
+.bb-sms{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-height:34px;padding:4px 11px;border-radius:999px;background:linear-gradient(160deg,#66795C,#54684D);color:#FBFAF6;text-decoration:none;font-size:11.5px;font-weight:800;line-height:1.2;white-space:nowrap;box-shadow:0 3px 8px rgba(70,90,60,.22)}
+.bb-sms small{font-size:9px;font-weight:600;opacity:.88;line-height:1.2}
+.bb-sms:active{opacity:.88}
+.bb-when{display:flex;gap:5px;margin-top:5px}
+.bb-field{flex:1;min-width:0;display:flex;align-items:center;gap:4px;background:#F7F4EC;border:1px solid var(--line);border-radius:8px;padding:2px 6px}
+.bb-field span{flex:none;font-size:10px;font-weight:700;color:var(--sage-deep);white-space:nowrap}
+.bb-field input{flex:1;min-width:0;width:100%;border:0;background:transparent;font-family:inherit;font-size:11px;color:var(--ink);outline:none;padding:3px 0}
 
 /* 라이트박스 좌우 넘김 */
 .lb-wrap{position:relative;flex:1 1 auto;display:flex;min-height:0}
@@ -380,6 +417,16 @@ button{font-family:inherit}
   <main class="chat" id="chat" aria-live="polite"></main>
 
   <div class="dock">
+    <div class="bookbar" id="bookBar" hidden>
+      <div class="bb-row">
+        <div class="bb-chips" id="bbChips"></div>
+        <a class="bb-sms" id="bbSms" href="#"><span>문자로 예약</span><small>010-7990-6387</small></a>
+      </div>
+      <div class="bb-when">
+        <label class="bb-field"><span>방문 날짜</span><input type="date" id="bbDate" aria-label="방문 날짜"></label>
+        <label class="bb-field"><span>시간</span><input type="time" id="bbTime" aria-label="방문 시간"></label>
+      </div>
+    </div>
     <form class="inputbar" id="inputForm" autocomplete="off">
       <input class="chat-input" id="chatInput" type="text" enterkeyhint="send"
              placeholder="예: 공실, 가격, 창문 있는 방, 40만원대"
@@ -409,7 +456,8 @@ button{font-family:inherit}
   <div class="lb-hint">＋ 버튼 또는 두 번 탭으로 확대 · 좌우로 넘겨 보세요</div>
 </div>
 
-<script>window.__SMC_DATA__ = {"updated":"2026-12-31","totalVacant":7,"totalRooms":19,"phone":"010-7990-6387","branches":[{"id":"구로 신도림점","name":"구로 신도림점","slug":"guro","region":"서울","address":"서울 구로구 구로동 557-11 4층","deposit":30,"parking":"주차 불가 (근처 공영주차장 이용)","microwave":true,"purifier":true,"washer":"X","washerNote":"없음","coffee":true,"discount":{"m6":4,"m12":6,"lines":["6개월 계약 -4만","1년 계약 -6만"]},"eventNote":"방문 상담 시 오픈특가 추가 -2만원 할인!","hasOpen":true,"links":{"naver":"https://map.naver.com/p/entry/place/2089996472?placePath=%2Fhome","homepage":"https://smcstudio2407.webmaker21.kr/place/list?viewMode=view&idx=136","mule":"https://mule.co.kr/bbs/info/room?idx=67844164"},"photoCount":34,"allRooms":[{"id":"ROOM 01","num":1,"vacant":false,"pyeong":1.72,"pyeongText":"1.72평","window":"O","extras":["사선 방"],"orig":50,"p6":46,"p12":44,"popen":42,"from":42,"spec":"2.73×2.17m · 1.72평 · 창문 O · 사선 방","specShort":"2.73×2.17m · 창문 O · 사선 방"},{"id":"ROOM 02","num":2,"vacant":false,"pyeong":2.89,"pyeongText":"2.89평","window":"O","extras":["사선 방"],"orig":72,"p6":68,"p12":66,"popen":64,"from":64,"spec":"3.42×3.35m · 2.89평 · 창문 O · 사선 방","specShort":"3.42×3.35m · 창문 O · 사선 방"},{"id":"ROOM 03","num":3,"vacant":false,"pyeong":2.1,"pyeongText":"2.10평","window":"X","extras":[],"orig":52,"p6":48,"p12":46,"popen":44,"from":44,"spec":"3.42×2.03m · 2.10평 · 창문 X","specShort":"3.42×2.03m · 창문 X"},{"id":"ROOM 04","num":4,"vacant":false,"pyeong":2.34,"pyeongText":"2.34평","window":"O","extras":["사선 방"],"orig":58,"p6":54,"p12":52,"popen":50,"from":50,"spec":"3.55×3.42m · 2.34평 · 창문 O · 사선 방","specShort":"3.55×3.42m · 창문 O · 사선 방"},{"id":"ROOM 05","num":5,"vacant":false,"pyeong":2.82,"pyeongText":"2.82평","window":"O","extras":["사선 방"],"orig":72,"p6":68,"p12":66,"popen":64,"from":64,"spec":"4.88×2.31m · 2.82평 · 창문 O · 사선 방","specShort":"4.88×2.31m · 창문 O · 사선 방"},{"id":"ROOM 06","num":6,"vacant":true,"pyeong":2.39,"pyeongText":"2.39평","window":"X","extras":[],"orig":60,"p6":56,"p12":54,"popen":52,"from":52,"spec":"2.31×3.42m · 2.39평 · 창문 X","specShort":"2.31×3.42m · 창문 X"},{"id":"ROOM 07","num":7,"vacant":true,"pyeong":2.39,"pyeongText":"2.39평","window":"X","extras":["기둥"],"orig":60,"p6":56,"p12":54,"popen":52,"from":52,"spec":"2.31×3.42m · 2.39평 · 창문 X · 기둥","specShort":"2.31×3.42m · 창문 X · 기둥"},{"id":"ROOM 08","num":8,"vacant":false,"pyeong":2.39,"pyeongText":"2.39평","window":"X","extras":["기둥"],"orig":60,"p6":56,"p12":54,"popen":52,"from":52,"spec":"2.31×3.42m · 2.39평 · 창문 X · 기둥","specShort":"2.31×3.42m · 창문 X · 기둥"},{"id":"ROOM 09","num":9,"vacant":false,"pyeong":2.39,"pyeongText":"2.39평","window":"X","extras":[],"orig":60,"p6":56,"p12":54,"popen":52,"from":52,"spec":"2.31×3.42m · 2.39평 · 창문 X","specShort":"2.31×3.42m · 창문 X"},{"id":"ROOM 10","num":10,"vacant":true,"pyeong":2.39,"pyeongText":"2.39평","window":"X","extras":["기둥"],"orig":60,"p6":56,"p12":54,"popen":52,"from":52,"spec":"2.31×3.42m · 2.39평 · 창문 X · 기둥","specShort":"2.31×3.42m · 창문 X · 기둥"},{"id":"ROOM 11","num":11,"vacant":true,"pyeong":1.65,"pyeongText":"1.65평","window":"O","extras":["사선 방"],"orig":48,"p6":44,"p12":42,"popen":40,"from":40,"spec":"2.94×2.31m · 1.65평 · 창문 O · 사선 방","specShort":"2.94×2.31m · 창문 O · 사선 방"},{"id":"ROOM 12","num":12,"vacant":true,"pyeong":1.96,"pyeongText":"1.96평","window":"O","extras":["사선 방"],"orig":54,"p6":50,"p12":48,"popen":46,"from":46,"spec":"3.15×2.21m · 1.96평 · 창문 O · 사선 방","specShort":"3.15×2.21m · 창문 O · 사선 방"},{"id":"ROOM 13","num":13,"vacant":false,"pyeong":1.83,"pyeongText":"1.83평","window":"O","extras":["기둥"],"orig":52,"p6":48,"p12":46,"popen":44,"from":44,"spec":"3.13×1.93m · 1.83평 · 창문 O · 기둥","specShort":"3.13×1.93m · 창문 O · 기둥"},{"id":"ROOM 14","num":14,"vacant":true,"pyeong":1.83,"pyeongText":"1.83평","window":"O","extras":["기둥"],"orig":52,"p6":48,"p12":46,"popen":44,"from":44,"spec":"3.13×1.93m · 1.83평 · 창문 O · 기둥","specShort":"3.13×1.93m · 창문 O · 기둥"},{"id":"ROOM 15","num":15,"vacant":true,"pyeong":1.83,"pyeongText":"1.83평","window":"O","extras":["기둥"],"orig":52,"p6":48,"p12":46,"popen":44,"from":44,"spec":"3.13×1.93m · 1.83평 · 창문 O · 기둥","specShort":"3.13×1.93m · 창문 O · 기둥"},{"id":"ROOM 16","num":16,"vacant":false,"pyeong":1.61,"pyeongText":"1.61평","window":"O","extras":["기둥","사선 방"],"orig":50,"p6":46,"p12":44,"popen":42,"from":42,"spec":"3.13×1.93m · 1.61평 · 창문 O · 기둥 · 사선 방","specShort":"3.13×1.93m · 창문 O · 기둥 · 사선 방"},{"id":"ROOM 17","num":17,"vacant":false,"pyeong":2.28,"pyeongText":"2.28평","window":"O","extras":[],"orig":56,"p6":52,"p12":50,"popen":48,"from":48,"spec":"3.75×2.88m · 2.28평 · 창문 O","specShort":"3.75×2.88m · 창문 O"},{"id":"ROOM 18","num":18,"vacant":false,"pyeong":1.86,"pyeongText":"1.86평","window":"X","extras":[],"orig":51,"p6":47,"p12":45,"popen":43,"from":43,"spec":"2.88×2.13m · 1.86평 · 창문 X","specShort":"2.88×2.13m · 창문 X"},{"id":"ROOM 19","num":19,"vacant":false,"pyeong":1.86,"pyeongText":"1.86평","window":"X","extras":[],"orig":51,"p6":47,"p12":45,"popen":43,"from":43,"spec":"2.88×2.13m · 1.86평 · 창문 X","specShort":"2.88×2.13m · 창문 X"}],"html":"<div class=\"b-head\"><div class=\"b-title\">📍 구로 신도림점</div><div class=\"b-when\">현재 공실 7실 / 총 19실</div></div><div class=\"b-badges\"><span class=\"bdg gold\">공실 7실 / 총 19실</span><span class=\"bdg\">보증금 30만</span><span class=\"bdg ok\">전자레인지 O</span><span class=\"bdg ok\">냉온정수기 O</span><span class=\"bdg ok\">커피·카누·티백 O</span><span class=\"bdg no\">관악기·타악기 X</span><span class=\"bdg no\">주차 불가(인근 공영)</span></div><div class=\"b-kvs\"><div class=\"b-kv\"><span class=\"k\">주소</span><span class=\"v\">서울 구로구 구로동 557-11 4층</span></div><div class=\"b-kv\"><span class=\"k\">주차</span><span class=\"v\">주차 불가 (근처 공영주차장 이용)</span></div></div><div class=\"b-discount\"><div class=\"b-disc-t\">🎉 장기계약 할인</div><div>· 6개월 계약 시 월 -4만 원<br>· 1년 계약 시 월 -6만 원</div></div><div class=\"b-event\">🔥 방문 상담 시 오픈특가 추가 -2만원 할인!</div><div class=\"b-sec\">현재 입실 가능한 방 · 7실</div><div class=\"room-card\"><div class=\"room-top\"><span class=\"room-id\">ROOM 06</span><span class=\"room-badge\">입실 가능</span><span class=\"room-pg\">2.39평</span></div><div class=\"room-spec\">2.31×3.42m · 2.39평 · 창문 X</div><div class=\"price-grid\"><div class=\"pr\"><span class=\"pr-k\">원래가</span><span class=\"pr-v\">60만</span></div><div class=\"pr\"><span class=\"pr-k\">6개월</span><span class=\"pr-v\">56만</span></div><div class=\"pr\"><span class=\"pr-k\">1년</span><span class=\"pr-v\">54만</span></div><div class=\"pr hot\"><span class=\"pr-k\">오픈특가</span><span class=\"pr-v\">52만</span></div></div></div><div class=\"room-card\"><div class=\"room-top\"><span class=\"room-id\">ROOM 07</span><span class=\"room-badge\">입실 가능</span><span class=\"room-pg\">2.39평</span></div><div class=\"room-spec\">2.31×3.42m · 2.39평 · 창문 X · 기둥</div><div class=\"price-grid\"><div class=\"pr\"><span class=\"pr-k\">원래가</span><span class=\"pr-v\">60만</span></div><div class=\"pr\"><span class=\"pr-k\">6개월</span><span class=\"pr-v\">56만</span></div><div class=\"pr\"><span class=\"pr-k\">1년</span><span class=\"pr-v\">54만</span></div><div class=\"pr hot\"><span class=\"pr-k\">오픈특가</span><span class=\"pr-v\">52만</span></div></div></div><div class=\"room-card\"><div class=\"room-top\"><span class=\"room-id\">ROOM 10</span><span class=\"room-badge\">입실 가능</span><span class=\"room-pg\">2.39평</span></div><div class=\"room-spec\">2.31×3.42m · 2.39평 · 창문 X · 기둥</div><div class=\"price-grid\"><div class=\"pr\"><span class=\"pr-k\">원래가</span><span class=\"pr-v\">60만</span></div><div class=\"pr\"><span class=\"pr-k\">6개월</span><span class=\"pr-v\">56만</span></div><div class=\"pr\"><span class=\"pr-k\">1년</span><span class=\"pr-v\">54만</span></div><div class=\"pr hot\"><span class=\"pr-k\">오픈특가</span><span class=\"pr-v\">52만</span></div></div></div><div class=\"room-card\"><div class=\"room-top\"><span class=\"room-id\">ROOM 11</span><span class=\"room-badge\">입실 가능</span><span class=\"room-pg\">1.65평</span></div><div class=\"room-spec\">2.94×2.31m · 1.65평 · 창문 O · 사선 방</div><div class=\"price-grid\"><div class=\"pr\"><span class=\"pr-k\">원래가</span><span class=\"pr-v\">48만</span></div><div class=\"pr\"><span class=\"pr-k\">6개월</span><span class=\"pr-v\">44만</span></div><div class=\"pr\"><span class=\"pr-k\">1년</span><span class=\"pr-v\">42만</span></div><div class=\"pr hot\"><span class=\"pr-k\">오픈특가</span><span class=\"pr-v\">40만</span></div></div></div><div class=\"room-card\"><div class=\"room-top\"><span class=\"room-id\">ROOM 12</span><span class=\"room-badge\">입실 가능</span><span class=\"room-pg\">1.96평</span></div><div class=\"room-spec\">3.15×2.21m · 1.96평 · 창문 O · 사선 방</div><div class=\"price-grid\"><div class=\"pr\"><span class=\"pr-k\">원래가</span><span class=\"pr-v\">54만</span></div><div class=\"pr\"><span class=\"pr-k\">6개월</span><span class=\"pr-v\">50만</span></div><div class=\"pr\"><span class=\"pr-k\">1년</span><span class=\"pr-v\">48만</span></div><div class=\"pr hot\"><span class=\"pr-k\">오픈특가</span><span class=\"pr-v\">46만</span></div></div></div><div class=\"room-card\"><div class=\"room-top\"><span class=\"room-id\">ROOM 14</span><span class=\"room-badge\">입실 가능</span><span class=\"room-pg\">1.83평</span></div><div class=\"room-spec\">3.13×1.93m · 1.83평 · 창문 O · 기둥</div><div class=\"price-grid\"><div class=\"pr\"><span class=\"pr-k\">원래가</span><span class=\"pr-v\">52만</span></div><div class=\"pr\"><span class=\"pr-k\">6개월</span><span class=\"pr-v\">48만</span></div><div class=\"pr\"><span class=\"pr-k\">1년</span><span class=\"pr-v\">46만</span></div><div class=\"pr hot\"><span class=\"pr-k\">오픈특가</span><span class=\"pr-v\">44만</span></div></div></div><div class=\"room-card\"><div class=\"room-top\"><span class=\"room-id\">ROOM 15</span><span class=\"room-badge\">입실 가능</span><span class=\"room-pg\">1.83평</span></div><div class=\"room-spec\">3.13×1.93m · 1.83평 · 창문 O · 기둥</div><div class=\"price-grid\"><div class=\"pr\"><span class=\"pr-k\">원래가</span><span class=\"pr-v\">52만</span></div><div class=\"pr\"><span class=\"pr-k\">6개월</span><span class=\"pr-v\">48만</span></div><div class=\"pr\"><span class=\"pr-k\">1년</span><span class=\"pr-v\">46만</span></div><div class=\"pr hot\"><span class=\"pr-k\">오픈특가</span><span class=\"pr-v\">44만</span></div></div></div><div class=\"fac-box\"><div class=\"fac-h\">🛠️ 편의시설 · 이용 안내</div><div class=\"fac-row\"><span class=\"fac-k\">냉난방</span><span class=\"fac-v\">에어컨 <span class=\"ok\">O</span> · 바닥난방 <span class=\"ok\">O</span></span></div><div class=\"fac-row\"><span class=\"fac-k\">전자레인지</span><span class=\"fac-v\"><span class=\"ok\">O</span></span></div><div class=\"fac-row\"><span class=\"fac-k\">냉온정수기</span><span class=\"fac-v\"><span class=\"ok\">O</span></span></div><div class=\"fac-row\"><span class=\"fac-k\">커피·카누·티백</span><span class=\"fac-v\"><span class=\"ok\">O</span> · 무료 음료 구비</span></div><div class=\"fac-row\"><span class=\"fac-k\">악기</span><span class=\"fac-v\"><span class=\"no\">관악기·타악기(드럼) X</span></span></div><div class=\"fac-row\"><span class=\"fac-k\">주차</span><span class=\"fac-v\">불가 · 근처 공영주차장 이용</span></div><div class=\"fac-row\"><span class=\"fac-k\">보증금</span><span class=\"fac-v\">30만 원 · 입실 시 보증금 전환 · 단순 변심 환불 불가</span></div><div class=\"fac-row\"><span class=\"fac-k\">인터넷</span><span class=\"fac-v\">초고속 인터넷 · 개인 공유기 사용 불가 (유선 포트 여러 개 필요 시 스위칭허브)</span></div></div><div class=\"gal\"><div class=\"bp-h\"><span class=\"bp-t\">📷 매장 사진</span><span class=\"bp-sub\">34장 · 탭하면 크게 · 좌우 넘김</span></div><div class=\"gal-grid\"><button class=\"gitem\" type=\"button\" data-gal=\"guro\" data-idx=\"0\" aria-label=\"사진 1 크게 보기\"><img src=\"../photos/guro/t/01.jpg\" alt=\"구로 신도림점 매장 사진 1\" loading=\"lazy\"><span class=\"gn\">1</span></button><button class=\"gitem\" type=\"button\" data-gal=\"guro\" data-idx=\"1\" aria-label=\"사진 2 크게 보기\"><img src=\"../photos/guro/t/02.jpg\" alt=\"구로 신도림점 매장 사진 2\" loading=\"lazy\"><span class=\"gn\">2</span></button><button class=\"gitem\" type=\"button\" data-gal=\"guro\" data-idx=\"2\" aria-label=\"사진 3 크게 보기\"><img src=\"../photos/guro/t/03.jpg\" alt=\"구로 신도림점 매장 사진 3\" loading=\"lazy\"><span class=\"gn\">3</span></button><button class=\"gitem\" type=\"button\" data-gal=\"guro\" data-idx=\"3\" aria-label=\"사진 4 크게 보기\"><img src=\"../photos/guro/t/04.jpg\" alt=\"구로 신도림점 매장 사진 4\" loading=\"lazy\"><span class=\"gn\">4</span></button><button class=\"gitem\" type=\"button\" data-gal=\"guro\" data-idx=\"4\" aria-label=\"사진 5 크게 보기\"><img src=\"../photos/guro/t/05.jpg\" alt=\"구로 신도림점 매장 사진 5\" loading=\"lazy\"><span class=\"gn\">5</span></button><button class=\"gitem\" type=\"button\" data-gal=\"guro\" data-idx=\"5\" aria-label=\"사진 6 크게 보기\"><img src=\"../photos/guro/t/06.jpg\" alt=\"구로 신도림점 매장 사진 6\" loading=\"lazy\"><span class=\"gn\">6</span></button><button class=\"gitem\" type=\"button\" data-gal=\"guro\" data-idx=\"6\" aria-label=\"사진 7 크게 보기\"><img src=\"../photos/guro/t/07.jpg\" alt=\"구로 신도림점 매장 사진 7\" loading=\"lazy\"><span class=\"gn\">7</span></button><button class=\"gitem\" type=\"button\" data-gal=\"guro\" data-idx=\"7\" aria-label=\"사진 8 크게 보기\"><img src=\"../photos/guro/t/08.jpg\" alt=\"구로 신도림점 매장 사진 8\" loading=\"lazy\"><span class=\"gn\">8</span></button><button class=\"gitem\" type=\"button\" data-gal=\"guro\" data-idx=\"8\" aria-label=\"사진 9 크게 보기\"><img src=\"../photos/guro/t/09.jpg\" alt=\"구로 신도림점 매장 사진 9\" loading=\"lazy\"><span class=\"gn\">9</span></button><button class=\"gitem grest\" type=\"button\" data-gal=\"guro\" data-idx=\"9\" aria-label=\"사진 10 크게 보기\"><img src=\"../photos/guro/t/10.jpg\" alt=\"구로 신도림점 매장 사진 10\" loading=\"lazy\"><span class=\"gn\">10</span></button><button class=\"gitem grest\" type=\"button\" data-gal=\"guro\" data-idx=\"10\" aria-label=\"사진 11 크게 보기\"><img src=\"../photos/guro/t/11.jpg\" alt=\"구로 신도림점 매장 사진 11\" loading=\"lazy\"><span class=\"gn\">11</span></button><button class=\"gitem grest\" type=\"button\" data-gal=\"guro\" data-idx=\"11\" aria-label=\"사진 12 크게 보기\"><img src=\"../photos/guro/t/12.jpg\" alt=\"구로 신도림점 매장 사진 12\" loading=\"lazy\"><span class=\"gn\">12</span></button><button class=\"gitem grest\" type=\"button\" data-gal=\"guro\" data-idx=\"12\" aria-label=\"사진 13 크게 보기\"><img src=\"../photos/guro/t/13.jpg\" alt=\"구로 신도림점 매장 사진 13\" loading=\"lazy\"><span class=\"gn\">13</span></button><button class=\"gitem grest\" type=\"button\" data-gal=\"guro\" data-idx=\"13\" aria-label=\"사진 14 크게 보기\"><img src=\"../photos/guro/t/14.jpg\" alt=\"구로 신도림점 매장 사진 14\" loading=\"lazy\"><span class=\"gn\">14</span></button><button class=\"gitem grest\" type=\"button\" data-gal=\"guro\" data-idx=\"14\" aria-label=\"사진 15 크게 보기\"><img src=\"../photos/guro/t/15.jpg\" alt=\"구로 신도림점 매장 사진 15\" loading=\"lazy\"><span class=\"gn\">15</span></button><button class=\"gitem grest\" type=\"button\" data-gal=\"guro\" data-idx=\"15\" aria-label=\"사진 16 크게 보기\"><img src=\"../photos/guro/t/16.jpg\" alt=\"구로 신도림점 매장 사진 16\" loading=\"lazy\"><span class=\"gn\">16</span></button><button class=\"gitem grest\" type=\"button\" data-gal=\"guro\" data-idx=\"16\" aria-label=\"사진 17 크게 보기\"><img src=\"../photos/guro/t/17.jpg\" alt=\"구로 신도림점 매장 사진 17\" loading=\"lazy\"><span class=\"gn\">17</span></button><button class=\"gitem grest\" type=\"button\" data-gal=\"guro\" data-idx=\"17\" aria-label=\"사진 18 크게 보기\"><img src=\"../photos/guro/t/18.jpg\" alt=\"구로 신도림점 매장 사진 18\" loading=\"lazy\"><span class=\"gn\">18</span></button><button class=\"gitem grest\" type=\"button\" data-gal=\"guro\" data-idx=\"18\" aria-label=\"사진 19 크게 보기\"><img src=\"../photos/guro/t/19.jpg\" alt=\"구로 신도림점 매장 사진 19\" loading=\"lazy\"><span class=\"gn\">19</span></button><button class=\"gitem grest\" type=\"button\" data-gal=\"guro\" data-idx=\"19\" aria-label=\"사진 20 크게 보기\"><img src=\"../photos/guro/t/20.jpg\" alt=\"구로 신도림점 매장 사진 20\" loading=\"lazy\"><span class=\"gn\">20</span></button><button class=\"gitem grest\" type=\"button\" data-gal=\"guro\" data-idx=\"20\" aria-label=\"사진 21 크게 보기\"><img src=\"../photos/guro/t/21.jpg\" alt=\"구로 신도림점 매장 사진 21\" loading=\"lazy\"><span class=\"gn\">21</span></button><button class=\"gitem grest\" type=\"button\" data-gal=\"guro\" data-idx=\"21\" aria-label=\"사진 22 크게 보기\"><img src=\"../photos/guro/t/22.jpg\" alt=\"구로 신도림점 매장 사진 22\" loading=\"lazy\"><span class=\"gn\">22</span></button><button class=\"gitem grest\" type=\"button\" data-gal=\"guro\" data-idx=\"22\" aria-label=\"사진 23 크게 보기\"><img src=\"../photos/guro/t/23.jpg\" alt=\"구로 신도림점 매장 사진 23\" loading=\"lazy\"><span class=\"gn\">23</span></button><button class=\"gitem grest\" type=\"button\" data-gal=\"guro\" data-idx=\"23\" aria-label=\"사진 24 크게 보기\"><img src=\"../photos/guro/t/24.jpg\" alt=\"구로 신도림점 매장 사진 24\" loading=\"lazy\"><span class=\"gn\">24</span></button><button class=\"gitem grest\" type=\"button\" data-gal=\"guro\" data-idx=\"24\" aria-label=\"사진 25 크게 보기\"><img src=\"../photos/guro/t/25.jpg\" alt=\"구로 신도림점 매장 사진 25\" loading=\"lazy\"><span class=\"gn\">25</span></button><button class=\"gitem grest\" type=\"button\" data-gal=\"guro\" data-idx=\"25\" aria-label=\"사진 26 크게 보기\"><img src=\"../photos/guro/t/26.jpg\" alt=\"구로 신도림점 매장 사진 26\" loading=\"lazy\"><span class=\"gn\">26</span></button><button class=\"gitem grest\" type=\"button\" data-gal=\"guro\" data-idx=\"26\" aria-label=\"사진 27 크게 보기\"><img src=\"../photos/guro/t/27.jpg\" alt=\"구로 신도림점 매장 사진 27\" loading=\"lazy\"><span class=\"gn\">27</span></button><button class=\"gitem grest\" type=\"button\" data-gal=\"guro\" data-idx=\"27\" aria-label=\"사진 28 크게 보기\"><img src=\"../photos/guro/t/28.jpg\" alt=\"구로 신도림점 매장 사진 28\" loading=\"lazy\"><span class=\"gn\">28</span></button><button class=\"gitem grest\" type=\"button\" data-gal=\"guro\" data-idx=\"28\" aria-label=\"사진 29 크게 보기\"><img src=\"../photos/guro/t/29.jpg\" alt=\"구로 신도림점 매장 사진 29\" loading=\"lazy\"><span class=\"gn\">29</span></button><button class=\"gitem grest\" type=\"button\" data-gal=\"guro\" data-idx=\"29\" aria-label=\"사진 30 크게 보기\"><img src=\"../photos/guro/t/30.jpg\" alt=\"구로 신도림점 매장 사진 30\" loading=\"lazy\"><span class=\"gn\">30</span></button><button class=\"gitem grest\" type=\"button\" data-gal=\"guro\" data-idx=\"30\" aria-label=\"사진 31 크게 보기\"><img src=\"../photos/guro/t/31.jpg\" alt=\"구로 신도림점 매장 사진 31\" loading=\"lazy\"><span class=\"gn\">31</span></button><button class=\"gitem grest\" type=\"button\" data-gal=\"guro\" data-idx=\"31\" aria-label=\"사진 32 크게 보기\"><img src=\"../photos/guro/t/32.jpg\" alt=\"구로 신도림점 매장 사진 32\" loading=\"lazy\"><span class=\"gn\">32</span></button><button class=\"gitem grest\" type=\"button\" data-gal=\"guro\" data-idx=\"32\" aria-label=\"사진 33 크게 보기\"><img src=\"../photos/guro/t/33.jpg\" alt=\"구로 신도림점 매장 사진 33\" loading=\"lazy\"><span class=\"gn\">33</span></button><button class=\"gitem grest\" type=\"button\" data-gal=\"guro\" data-idx=\"33\" aria-label=\"사진 34 크게 보기\"><img src=\"../photos/guro/t/34.jpg\" alt=\"구로 신도림점 매장 사진 34\" loading=\"lazy\"><span class=\"gn\">34</span></button></div><button class=\"gal-more\" type=\"button\" data-galmore=\"1\" data-total=\"34\">사진 34장 모두 보기 ▾</button></div><div class=\"bp\"><div class=\"bp-h\"><span class=\"bp-t\">📐 도면</span><span class=\"bp-sub\">탭하면 크게 볼 수 있어요</span></div><button class=\"bp-item\" type=\"button\" data-lb=\"../floorplans/full/guro.png\" data-lb-title=\"구로 신도림점 도면\"><img src=\"../floorplans/thumbs/guro.jpg\" alt=\"구로 신도림점 도면\" loading=\"lazy\"><span class=\"bp-cap\">도면 보기</span></button></div><div class=\"bp-h\" style=\"margin-top:11px\"><span class=\"bp-t\">❓ 자주 묻는 질문</span><span class=\"bp-sub\">탭하면 펼쳐져요</span></div><div class=\"faq\"><details class=\"faq-item\"><summary><span>주차</span><span class=\"fi-ic\">＋</span></summary><div class=\"faq-a\"><b>주차 불가</b>입니다. 인근 공영주차장을 이용해 주세요.</div></details><details class=\"faq-item\"><summary><span>방문 상담</span><span class=\"fi-ic\">＋</span></summary><div class=\"faq-a\">직접 방문해서 방 크기 · 컨디션을 보시는 것이 가장 정확합니다. <b>010-7990-6387</b>로 지점명·방 번호·방문 날짜·시간을 적어 문자 예약해 주세요.</div></details></div><div class=\"lk-grid\"><a class=\"lk lk-sms\" data-sms-branch=\"구로 신도림점\" href=\"sms:01079906387?body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20SMC%EC%9D%8C%EC%95%85%EC%97%B0%EC%8A%B5%EC%8B%A4%20%EB%B0%A9%EB%AC%B8%20%EC%98%88%EC%95%BD%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%0A%C2%B7%20%EC%A7%80%EC%A0%90%EB%AA%85%20%3A%20%EA%B5%AC%EB%A1%9C%20%EC%8B%A0%EB%8F%84%EB%A6%BC%EC%A0%90%0A%C2%B7%20%EB%B0%A9%20%EB%B2%88%ED%98%B8%20%3A%20%0A%C2%B7%20%EB%B0%A9%EB%AC%B8%20%EB%82%A0%EC%A7%9C%20%3A%20%0A%C2%B7%20%EC%8B%9C%EA%B0%84%20%3A%20\">💬 문자 보내기<small>010-7990-6387</small></a><a class=\"lk\" href=\"https://map.naver.com/p/entry/place/2089996472?placePath=%2Fhome\" target=\"_blank\" rel=\"noopener\">📍 네이버 지도</a><a class=\"lk\" href=\"https://smcstudio2407.webmaker21.kr/place/list?viewMode=view&amp;idx=136\" target=\"_blank\" rel=\"noopener\">🌐 공식 홈페이지</a><a class=\"lk\" href=\"https://mule.co.kr/bbs/info/room?idx=67844164\" target=\"_blank\" rel=\"noopener\">📝 뮬 게시글</a></div>"}]};</script>
+<script>window.__SMC_ASSET_PREFIX__='../';window.__SMC_SINGLE__=true;</script>
+<script>window.__SMC_DATA__ = {"updated":"2026-12-31","phone":"010-7990-6387","branches":[{"id":"구로 신도림점","name":"구로 신도림점","slug":"guro","region":"서울","address":"서울 구로구 구로동 557-11 4층","deposit":30,"parking":"인근 공영주차장 이용","microwave":true,"purifier":true,"washer":"X","washerNote":"","coffee":true,"eventNote":"방문 상담 시 오픈 특가 추가 1만 원 할인","links":{"naver":"https://map.naver.com/p/entry/place/2089996472?placePath=%2Fhome","homepage":"https://smcstudio2407.webmaker21.kr/place/list?viewMode=view&idx=136","mule":""},"photoCount":34,"allRooms":[{"id":"ROOM 01","num":1,"vacant":false,"pyeong":1.72,"pyeongText":"1.72평","window":"O","extras":["사선 방"],"orig":50,"p6":46,"p12":44,"from":44,"spec":"2.73×2.17m · 1.72평 · 창문 O · 사선 방","specShort":"2.73×2.17m · 창문 O · 사선 방"},{"id":"ROOM 02","num":2,"vacant":false,"pyeong":2.89,"pyeongText":"2.89평","window":"O","extras":["사선 방"],"orig":72,"p6":68,"p12":66,"from":66,"spec":"3.42×3.35m · 2.89평 · 창문 O · 사선 방","specShort":"3.42×3.35m · 창문 O · 사선 방"},{"id":"ROOM 03","num":3,"vacant":false,"pyeong":2.1,"pyeongText":"2.10평","window":"X","extras":[],"orig":52,"p6":48,"p12":46,"from":46,"spec":"3.42×2.03m · 2.10평 · 창문 X","specShort":"3.42×2.03m · 창문 X"},{"id":"ROOM 04","num":4,"vacant":false,"pyeong":2.34,"pyeongText":"2.34평","window":"O","extras":["사선 방"],"orig":58,"p6":54,"p12":52,"from":52,"spec":"3.55×3.42m · 2.34평 · 창문 O · 사선 방","specShort":"3.55×3.42m · 창문 O · 사선 방"},{"id":"ROOM 05","num":5,"vacant":false,"pyeong":2.82,"pyeongText":"2.82평","window":"O","extras":["사선 방"],"orig":72,"p6":68,"p12":66,"from":66,"spec":"4.88×2.31m · 2.82평 · 창문 O · 사선 방","specShort":"4.88×2.31m · 창문 O · 사선 방"},{"id":"ROOM 06","num":6,"vacant":true,"pyeong":2.39,"pyeongText":"2.39평","window":"X","extras":[],"orig":60,"p6":56,"p12":54,"from":54,"spec":"2.31×3.42m · 2.39평 · 창문 X","specShort":"2.31×3.42m · 창문 X"},{"id":"ROOM 07","num":7,"vacant":true,"pyeong":2.39,"pyeongText":"2.39평","window":"X","extras":["기둥"],"orig":60,"p6":56,"p12":54,"from":54,"spec":"2.31×3.42m · 2.39평 · 창문 X · 기둥","specShort":"2.31×3.42m · 창문 X · 기둥"},{"id":"ROOM 08","num":8,"vacant":false,"pyeong":2.39,"pyeongText":"2.39평","window":"X","extras":["기둥"],"orig":60,"p6":56,"p12":54,"from":54,"spec":"2.31×3.42m · 2.39평 · 창문 X · 기둥","specShort":"2.31×3.42m · 창문 X · 기둥"},{"id":"ROOM 09","num":9,"vacant":false,"pyeong":2.39,"pyeongText":"2.39평","window":"X","extras":[],"orig":60,"p6":56,"p12":54,"from":54,"spec":"2.31×3.42m · 2.39평 · 창문 X","specShort":"2.31×3.42m · 창문 X"},{"id":"ROOM 10","num":10,"vacant":true,"pyeong":2.39,"pyeongText":"2.39평","window":"X","extras":["기둥"],"orig":60,"p6":56,"p12":54,"from":54,"spec":"2.31×3.42m · 2.39평 · 창문 X · 기둥","specShort":"2.31×3.42m · 창문 X · 기둥"},{"id":"ROOM 11","num":11,"vacant":true,"pyeong":1.65,"pyeongText":"1.65평","window":"O","extras":["사선 방"],"orig":48,"p6":44,"p12":42,"from":42,"spec":"2.94×2.31m · 1.65평 · 창문 O · 사선 방","specShort":"2.94×2.31m · 창문 O · 사선 방"},{"id":"ROOM 12","num":12,"vacant":true,"pyeong":1.96,"pyeongText":"1.96평","window":"O","extras":["사선 방"],"orig":54,"p6":50,"p12":48,"from":48,"spec":"3.15×2.21m · 1.96평 · 창문 O · 사선 방","specShort":"3.15×2.21m · 창문 O · 사선 방"},{"id":"ROOM 13","num":13,"vacant":false,"pyeong":1.83,"pyeongText":"1.83평","window":"O","extras":["기둥"],"orig":52,"p6":48,"p12":46,"from":46,"spec":"3.13×1.93m · 1.83평 · 창문 O · 기둥","specShort":"3.13×1.93m · 창문 O · 기둥"},{"id":"ROOM 14","num":14,"vacant":true,"pyeong":1.83,"pyeongText":"1.83평","window":"O","extras":["기둥"],"orig":52,"p6":48,"p12":46,"from":46,"spec":"3.13×1.93m · 1.83평 · 창문 O · 기둥","specShort":"3.13×1.93m · 창문 O · 기둥"},{"id":"ROOM 15","num":15,"vacant":true,"pyeong":1.83,"pyeongText":"1.83평","window":"O","extras":["기둥"],"orig":52,"p6":48,"p12":46,"from":46,"spec":"3.13×1.93m · 1.83평 · 창문 O · 기둥","specShort":"3.13×1.93m · 창문 O · 기둥"},{"id":"ROOM 16","num":16,"vacant":false,"pyeong":1.61,"pyeongText":"1.61평","window":"O","extras":["기둥","사선 방"],"orig":50,"p6":46,"p12":44,"from":44,"spec":"3.13×1.93m · 1.61평 · 창문 O · 기둥 · 사선 방","specShort":"3.13×1.93m · 창문 O · 기둥 · 사선 방"},{"id":"ROOM 17","num":17,"vacant":false,"pyeong":2.28,"pyeongText":"2.28평","window":"O","extras":[],"orig":56,"p6":52,"p12":50,"from":50,"spec":"3.75×2.88m · 2.28평 · 창문 O","specShort":"3.75×2.88m · 창문 O"},{"id":"ROOM 18","num":18,"vacant":false,"pyeong":1.86,"pyeongText":"1.86평","window":"X","extras":[],"orig":51,"p6":47,"p12":45,"from":45,"spec":"2.88×2.13m · 1.86평 · 창문 X","specShort":"2.88×2.13m · 창문 X"},{"id":"ROOM 19","num":19,"vacant":false,"pyeong":1.86,"pyeongText":"1.86평","window":"X","extras":[],"orig":51,"p6":47,"p12":45,"from":45,"spec":"2.88×2.13m · 1.86평 · 창문 X","specShort":"2.88×2.13m · 창문 X"}],"html":"<div class=\"b-head\"><div class=\"b-title\">📍 구로 신도림점</div></div><div class=\"b-kvs\"><div class=\"b-kv\"><span class=\"k\">주소</span><span class=\"v\">서울 구로구 구로동 557-11 4층</span></div></div><div class=\"b-pills\"><a class=\"b-map\" href=\"https://map.naver.com/p/entry/place/2089996472?placePath=%2Fhome\" target=\"_blank\" rel=\"noopener\">📍 네이버 지도</a><a class=\"b-place\" href=\"https://smcstudio2407.webmaker21.kr/place/list?viewMode=view&amp;idx=136\" target=\"_blank\" rel=\"noopener\">🌐 공식 홈페이지</a></div><div class=\"b-badges\"><span class=\"bdg\">보증금 30만</span><span class=\"bdg ok\">전자레인지 O</span><span class=\"bdg ok\">냉온정수기 O</span><span class=\"bdg ok\">커피·카누·티백 O</span><span class=\"bdg no\">관악기·타악기 X</span></div><div class=\"b-event\">방문 상담 시 오픈 특가 추가 1만 원 할인</div><div class=\"b-sec\">현재 입실 가능한 방</div><div class=\"pick-hint\">보고 싶은 방을 눌러 여러 개 선택할 수 있어요</div><button class=\"room-card room-pick\" type=\"button\" data-pick-room=\"ROOM 06\" aria-pressed=\"false\"><div class=\"room-top\"><span class=\"room-id\">ROOM 06</span><span class=\"room-badge\">입실 가능</span><span class=\"room-pg\">2.39평</span><span class=\"pick-tick\" aria-hidden=\"true\">✓</span></div><div class=\"room-spec\">2.31×3.42m · 2.39평 · 창문 X</div><div class=\"price-grid three\"><div class=\"pr\"><span class=\"pr-k\">원래 금액</span><span class=\"pr-v\">60만</span></div><div class=\"pr\"><span class=\"pr-k\">6개월</span><span class=\"pr-v\">56만</span></div><div class=\"pr\"><span class=\"pr-k\">1년</span><span class=\"pr-v\">54만</span></div></div></button><button class=\"room-card room-pick\" type=\"button\" data-pick-room=\"ROOM 07\" aria-pressed=\"false\"><div class=\"room-top\"><span class=\"room-id\">ROOM 07</span><span class=\"room-badge\">입실 가능</span><span class=\"room-pg\">2.39평</span><span class=\"pick-tick\" aria-hidden=\"true\">✓</span></div><div class=\"room-spec\">2.31×3.42m · 2.39평 · 창문 X · 기둥</div><div class=\"price-grid three\"><div class=\"pr\"><span class=\"pr-k\">원래 금액</span><span class=\"pr-v\">60만</span></div><div class=\"pr\"><span class=\"pr-k\">6개월</span><span class=\"pr-v\">56만</span></div><div class=\"pr\"><span class=\"pr-k\">1년</span><span class=\"pr-v\">54만</span></div></div></button><button class=\"room-card room-pick\" type=\"button\" data-pick-room=\"ROOM 10\" aria-pressed=\"false\"><div class=\"room-top\"><span class=\"room-id\">ROOM 10</span><span class=\"room-badge\">입실 가능</span><span class=\"room-pg\">2.39평</span><span class=\"pick-tick\" aria-hidden=\"true\">✓</span></div><div class=\"room-spec\">2.31×3.42m · 2.39평 · 창문 X · 기둥</div><div class=\"price-grid three\"><div class=\"pr\"><span class=\"pr-k\">원래 금액</span><span class=\"pr-v\">60만</span></div><div class=\"pr\"><span class=\"pr-k\">6개월</span><span class=\"pr-v\">56만</span></div><div class=\"pr\"><span class=\"pr-k\">1년</span><span class=\"pr-v\">54만</span></div></div></button><button class=\"room-card room-pick\" type=\"button\" data-pick-room=\"ROOM 11\" aria-pressed=\"false\"><div class=\"room-top\"><span class=\"room-id\">ROOM 11</span><span class=\"room-badge\">입실 가능</span><span class=\"room-pg\">1.65평</span><span class=\"pick-tick\" aria-hidden=\"true\">✓</span></div><div class=\"room-spec\">2.94×2.31m · 1.65평 · 창문 O · 사선 방</div><div class=\"price-grid three\"><div class=\"pr\"><span class=\"pr-k\">원래 금액</span><span class=\"pr-v\">48만</span></div><div class=\"pr\"><span class=\"pr-k\">6개월</span><span class=\"pr-v\">44만</span></div><div class=\"pr\"><span class=\"pr-k\">1년</span><span class=\"pr-v\">42만</span></div></div></button><button class=\"room-card room-pick\" type=\"button\" data-pick-room=\"ROOM 12\" aria-pressed=\"false\"><div class=\"room-top\"><span class=\"room-id\">ROOM 12</span><span class=\"room-badge\">입실 가능</span><span class=\"room-pg\">1.96평</span><span class=\"pick-tick\" aria-hidden=\"true\">✓</span></div><div class=\"room-spec\">3.15×2.21m · 1.96평 · 창문 O · 사선 방</div><div class=\"price-grid three\"><div class=\"pr\"><span class=\"pr-k\">원래 금액</span><span class=\"pr-v\">54만</span></div><div class=\"pr\"><span class=\"pr-k\">6개월</span><span class=\"pr-v\">50만</span></div><div class=\"pr\"><span class=\"pr-k\">1년</span><span class=\"pr-v\">48만</span></div></div></button><button class=\"room-card room-pick\" type=\"button\" data-pick-room=\"ROOM 14\" aria-pressed=\"false\"><div class=\"room-top\"><span class=\"room-id\">ROOM 14</span><span class=\"room-badge\">입실 가능</span><span class=\"room-pg\">1.83평</span><span class=\"pick-tick\" aria-hidden=\"true\">✓</span></div><div class=\"room-spec\">3.13×1.93m · 1.83평 · 창문 O · 기둥</div><div class=\"price-grid three\"><div class=\"pr\"><span class=\"pr-k\">원래 금액</span><span class=\"pr-v\">52만</span></div><div class=\"pr\"><span class=\"pr-k\">6개월</span><span class=\"pr-v\">48만</span></div><div class=\"pr\"><span class=\"pr-k\">1년</span><span class=\"pr-v\">46만</span></div></div></button><button class=\"room-card room-pick\" type=\"button\" data-pick-room=\"ROOM 15\" aria-pressed=\"false\"><div class=\"room-top\"><span class=\"room-id\">ROOM 15</span><span class=\"room-badge\">입실 가능</span><span class=\"room-pg\">1.83평</span><span class=\"pick-tick\" aria-hidden=\"true\">✓</span></div><div class=\"room-spec\">3.13×1.93m · 1.83평 · 창문 O · 기둥</div><div class=\"price-grid three\"><div class=\"pr\"><span class=\"pr-k\">원래 금액</span><span class=\"pr-v\">52만</span></div><div class=\"pr\"><span class=\"pr-k\">6개월</span><span class=\"pr-v\">48만</span></div><div class=\"pr\"><span class=\"pr-k\">1년</span><span class=\"pr-v\">46만</span></div></div></button><div class=\"park-note\"><span class=\"k\">주차</span><span class=\"v\">인근 공영주차장 이용</span></div><div class=\"gal\"><div class=\"bp-h\"><span class=\"bp-t\">📷 매장 사진</span><span class=\"bp-sub\">34장 · 탭하면 크게 · 좌우 넘김</span></div><div class=\"gal-grid\"><button class=\"gitem\" type=\"button\" data-gal=\"guro\" data-idx=\"0\" aria-label=\"사진 1 크게 보기\"><img src=\"../photos/guro/t/01.jpg\" alt=\"구로 신도림점 매장 사진 1\" loading=\"lazy\"><span class=\"gn\">1</span></button><button class=\"gitem\" type=\"button\" data-gal=\"guro\" data-idx=\"1\" aria-label=\"사진 2 크게 보기\"><img src=\"../photos/guro/t/02.jpg\" alt=\"구로 신도림점 매장 사진 2\" loading=\"lazy\"><span class=\"gn\">2</span></button><button class=\"gitem\" type=\"button\" data-gal=\"guro\" data-idx=\"2\" aria-label=\"사진 3 크게 보기\"><img src=\"../photos/guro/t/03.jpg\" alt=\"구로 신도림점 매장 사진 3\" loading=\"lazy\"><span class=\"gn\">3</span></button><button class=\"gitem\" type=\"button\" data-gal=\"guro\" data-idx=\"3\" aria-label=\"사진 4 크게 보기\"><img src=\"../photos/guro/t/04.jpg\" alt=\"구로 신도림점 매장 사진 4\" loading=\"lazy\"><span class=\"gn\">4</span></button><button class=\"gitem\" type=\"button\" data-gal=\"guro\" data-idx=\"4\" aria-label=\"사진 5 크게 보기\"><img src=\"../photos/guro/t/05.jpg\" alt=\"구로 신도림점 매장 사진 5\" loading=\"lazy\"><span class=\"gn\">5</span></button><button class=\"gitem\" type=\"button\" data-gal=\"guro\" data-idx=\"5\" aria-label=\"사진 6 크게 보기\"><img src=\"../photos/guro/t/06.jpg\" alt=\"구로 신도림점 매장 사진 6\" loading=\"lazy\"><span class=\"gn\">6</span></button><button class=\"gitem\" type=\"button\" data-gal=\"guro\" data-idx=\"6\" aria-label=\"사진 7 크게 보기\"><img src=\"../photos/guro/t/07.jpg\" alt=\"구로 신도림점 매장 사진 7\" loading=\"lazy\"><span class=\"gn\">7</span></button><button class=\"gitem\" type=\"button\" data-gal=\"guro\" data-idx=\"7\" aria-label=\"사진 8 크게 보기\"><img src=\"../photos/guro/t/08.jpg\" alt=\"구로 신도림점 매장 사진 8\" loading=\"lazy\"><span class=\"gn\">8</span></button><button class=\"gitem\" type=\"button\" data-gal=\"guro\" data-idx=\"8\" aria-label=\"사진 9 크게 보기\"><img src=\"../photos/guro/t/09.jpg\" alt=\"구로 신도림점 매장 사진 9\" loading=\"lazy\"><span class=\"gn\">9</span></button><button class=\"gitem grest\" type=\"button\" data-gal=\"guro\" data-idx=\"9\" aria-label=\"사진 10 크게 보기\"><img src=\"../photos/guro/t/10.jpg\" alt=\"구로 신도림점 매장 사진 10\" loading=\"lazy\"><span class=\"gn\">10</span></button><button class=\"gitem grest\" type=\"button\" data-gal=\"guro\" data-idx=\"10\" aria-label=\"사진 11 크게 보기\"><img src=\"../photos/guro/t/11.jpg\" alt=\"구로 신도림점 매장 사진 11\" loading=\"lazy\"><span class=\"gn\">11</span></button><button class=\"gitem grest\" type=\"button\" data-gal=\"guro\" data-idx=\"11\" aria-label=\"사진 12 크게 보기\"><img src=\"../photos/guro/t/12.jpg\" alt=\"구로 신도림점 매장 사진 12\" loading=\"lazy\"><span class=\"gn\">12</span></button><button class=\"gitem grest\" type=\"button\" data-gal=\"guro\" data-idx=\"12\" aria-label=\"사진 13 크게 보기\"><img src=\"../photos/guro/t/13.jpg\" alt=\"구로 신도림점 매장 사진 13\" loading=\"lazy\"><span class=\"gn\">13</span></button><button class=\"gitem grest\" type=\"button\" data-gal=\"guro\" data-idx=\"13\" aria-label=\"사진 14 크게 보기\"><img src=\"../photos/guro/t/14.jpg\" alt=\"구로 신도림점 매장 사진 14\" loading=\"lazy\"><span class=\"gn\">14</span></button><button class=\"gitem grest\" type=\"button\" data-gal=\"guro\" data-idx=\"14\" aria-label=\"사진 15 크게 보기\"><img src=\"../photos/guro/t/15.jpg\" alt=\"구로 신도림점 매장 사진 15\" loading=\"lazy\"><span class=\"gn\">15</span></button><button class=\"gitem grest\" type=\"button\" data-gal=\"guro\" data-idx=\"15\" aria-label=\"사진 16 크게 보기\"><img src=\"../photos/guro/t/16.jpg\" alt=\"구로 신도림점 매장 사진 16\" loading=\"lazy\"><span class=\"gn\">16</span></button><button class=\"gitem grest\" type=\"button\" data-gal=\"guro\" data-idx=\"16\" aria-label=\"사진 17 크게 보기\"><img src=\"../photos/guro/t/17.jpg\" alt=\"구로 신도림점 매장 사진 17\" loading=\"lazy\"><span class=\"gn\">17</span></button><button class=\"gitem grest\" type=\"button\" data-gal=\"guro\" data-idx=\"17\" aria-label=\"사진 18 크게 보기\"><img src=\"../photos/guro/t/18.jpg\" alt=\"구로 신도림점 매장 사진 18\" loading=\"lazy\"><span class=\"gn\">18</span></button><button class=\"gitem grest\" type=\"button\" data-gal=\"guro\" data-idx=\"18\" aria-label=\"사진 19 크게 보기\"><img src=\"../photos/guro/t/19.jpg\" alt=\"구로 신도림점 매장 사진 19\" loading=\"lazy\"><span class=\"gn\">19</span></button><button class=\"gitem grest\" type=\"button\" data-gal=\"guro\" data-idx=\"19\" aria-label=\"사진 20 크게 보기\"><img src=\"../photos/guro/t/20.jpg\" alt=\"구로 신도림점 매장 사진 20\" loading=\"lazy\"><span class=\"gn\">20</span></button><button class=\"gitem grest\" type=\"button\" data-gal=\"guro\" data-idx=\"20\" aria-label=\"사진 21 크게 보기\"><img src=\"../photos/guro/t/21.jpg\" alt=\"구로 신도림점 매장 사진 21\" loading=\"lazy\"><span class=\"gn\">21</span></button><button class=\"gitem grest\" type=\"button\" data-gal=\"guro\" data-idx=\"21\" aria-label=\"사진 22 크게 보기\"><img src=\"../photos/guro/t/22.jpg\" alt=\"구로 신도림점 매장 사진 22\" loading=\"lazy\"><span class=\"gn\">22</span></button><button class=\"gitem grest\" type=\"button\" data-gal=\"guro\" data-idx=\"22\" aria-label=\"사진 23 크게 보기\"><img src=\"../photos/guro/t/23.jpg\" alt=\"구로 신도림점 매장 사진 23\" loading=\"lazy\"><span class=\"gn\">23</span></button><button class=\"gitem grest\" type=\"button\" data-gal=\"guro\" data-idx=\"23\" aria-label=\"사진 24 크게 보기\"><img src=\"../photos/guro/t/24.jpg\" alt=\"구로 신도림점 매장 사진 24\" loading=\"lazy\"><span class=\"gn\">24</span></button><button class=\"gitem grest\" type=\"button\" data-gal=\"guro\" data-idx=\"24\" aria-label=\"사진 25 크게 보기\"><img src=\"../photos/guro/t/25.jpg\" alt=\"구로 신도림점 매장 사진 25\" loading=\"lazy\"><span class=\"gn\">25</span></button><button class=\"gitem grest\" type=\"button\" data-gal=\"guro\" data-idx=\"25\" aria-label=\"사진 26 크게 보기\"><img src=\"../photos/guro/t/26.jpg\" alt=\"구로 신도림점 매장 사진 26\" loading=\"lazy\"><span class=\"gn\">26</span></button><button class=\"gitem grest\" type=\"button\" data-gal=\"guro\" data-idx=\"26\" aria-label=\"사진 27 크게 보기\"><img src=\"../photos/guro/t/27.jpg\" alt=\"구로 신도림점 매장 사진 27\" loading=\"lazy\"><span class=\"gn\">27</span></button><button class=\"gitem grest\" type=\"button\" data-gal=\"guro\" data-idx=\"27\" aria-label=\"사진 28 크게 보기\"><img src=\"../photos/guro/t/28.jpg\" alt=\"구로 신도림점 매장 사진 28\" loading=\"lazy\"><span class=\"gn\">28</span></button><button class=\"gitem grest\" type=\"button\" data-gal=\"guro\" data-idx=\"28\" aria-label=\"사진 29 크게 보기\"><img src=\"../photos/guro/t/29.jpg\" alt=\"구로 신도림점 매장 사진 29\" loading=\"lazy\"><span class=\"gn\">29</span></button><button class=\"gitem grest\" type=\"button\" data-gal=\"guro\" data-idx=\"29\" aria-label=\"사진 30 크게 보기\"><img src=\"../photos/guro/t/30.jpg\" alt=\"구로 신도림점 매장 사진 30\" loading=\"lazy\"><span class=\"gn\">30</span></button><button class=\"gitem grest\" type=\"button\" data-gal=\"guro\" data-idx=\"30\" aria-label=\"사진 31 크게 보기\"><img src=\"../photos/guro/t/31.jpg\" alt=\"구로 신도림점 매장 사진 31\" loading=\"lazy\"><span class=\"gn\">31</span></button><button class=\"gitem grest\" type=\"button\" data-gal=\"guro\" data-idx=\"31\" aria-label=\"사진 32 크게 보기\"><img src=\"../photos/guro/t/32.jpg\" alt=\"구로 신도림점 매장 사진 32\" loading=\"lazy\"><span class=\"gn\">32</span></button><button class=\"gitem grest\" type=\"button\" data-gal=\"guro\" data-idx=\"32\" aria-label=\"사진 33 크게 보기\"><img src=\"../photos/guro/t/33.jpg\" alt=\"구로 신도림점 매장 사진 33\" loading=\"lazy\"><span class=\"gn\">33</span></button><button class=\"gitem grest\" type=\"button\" data-gal=\"guro\" data-idx=\"33\" aria-label=\"사진 34 크게 보기\"><img src=\"../photos/guro/t/34.jpg\" alt=\"구로 신도림점 매장 사진 34\" loading=\"lazy\"><span class=\"gn\">34</span></button></div><button class=\"gal-more\" type=\"button\" data-galmore=\"1\" data-total=\"34\">사진 34장 모두 보기 ▾</button></div><div class=\"bp\"><div class=\"bp-h\"><span class=\"bp-t\">📐 도면</span><span class=\"bp-sub\">탭하면 크게 볼 수 있어요</span></div><button class=\"bp-item\" type=\"button\" data-lb=\"../floorplans/full/guro.png\" data-lb-title=\"구로 신도림점 도면\"><img src=\"../floorplans/thumbs/guro.jpg\" alt=\"구로 신도림점 도면\" loading=\"lazy\"><span class=\"bp-cap\">도면 보기</span></button></div>"}]};</script>
 <script>
 (function(){
 'use strict';
@@ -419,10 +467,10 @@ var BRANCHES = DATA.branches;
 var BY_ID = {}; BRANCHES.forEach(function(b){ BY_ID[b.id] = b; });
 var ALL_IDS = BRANCHES.map(function(b){ return b.id; });
 var ORDER = {}; ALL_IDS.forEach(function(id, i){ ORDER[id] = i; });
-var TOTAL_VACANT = DATA.totalVacant;
 var PHONE = '010-7990-6387';
 var PHONE_RAW = '01079906387';
 var TYPING_MS = 320;
+var ASSET = (typeof window !== 'undefined' && window.__SMC_ASSET_PREFIX__) ? window.__SMC_ASSET_PREFIX__ : '';
 
 BRANCHES.forEach(function(b){
   b.rooms = b.allRooms.filter(function(r){ return r.vacant; });
@@ -436,7 +484,7 @@ var chat = $('#chat');
 var inputForm = $('#inputForm');
 var input = $('#chatInput');
 var homeBtn = $('#homeBtn');
-var state = { branch: '' };
+var state = { branch: '', sel: null };
 var busy = false;
 var sleep = function(ms){ return new Promise(function(r){ setTimeout(r, ms); }); };
 
@@ -449,17 +497,24 @@ var ICON = {
 var GAL = {};
 BRANCHES.forEach(function(b){
   var arr = [];
-  for (var i = 1; i <= b.photoCount; i++) arr.push('../photos/' + b.slug + '/f/' + (i < 10 ? '0' + i : '' + i) + '.jpg');
+  for (var i = 1; i <= b.photoCount; i++) arr.push(ASSET + 'photos/' + b.slug + '/f/' + (i < 10 ? '0' + i : '' + i) + '.jpg');
   GAL[b.slug] = arr;
 });
 
 /* ─────────── groups ─────────── */
-var GROUPS = {};
-var GROUP_ORDER = [];
+var GROUPS = {
+  'sillim': { label: '신림역 2곳 (신림 1호점 · 신림 5호점)', intro: '신림역 지점 2곳입니다.', kws: ['신림', '관악'], kwsStrict: true, ids: ['신림 1호점', '신림 5호점'] },
+  'seoul': { label: '서울 3곳 (신림 1호점 · 구로 신도림점 · 신림 5호점)', intro: '서울 지역 3개 지점입니다.', kws: ['서울'], ids: ['신림 1호점', '구로 신도림점', '신림 5호점'] },
+  'gyeonggi': { label: '경기 (광명사거리 1호점)', intro: '경기 지역 1개 지점입니다.', kws: ['경기도', '경기'], ids: ['광명사거리 1호점'] }
+};
+var GROUP_ORDER = ['sillim', 'seoul', 'gyeonggi'];
 
 /* ─────────── branch aliases ─────────── */
 var ALIASES = {
-  '구로 신도림점': ['구로신도림점', '구로신도림', '신도림점', '신도림역', '신도림', '구로역', '구로']
+  '광명사거리 1호점': ['광명사거리1호점', '광명사거리역1호점', '광명사거리역', '광명사거리', '광명역', '광명'],
+  '신림 1호점': ['신림1호점', '신림역1호점', '신림일호점', '신림1', '신림역1', '신림일호'],
+  '구로 신도림점': ['구로신도림점', '구로신도림', '신도림점', '신도림역', '신도림', '구로역', '구로'],
+  '신림 5호점': ['신림5호점', '신림역5호점', '신림오호점', '신림5', '신림역5', '신림오호']
 };
 var ALIAS_PAIRS = [];
 BRANCHES.forEach(function(b){
@@ -468,23 +523,64 @@ BRANCHES.forEach(function(b){
 ALIAS_PAIRS.sort(function(x, y){ return y.alias.length - x.alias.length; });
 
 /* ─────────── sms ─────────── */
-function smsHref(branch, room){
+function smsRoomLabel(id){
+  var s = String(id || '').replace(/^ROOM\s+/i, '').trim();
+  if (/^\d+$/.test(s)) s = String(parseInt(s, 10));
+  return s + '번';
+}
+function smsRoomOrig(branch, id){
+  var b = BY_ID[branch] || null;
+  if (!b){
+    for (var i = 0; i < BRANCHES.length; i++){ if (BRANCHES[i].name === branch){ b = BRANCHES[i]; break; } }
+  }
+  if (!b || !b.allRooms) return null;
+  for (var j = 0; j < b.allRooms.length; j++){ if (b.allRooms[j].id === id) return b.allRooms[j].orig; }
+  return null;
+}
+function fmtVisitDate(v){
+  if (!v) return '';
+  var p = String(v).split('-');
+  if (p.length < 3) return v;
+  var y = parseInt(p[0], 10), mo = parseInt(p[1], 10), d = parseInt(p[2], 10);
+  var dt = new Date(y, mo - 1, d);
+  var wd = ['일','월','화','수','목','금','토'][dt.getDay()];
+  return mo + '월 ' + d + '일 (' + wd + ')';
+}
+function fmtVisitTime(v){
+  if (!v) return '';
+  var p = String(v).split(':');
+  if (p.length < 2) return v;
+  var h = parseInt(p[0], 10), mi = parseInt(p[1], 10);
+  var ap = h < 12 ? '오전' : '오후';
+  var hh = h % 12; if (hh === 0) hh = 12;
+  return ap + ' ' + hh + '시' + (mi ? ' ' + mi + '분' : '');
+}
+function smsHref(branch, room, dateVal, timeVal){
+  var list = Array.isArray(room) ? room : (room ? [room] : []);
+  var roomLine = '· 방 번호 : ';
+  if (list.length){
+    roomLine = '· 방 번호 :\n' + list.map(function(id){
+      var price = smsRoomOrig(branch, id);
+      return smsRoomLabel(id) + (price != null ? ' (월 ' + price + '만)' : '');
+    }).join('\n');
+  }
   var body = '안녕하세요, SMC음악연습실 방문 예약 문의드립니다.\n'
     + '· 지점명 : ' + (branch || '') + '\n'
-    + '· 방 번호 : ' + (room || '') + '\n'
-    + '· 방문 날짜 : \n'
-    + '· 시간 : ';
+    + roomLine + '\n'
+    + '· 방문 날짜 : ' + fmtVisitDate(dateVal) + '\n'
+    + '· 시간 : ' + fmtVisitTime(timeVal);
   var ios = /iPhone|iPad|iPod/i.test(navigator.userAgent || '');
   return 'sms:' + PHONE_RAW + (ios ? '&' : '?') + 'body=' + encodeURIComponent(body);
 }
 
 /* ─────────── buttons ─────────── */
 function branchBtnLabel(b){
-  return b.name + ' · 공실 ' + b.vacant + '실';
+  return b.name;
 }
 function chip(id){ return {label: branchBtnLabel(BY_ID[id]), act: 'branch', val: id, chip: true}; }
 function stdButtons(branchName){
   return [
+    {label: '다른 지점 보기', act: 'other'},
     {label: '방문 예약 안내', act: 'visit'},
     {label: '문자 보내기 (' + PHONE + ')', sms: {branch: branchName || ''}, solid: true}
   ];
@@ -526,6 +622,7 @@ function fixSmsLinks(root){
 function addBot(reply){
   var el = document.createElement('div');
   el.className = 'msg bot';
+  if (reply.branchName) el.setAttribute('data-branch-name', reply.branchName);
   var btns = (reply.buttons || []).slice();
   var html = reply.html || '';
   var smsIdx = -1;
@@ -537,7 +634,7 @@ function addBot(reply){
     html = html.replace(/(적어서 보내 주시면 안내해 드리겠습니다\.<\/div>)/, '$1' + inBtn);
     btns.splice(smsIdx, 1);
   }
-  el.innerHTML = '<div class="avatar" aria-hidden="true"><img src="../smc-mark.png" alt=""></div><div class="col">'
+  el.innerHTML = '<div class="avatar" aria-hidden="true"><img src="' + ASSET + 'smc-mark.png" alt=""></div><div class="col">'
     + '<div class="bubble bot-bubble">' + html + '</div>' + buttonsHtml(btns) + '</div>';
   chat.appendChild(el);
   fixSmsLinks(el);
@@ -552,7 +649,7 @@ function addBot(reply){
 function showTyping(){
   var el = document.createElement('div');
   el.className = 'msg bot typing-msg';
-  el.innerHTML = '<div class="avatar" aria-hidden="true"><img src="../smc-mark.png" alt=""></div><div class="col">'
+  el.innerHTML = '<div class="avatar" aria-hidden="true"><img src="' + ASSET + 'smc-mark.png" alt=""></div><div class="col">'
     + '<div class="bubble bot-bubble typing" role="status" aria-label="답변 작성 중"><span></span><span></span><span></span></div></div>';
   chat.appendChild(el);
   scrollBottom();
@@ -562,6 +659,7 @@ async function pushExchange(label, replyOrReplies){
   if (busy) return;
   busy = true;
   try {
+    resetPick();
     addUser(label);
     var list = Array.isArray(replyOrReplies) ? replyOrReplies : [replyOrReplies];
     for (var i = 0; i < list.length; i++){
@@ -580,18 +678,17 @@ function topicReply(title, bodyHtml, buttons){
   return { html: '<div class="b-title">' + title + '</div>' + bodyHtml, buttons: buttons || stdButtons() };
 }
 function welcome(){
-  var b = BRANCHES[0];
   return {
-    html: '<div class="b-greet">안녕하세요! SMC음악연습실 <b>' + esc(b.name) + '</b>입니다.<br>궁금한 점을 편하게 물어보세요 😊</div>',
-    buttons: [
-      {label: '공실 현황 보기', act: 'topic', val: 'vacancy'},
-      {label: '방문 예약 안내', act: 'visit'},
-      {label: '문자 보내기 (' + PHONE + ')', sms: {branch: b.name}, solid: true},
-      {label: '주차', act: 'topic', val: 'parking', chip: true},
-      {label: '보증금·환불', act: 'topic', val: 'deposit', chip: true},
-      {label: '할인·이벤트', act: 'topic', val: 'discount', chip: true},
-      {label: '이용 수칙', act: 'topic', val: 'rules', chip: true}
-    ]
+    html: '<div class="b-greet">안녕하세요! SMC음악연습실입니다.<br>확인하실 지점을 선택해 주세요 😊</div>',
+    buttons: BRANCHES.map(function(b){ return {label: branchBtnLabel(b), act: 'branch', val: b.id}; })
+      .concat([
+        {label: '전체 지점 공실현황 보기', act: 'topic', val: 'vacancy'},
+        {label: '방문 예약 / 기타 문의', act: 'visit'},
+        {label: '세탁기', act: 'topic', val: 'washer', chip: true},
+        {label: '주차', act: 'topic', val: 'parking', chip: true},
+        {label: '보증금·환불', act: 'topic', val: 'deposit', chip: true},
+        {label: '이용 수칙', act: 'topic', val: 'rules', chip: true}
+      ])
   };
 }
 function otherReply(){
@@ -607,7 +704,8 @@ function groupReply(gid){
 function branchReply(id){
   var b = BY_ID[id];
   state.branch = b.name;
-  return { html: b.html, buttons: stdButtons(b.name) };
+  var btns = stdButtons(b.name).filter(function(bt){ return !bt.sms; });
+  return { html: b.html, buttons: btns, branchName: b.name };
 }
 function visitReply(branch){
   var html = '<div class="b-head"><div class="b-title">📍 SMC음악연습실 방문 예약 안내</div></div>'
@@ -634,7 +732,7 @@ function scopeLine(bid, ids){
   return '';
 }
 function vacLine(b){
-  return '<div class="b-sec-row"><div class="b-sec">' + esc(b.name) + ' · 공실 ' + b.vacant + '실 / 총 ' + b.total + '실</div></div>'
+  return '<div class="b-sec">' + esc(b.name) + '</div>'
     + '<div class="b-names">' + (b.vacant ? b.rooms.map(function(r){ return esc(r.id); }).join(' · ') : '현재 공실 없음 (대기 문의 가능)') + '</div>';
 }
 
@@ -643,34 +741,18 @@ function vacancyReply(bid){
   var body = '';
   if (bid){
     var b0 = BY_ID[bid];
-    body = '<div class="b-greet">' + esc(b0.name) + ' 현재 공실은 <b>' + b0.vacant + '실</b> / 총 ' + b0.total + '실입니다.</div>';
+    body = '<div class="b-greet"><b>' + esc(b0.name) + '</b> 현재 공실 목록입니다.</div>';
     body += b0.vacant ? '<div class="b-names" style="margin-top:4px">' + b0.rooms.map(function(r){ return esc(r.id); }).join(' · ') + '</div>' : '';
   } else {
-    body = '<div class="b-greet">현재 총 <b>' + TOTAL_VACANT + '실</b> 예약 가능합니다.</div>';
+    body = '<div class="b-greet">현재 4개 지점 예약 가능한 공실입니다.</div>';
     list.forEach(function(id){ body += vacLine(BY_ID[id]); });
   }
-  var vc = TOTAL_VACANT;
   var btns = (bid ? [] : ALL_IDS.map(chip)).concat(stdButtons(bid || ''));
   return topicReply('✅ 공실 현황', body, btns);
 }
 
-function discountReply(bid){
-  var list = bid ? [bid] : ALL_IDS;
-  var body = '';
-  list.forEach(function(id){
-    var b = BY_ID[id];
-    body += '<div class="b-sec">' + esc(b.name) + '</div>'
-      + '<div class="disc-big' + (b.eventNote ? ' hot' : '') + '">🎉 장기계약 할인<br>· 6개월 계약 시 월 -' + b.discount.m6 + '만 원<br>· 1년 계약 시 월 -' + b.discount.m12 + '만 원</div>';
-    if (b.hasOpen) body += '<div class="b-names" style="margin-top:4px">방별 오픈특가는 각 지점 가격표에서 확인하실 수 있어요.</div>';
-    if (b.eventNote) body += '<div class="b-event">🔥 ' + esc(b.eventNote) + '</div>';
-  });
-  body += '<div class="b-info-line">※ 모든 할인은 기본금액(원래가)에서 적용됩니다.</div>';
-  var btns = (bid ? [] : list.map(chip)).concat(stdButtons(bid || ''));
-  return topicReply('💡 할인 · 오픈 이벤트 안내', body, btns);
-}
-
 function depositReply(bid){
-  var body = '<div class="b-greet">보증금은 <b>30만 원</b>입니다.</div>'
+  var body = '<div class="b-greet">보증금은 전 지점 <b>30만 원</b>입니다.</div>'
     + '<div class="disc-big" style="margin-top:6px">· 보증금 30만 원<br>· 개인 사정 및 단순 변심에 의한 환불 불가<br>· 입실 시 보증금 전환</div>'
     + '<div class="b-info-line">※ 자세한 계약 조건은 방문·문자로 확인해 주세요.</div>';
   return topicReply('💰 보증금 · 환불 안내', body, (bid ? [] : ALL_IDS.map(chip)).concat(stdButtons(bid || '')));
@@ -681,50 +763,65 @@ function exitReply(bid){
   return topicReply('🚪 퇴실 통보 안내', body, (bid ? [] : ALL_IDS.map(chip)).concat(stdButtons(bid || '')));
 }
 function hvacReply(bid){
-  var body = '<div class="b-greet"><b>에어컨 O · 바닥난방 O</b>입니다.</div>'
+  var body = '<div class="b-greet">전 지점 <b>에어컨 O · 바닥난방 O</b>입니다.</div>'
     + '<div class="disc-big" style="margin-top:6px">❄️ 에어컨 O &nbsp; 🔥 바닥난방 O</div>';
   return topicReply('❄️ 냉난방 · 바닥난방 안내', body, (bid ? [] : ALL_IDS.map(chip)).concat(stdButtons(bid || '')));
 }
 function parkingReply(bid){
-  var body = '<div class="b-greet"><b>주차 불가</b>입니다.<br>근처 공영주차장을 이용해 주세요.</div>';
-  if (bid) body = '<div class="b-greet"><b>' + esc(BY_ID[bid].name) + '</b>은 주차 불가입니다.<br>근처 공영주차장을 이용해 주세요.</div>';
+  var body = '<div class="b-greet">전 지점 <b>인근 공영주차장 이용</b> 가능합니다.</div>';
+  if (bid) body = '<div class="b-greet"><b>' + esc(BY_ID[bid].name) + '</b>은 <b>인근 공영주차장 이용</b> 가능합니다.</div>';
   return topicReply('🅿️ 주차 안내', body, (bid ? [] : ALL_IDS.map(chip)).concat(stdButtons(bid || '')));
 }
 function washerReply(bid){
-  return fallbackReply();
+  var yes = BRANCHES.filter(function(b){ return b.washer === 'O'; });
+  var no = BRANCHES.filter(function(b){ return b.washer !== 'O'; });
+  var body;
+  if (bid){
+    var b = BY_ID[bid];
+    if (b.washer === 'O'){
+      body = '<div class="b-greet"><b>' + esc(b.name) + '</b>은 <b>세탁기 · 건조기 O</b>입니다.</div>'
+        + '<div class="disc-big" style="margin-top:6px">🧺 세탁기 · 건조기 구비</div>';
+    } else {
+      body = '<div class="b-greet"><b>' + esc(b.name) + '</b>은 <b>세탁기 X</b>(없음)입니다.<br>세탁기 · 건조기는 <b>신림 5호점</b>만 있어요.</div>';
+    }
+  } else {
+    body = '<div class="b-greet">세탁기 · 건조기는 <b>신림 5호점만 O</b>입니다.</div>'
+      + '<div class="b-sec">세탁기 · 건조기 O</div><div class="disc-big">🧺 신림 5호점 (세탁기 · 건조기)</div>'
+      + '<div class="b-sec">세탁기 X</div><div class="b-names">' + names(no.map(function(b){ return b.name; })) + '</div>';
+  }
+  var btns = (bid ? [] : yes.map(function(b){ return chip(b.id); })).concat(stdButtons(bid || ''));
+  return topicReply('🧺 세탁기 · 건조기 안내', body, btns);
 }
 function microwaveReply(bid){
-  var body = '<div class="b-greet">전자레인지는 <b>O</b>입니다.</div>';
-  if (bid) body = '<div class="b-greet"><b>' + esc(BY_ID[bid].name) + '</b>은 전자레인지 <b>O</b>입니다.</div>';
+  var body = '<div class="b-greet">전자레인지는 <b>전 지점 O</b>입니다.</div>';
+  if (bid) body = '<div class="b-greet"><b>' + esc(BY_ID[bid].name) + '</b>은 전자레인지 <b>O</b>입니다. (전 지점 O)</div>';
   return topicReply('🍽️ 전자레인지 안내', body, (bid ? [] : ALL_IDS.map(chip)).concat(stdButtons(bid || '')));
 }
 function purifierReply(bid){
-  var body = '<div class="b-greet">냉온정수기는 <b>O</b>입니다.</div>';
-  if (bid) body = '<div class="b-greet"><b>' + esc(BY_ID[bid].name) + '</b>은 냉온정수기 <b>O</b>입니다.</div>';
+  var body = '<div class="b-greet">냉온정수기는 <b>전 지점 O</b>입니다.</div>';
+  if (bid) body = '<div class="b-greet"><b>' + esc(BY_ID[bid].name) + '</b>은 냉온정수기 <b>O</b>입니다. (전 지점 O)</div>';
   return topicReply('💧 냉온정수기 안내', body, (bid ? [] : ALL_IDS.map(chip)).concat(stdButtons(bid || '')));
 }
 function instrumentReply(bid){
-  var b = BY_ID[bid] || BRANCHES[0];
-  var body = '<div class="b-greet"><b>' + esc(b.name) + '</b>은 관악기 · 타악기(드럼) <b>불가(X)</b>입니다.</div>'
-    + '<div class="disc-big" style="margin-top:6px">🚫 관악기 · 타악기(드럼) 사용 불가<br>· 드럼 · 색소폰 · 트럼펫 등 관악기 · 타악기 불가<br>· 보컬 · 미디 · 피아노 · 작곡 전용으로 이용해 주세요</div>';
-  return topicReply('🎵 관악기 · 타악기 안내', body, stdButtons(b.id));
+  var body = '';
+  if (bid) body += '<div class="b-greet"><b>' + esc(BY_ID[bid].name) + '</b>은 관악기 · 타악기(드럼) <b>불가(X)</b>입니다.</div>';
+  else body += '<div class="b-greet">관악기 · 타악기(드럼)는 <b>전 지점 불가(X)</b>입니다.</div>';
+  body += '<div class="disc-big" style="margin-top:6px">🚫 관악기 · 타악기(드럼) 사용 불가<br>· 드럼 · 색소폰 · 트럼펫 등 관악기 · 타악기 불가<br>· 보컬 · 미디 · 피아노 · 작곡 전용으로 이용해 주세요</div>'
+    + '<div class="b-info-line">🎹 피아노: 광명사거리 1호점은 업라이트 피아노 O / 그랜드 피아노 X · 다른 지점의 피아노 사용은 방문·문자로 확인해 주세요.</div>';
+  return topicReply('🎵 관악기 · 타악기 안내', body, (bid ? [] : ALL_IDS.map(chip)).concat(stdButtons(bid || '')));
 }
 function pianoReply(bid){
-  var b = BY_ID[bid] || BRANCHES[0];
-  var body = '<div class="b-greet">피아노 사용 가능 여부는 방문·문자로 확인해 주세요.</div>'
-    + '<div class="b-info-line">· 관악기 · 타악기(드럼)는 이용 불가(X)입니다.</div>';
-  return topicReply('🎹 피아노 안내', body, stdButtons(b.id));
+  var body = '<div class="b-greet">피아노 사용은 지점마다 달라요.</div>'
+    + '<div class="disc-big" style="margin-top:6px">🎹 광명사거리 1호점 — 업라이트 피아노 O · 그랜드 피아노 X</div>'
+    + '<div class="b-info-line">· 관악기 · 타악기(드럼)는 전 지점 불가(X)입니다.<br>· 다른 지점의 피아노 사용은 방문·문자로 확인해 주세요.</div>';
+  return topicReply('🎹 피아노 안내', body, [chip('광명사거리 1호점')].concat(stdButtons(bid || '')));
 }
 function coffeeReply(bid){
-  var b = BY_ID[bid] || BRANCHES[0];
-  var body;
-  if (b.coffee){
-    body = '<div class="b-greet"><b>' + esc(b.name) + '</b>에는 무료 커피 · 카누 · 티백이 구비되어 있어요.</div>'
-      + '<div class="disc-big" style="margin-top:6px">☕ 커피 · 카누 · 티백 구비</div>';
-  } else {
-    body = '<div class="b-greet"><b>' + esc(b.name) + '</b>에는 무료 커피 · 카누 · 티백이 구비되어 있지 않아요.</div>';
-  }
-  return topicReply('☕ 커피 · 카누 · 티백 안내', body, stdButtons(b.id));
+  var body = '';
+  if (bid && bid !== '구로 신도림점') body = '<div class="b-greet"><b>' + esc(BY_ID[bid].name) + '</b>에는 커피·카누·티백이 구비되어 있지 않아요.<br>무료 커피 · 카누 · 티백은 <b>구로 신도림점</b>에 구비되어 있습니다.</div>';
+  else body = '<div class="b-greet">무료 커피 · 카누 · 티백은 <b>구로 신도림점</b>에 구비되어 있어요.</div>'
+    + '<div class="disc-big" style="margin-top:6px">☕ 커피 · 카누 · 티백 구비</div>';
+  return topicReply('☕ 커피 · 카누 · 티백 안내', body, [chip('구로 신도림점')].concat(stdButtons(bid || '')));
 }
 function wifiReply(bid){
   var body = '<div class="b-greet">와이파이와 인터넷은 이렇게 이용하세요.</div>'
@@ -753,16 +850,19 @@ function addrReply(bid){
   return topicReply('📍 지점별 주소', body, (bid ? [] : list.map(chip)).concat(stdButtons(bid || '')));
 }
 function photoReply(bid){
-  var b = BY_ID[bid] || BRANCHES[0];
-  var body = '<div class="b-greet"><b>' + esc(b.name) + '</b> 매장 사진 ' + b.photoCount + '장과 도면이 준비되어 있어요.<br>지점 안내를 위로 올려서 사진을 탭하면 크게 보실 수 있습니다.</div>';
-  return topicReply('📷 매장 사진 · 도면', body, stdButtons(b.id));
+  var body = '<div class="b-greet">📷 매장 사진과 도면은 각 지점 안내 카드에서 보실 수 있어요.<br>사진을 탭하면 크게 보시고 좌우로 넘겨 보실 수 있습니다.</div>';
+  if (bid){
+    var b = BY_ID[bid];
+    body = '<div class="b-greet"><b>' + esc(b.name) + '</b> 매장 사진 ' + b.photoCount + '장과 도면이 준비되어 있어요.<br>지점 안내를 열면 사진을 탭해서 크게 보실 수 있습니다.</div>';
+    return topicReply('📷 매장 사진 · 도면', body, [chip(bid)].concat(stdButtons(b.name)));
+  }
+  return topicReply('📷 매장 사진 · 도면', body, ALL_IDS.map(chip).concat(stdButtons()));
 }
 function musicReply(bid){
-  var b = BY_ID[bid] || BRANCHES[0];
   var body = '<div class="b-greet">보컬 · 미디 · 피아노 · 작곡 전용으로 이용하실 수 있어요.</div>'
     + '<div class="disc-big" style="margin-top:6px">🎵 보컬 O · 미디 O · 피아노 O · 작곡 O</div>'
-    + '<div class="b-info-line">※ 관악기 · 타악기(드럼)는 이용 불가(X)입니다.</div>';
-  return topicReply('🎵 악기 · 작업 안내', body, stdButtons(b.id));
+    + '<div class="b-info-line">※ 관악기 · 타악기(드럼)는 전 지점 불가(X)입니다.<br>※ 광명사거리 1호점은 업라이트 피아노 O / 그랜드 피아노 X입니다.</div>';
+  return topicReply('🎵 악기 · 작업 안내', body, (bid ? [] : ALL_IDS.map(chip)).concat(stdButtons(bid || '')));
 }
 function priceSummaryReply(bid){
   var all = allRooms(bid ? [bid] : ALL_IDS);
@@ -772,19 +872,14 @@ function priceSummaryReply(bid){
   var minO = Math.min.apply(null, origs), maxO = Math.max.apply(null, origs);
   var minF = Math.min.apply(null, froms);
   var cheap = all.filter(function(x){ return x.r.from === minF; });
-  var body = '<div class="b-greet">현재 예약 가능한 방의 기본금액은 <b>월 ' + minO + '만 원 ~ ' + maxO + '만 원</b>이에요.<br>할인 적용 최저가 기준으로는 <b>월 ' + minF + '만 원부터</b>입니다.</div>'
-    + '<div class="b-sec">가장 저렴한 방 (최저가 기준)</div><div class="b-names">' + cheap.map(function(x){ return x.b.name + ' ' + x.r.id + ' (월 ' + x.r.from + '만 원부터)'; }).join(' · ') + '</div>'
-    + '<div class="b-sec">장기계약 할인</div><div class="b-names">6개월 계약 시 월 -2만 ~ -4만 원 · 1년 계약 시 월 -3만 ~ -6만 원 (지점별 상이)</div>'
+  var body = '<div class="b-greet">현재 예약 가능한 방의 원래 금액은 <b>월 ' + minO + '만 원 ~ ' + maxO + '만 원</b>이에요.<br>가장 낮은 금액은 <b>월 ' + minF + '만 원부터</b>입니다.</div>'
+    + '<div class="b-sec">가장 저렴한 방 (1년 기준)</div><div class="b-names">' + cheap.map(function(x){ return x.b.name + ' ' + x.r.id + ' (월 ' + x.r.from + '만 원부터)'; }).join(' · ') + '</div>'
     + '<div class="b-info-line">※ “40만원대”, “2평 이상”, “창문 있는 방”, “제일 싼 방”처럼 입력하시면 조건에 맞는 방을 추려 드려요.</div>';
   return topicReply('💵 월 대여 금액 안내', body, (bid ? [] : ALL_IDS.map(chip)).concat(stdButtons(bid || '')));
 }
-function faqReply(bid){
-  var body = '<div class="b-greet">자주 묻는 질문은 지점 안내 카드의 <b>❓ 자주 묻는 질문</b>에서 펼쳐 보실 수 있어요.<br>주차, 방문 상담을 안내하고 있습니다.</div>';
-  return topicReply('❓ 궁금한 점 안내', body, (bid ? [] : ALL_IDS.map(chip)).concat(stdButtons(bid || '')));
-}
 function fallbackReply(){
   return {
-    html: '<div class="b-greet">정확한 안내를 위해 아래 버튼을 선택하시거나<br><b>' + PHONE + '</b>로 문의해 주세요!</div>',
+    html: '<div class="b-greet">정확한 안내를 위해 아래 지역 버튼을 선택하시거나<br><b>' + PHONE + '</b>로 문의해 주세요!</div>',
     buttons: welcome().buttons
   };
 }
@@ -828,7 +923,7 @@ function extractQuery(text){
   var f = q.flags;
   var cv = c.replace(/비밀번호/g, '');
   f.greet = /(안녕|하이|헬로|반가|하잉|hello|안뇽)/.test(c);
-  f.washer = false;
+  f.washer = /(세탁기|세탁|건조기|빨래|워시)/.test(c);
   f.microwave = /(전자레인지|전자렌지|전자렌즈|렌지)/.test(c);
   f.purifier = /(정수기|냉온정수)/.test(c);
   f.instrument = /(관악기|타악기|드럼|색소폰|트럼펫|트럼본|플루트|클라리넷|오보에|호른|튜바|취주|악기)/.test(c);
@@ -842,7 +937,6 @@ function extractQuery(text){
   f.router = /(공유기|와이파이|wifi|wi-fi|인터넷|랜선|유선|스위칭|허브|네트워크)/.test(c);
   f.biz = /(사업자등록|사업자|주소지|전입신고|법인등록)/.test(c);
   f.visit = /(방문|예약|문의|문자|전화|상담|연락|카톡|신청|견학|보러|구경|번호)/.test(cv);
-  f.discount = /(할인|장기|6개월|육개월|1년|일년|반년|장기계약|이벤트|오픈특가|특가)/.test(c);
   f.vacancy = /(공실|빈방|빈자리|비어|현황|방있|빈곳|자리있|예약가능|마감)/.test(c);
   f.addr = /(주소|위치|어디|몇층|지번|도로명)/.test(c);
   f.priceWord = /(가격|월세|비용|얼마|금액|대여료|렌트|월대여|가격표)/.test(c);
@@ -929,10 +1023,9 @@ function condRow(tags){
 }
 
 function roomChips(r){
-  var h = '<span class="pc"><i>원래</i>' + r.orig + '만</span>'
+  var h = '<span class="pc"><i>원래 금액</i>' + r.orig + '만</span>'
     + '<span class="pc"><i>6개월</i>' + r.p6 + '만</span>'
     + '<span class="pc"><i>1년</i>' + r.p12 + '만</span>';
-  if (r.popen) h += '<span class="pc hot"><i>오픈특가</i>' + r.popen + '만</span>';
   return '<div class="rm-chips">' + h + '</div>';
 }
 
@@ -958,21 +1051,20 @@ function groupRoomsHtml(items){
 
 function extrasHtml(q, ids){
   var bs = ids.map(function(id){ return BY_ID[id]; });
-  var b0 = bs[0];
   var f = q.flags;
   var rows = [];
-  if (f.microwave) rows.push(['🍽️ 전자레인지', 'O']);
-  if (f.purifier) rows.push(['💧 냉온정수기', 'O']);
-  if (f.coffee) rows.push(['☕ 커피·카누·티백', b0.coffee ? '구비' : '미구비']);
-  if (f.instrument || q.music) rows.push(['🎵 악기', '관악기·타악기(드럼) 이용 불가(X)']);
-  if (f.piano) rows.push(['🎹 피아노', '방문·문자로 확인']);
+  if (f.washer) rows.push(['🧺 세탁기', bs.map(function(b){ return '<b>' + esc(b.name) + '</b> ' + (b.washer === 'O' ? '세탁기·건조기 O' : '세탁기 X'); }).join(' · ') + ' — 세탁기·건조기는 신림 5호점만 O']);
+  if (f.microwave) rows.push(['🍽️ 전자레인지', '전 지점 O']);
+  if (f.purifier) rows.push(['💧 냉온정수기', '전 지점 O']);
+  if (f.coffee) rows.push(['☕ 커피·카누·티백', '구로 신도림점에 구비']);
+  if (f.instrument || q.music) rows.push(['🎵 악기', '관악기·타악기(드럼) 전 지점 불가(X) · 광명사거리 1호점 업라이트 피아노 O / 그랜드 X']);
+  if (f.piano) rows.push(['🎹 피아노', '광명사거리 1호점 업라이트 O / 그랜드 X · 그 외 지점은 방문·문자 확인']);
   if (f.deposit) rows.push(['💰 보증금·환불', '보증금 30만 원 · 단순 변심 환불 불가 · 입실 시 보증금 전환']);
   if (f.exit) rows.push(['🚪 퇴실 통보', '퇴실 1개월 전 통보 · 기한 경과 시 1개월 자동 연장']);
-  if (f.parking) rows.push(['🅿️ 주차', '주차 불가 (근처 공영주차장 이용)']);
-  if (f.hvac) rows.push(['❄️ 냉난방·바닥난방', '에어컨 O · 바닥난방 O']);
+  if (f.parking) rows.push(['🅿️ 주차', '전 지점 인근 공영주차장 이용']);
+  if (f.hvac) rows.push(['❄️ 냉난방·바닥난방', '전 지점 에어컨 O · 바닥난방 O']);
   if (f.rules) rows.push(['📋 이용 수칙', '개인 실내화 · 남/여 화장실 구분 · 강한 향기 자제 · 개인 공유기 불가(스위칭허브 사용) · 사업자등록/주소지 등록 불가']);
   if (f.router) rows.push(['📶 와이파이·인터넷', '와이파이 비밀번호는 입실 시 별도 안내 · 개인 공유기 불가 · 유선 포트 여러 개 필요 시 스위칭허브 사용']);
-  if (f.discount) rows.push(['💡 할인', bs.map(function(b){ return '<b>' + esc(b.name) + '</b> 6개월 -' + b.discount.m6 + '만 / 1년 -' + b.discount.m12 + '만' + (b.eventNote ? ' · ' + esc(b.eventNote) : ''); }).join(' / ')]);
   if (f.visit) rows.push(['📞 방문 예약', PHONE + '로 지점명 / 방 번호 / 방문 날짜 / 시간을 적어 문자 보내 주시면 안내해 드려요']);
   return rows.map(function(kv){
     return '<div class="xline"><span class="xk">' + kv[0] + '</span><span class="xv">' + kv[1] + '</span></div>';
@@ -983,7 +1075,7 @@ function emptyTargetReply(ids){
   var namesStr = ids.map(function(id){ return BY_ID[id].name; }).join(' · ');
   return {
     html: '<div class="b-greet">선택하신 지점(' + esc(namesStr) + ')에는 현재 공실이 없습니다.<br>(전 실 마감 · 대기 문의 가능)</div>',
-    buttons: stdButtons(BY_ID[ids[0]].name)
+    buttons: ids.map(chip).concat(stdButtons())
   };
 }
 
@@ -992,13 +1084,13 @@ function filterReply(q, targetIds){
   var items = allRooms(ids);
   var preds = buildPreds(q);
   var extra = extrasHtml(q, ids);
-  var targetChip = ids.map(function(id){ return BY_ID[id].name; }).join(' · ');
+  var targetChip = (ids.length === ALL_IDS.length) ? '전체 ' + BRANCHES.length + '개 지점' : ids.map(function(id){ return BY_ID[id].name; }).join(' · ');
 
   if (q.cheapest && preds.length === 0){
     var sorted = items.slice().sort(function(x, y){ return (x.r.from - y.r.from) || (x.r.orig - y.r.orig) || (ORDER[x.b.id] - ORDER[y.b.id]); });
     var top = sorted.slice(0, 10);
     if (!top.length) return emptyTargetReply(ids);
-    var bodyC = '<div class="b-greet">💸 가장 저렴한 공실 ' + top.length + '곳이에요! (할인 적용 최저가 기준)</div>'
+    var bodyC = '<div class="b-greet">💸 가장 저렴한 공실 ' + top.length + '곳이에요! (최저가 기준)</div>'
       + condRow([targetChip, '가격 낮은 순']) + groupRoomsHtml(top) + extra;
     return { html: bodyC, buttons: stdButtons() };
   }
@@ -1061,7 +1153,7 @@ function targetsReply(q, ids){
 
 function topicFlagKeys(q){
   var f = q.flags;
-  var keys = ['washer', 'microwave', 'purifier', 'instrument', 'piano', 'coffee', 'deposit', 'exit', 'parking', 'hvac', 'rules', 'biz', 'router', 'visit', 'discount', 'vacancy', 'addr', 'priceWord', 'photo'];
+  var keys = ['washer', 'microwave', 'purifier', 'instrument', 'piano', 'coffee', 'deposit', 'exit', 'parking', 'hvac', 'rules', 'biz', 'router', 'visit', 'vacancy', 'addr', 'priceWord', 'photo'];
   return keys.filter(function(k){ return !!f[k]; });
 }
 
@@ -1082,7 +1174,6 @@ function topicOnlyReplies(q, bid){
   if (f.biz && !f.rules) list.push(bizReply(bid));
   if (f.router) list.push(wifiReply(bid));
   if (f.visit) list.push(visitReply(bid || ''));
-  if (f.discount) list.push(discountReply(bid));
   if (f.vacancy) list.push(vacancyReply(bid));
   if (f.addr) list.push(addrReply(bid));
   if (f.photo) list.push(photoReply(bid));
@@ -1092,24 +1183,23 @@ function topicOnlyReplies(q, bid){
   return list.slice(0, 3);
 }
 
-function topicChipReply(val, bid){
+function topicChipReply(val){
   switch (val){
-    case 'washer': return washerReply(bid || null);
-    case 'microwave': return microwaveReply(bid || null);
-    case 'purifier': return purifierReply(bid || null);
-    case 'instrument': return instrumentReply(bid || null);
-    case 'piano': return pianoReply(bid || null);
-    case 'coffee': return coffeeReply(bid || null);
-    case 'deposit': return depositReply(bid || null);
-    case 'exit': return exitReply(bid || null);
-    case 'parking': return parkingReply(bid || null);
-    case 'hvac': return hvacReply(bid || null);
-    case 'rules': return rulesReply(bid || null);
-    case 'router': return wifiReply(bid || null);
-    case 'visit': return visitReply(bid || '');
-    case 'discount': return discountReply(bid || null);
-    case 'vacancy': return vacancyReply(bid || null);
-    case 'photo': return photoReply(bid || null);
+    case 'washer': return washerReply(null);
+    case 'microwave': return microwaveReply(null);
+    case 'purifier': return purifierReply(null);
+    case 'instrument': return instrumentReply(null);
+    case 'piano': return pianoReply(null);
+    case 'coffee': return coffeeReply(null);
+    case 'deposit': return depositReply(null);
+    case 'exit': return exitReply(null);
+    case 'parking': return parkingReply(null);
+    case 'hvac': return hvacReply(null);
+    case 'rules': return rulesReply(null);
+    case 'router': return wifiReply(null);
+    case 'visit': return visitReply('');
+    case 'vacancy': return vacancyReply(null);
+    case 'photo': return photoReply(null);
     default: return fallbackReply();
   }
 }
@@ -1121,7 +1211,7 @@ function lockReplyButtons(res){
   var list = Array.isArray(res) ? res : [res];
   list.forEach(function(r){
     if (r && r.buttons) r.buttons = r.buttons.filter(function(bt){
-      return !!bt.sms || bt.act === 'visit';
+      return !!bt.sms || (bt.act === 'branch' && bt.val === lbId);
     });
   });
   return Array.isArray(res) ? list : list[0];
@@ -1166,6 +1256,8 @@ function routeText(raw){
   // 조건 필터 (지점 조건 + 방 조건)
   if (hasFilter){
     if (targetIds == null){
+      if (f.washer) targetIds = ['신림 5호점'];
+      else if (f.coffee) targetIds = ['구로 신도림점'];
     }
     return filterReply(q, targetIds);
   }
@@ -1297,6 +1389,59 @@ document.addEventListener('keydown', function(e){
   else if (e.key === 'ArrowRight') lbStep(1);
 });
 
+/* ─────────── room pick + bottom booking bar ─────────── */
+var bookBar = document.getElementById('bookBar');
+var bbChips = document.getElementById('bbChips');
+var bbSms = document.getElementById('bbSms');
+var bbDate = document.getElementById('bbDate');
+var bbTime = document.getElementById('bbTime');
+
+function selectedRoomsIn(msg){
+  return Array.prototype.map.call(msg.querySelectorAll('.room-pick[aria-pressed="true"]'), function(el){
+    return el.getAttribute('data-pick-room');
+  });
+}
+function resetPick(){
+  state.sel = null;
+  var on = chat.querySelectorAll('.room-pick[aria-pressed="true"]');
+  for (var i = 0; i < on.length; i++) on[i].setAttribute('aria-pressed', 'false');
+  if (bookBar) bookBar.hidden = true;
+}
+function updateBookBar(){
+  if (!state.sel || !state.sel.rooms.length){
+    if (bookBar) bookBar.hidden = true;
+    return;
+  }
+  var sel = state.sel;
+  bbChips.innerHTML = sel.rooms.map(function(id){
+    return '<button class="bb-chip" type="button" data-unpick="' + esc(id) + '" aria-label="' + esc(id) + ' 선택 해제"><b>' + esc(id) + '</b><span aria-hidden="true">×</span></button>';
+  }).join('');
+  var d = bbDate ? bbDate.value : '';
+  var t = bbTime ? bbTime.value : '';
+  bbSms.setAttribute('href', smsHref(sel.branch, sel.rooms, d, t));
+  bbSms.setAttribute('aria-label', sel.branch + ' ' + sel.rooms.join(', ') + ' 방문 예약 문자 보내기');
+  bookBar.hidden = false;
+}
+if (bbDate) bbDate.addEventListener('change', updateBookBar);
+if (bbTime) bbTime.addEventListener('change', updateBookBar);
+if (bookBar) bookBar.addEventListener('click', function(e){
+  var un = e.target && e.target.closest ? e.target.closest('[data-unpick]') : null;
+  if (!un || !state.sel) return;
+  e.preventDefault();
+  var id = un.getAttribute('data-unpick');
+  var msg = state.sel.msg;
+  if (msg){
+    var btns = msg.querySelectorAll('.room-pick');
+    for (var i = 0; i < btns.length; i++){
+      if (btns[i].getAttribute('data-pick-room') === id) btns[i].setAttribute('aria-pressed', 'false');
+    }
+    state.sel.rooms = selectedRoomsIn(msg);
+  } else {
+    state.sel.rooms = state.sel.rooms.filter(function(x){ return x !== id; });
+  }
+  updateBookBar();
+});
+
 /* ─────────── chat events ─────────── */
 chat.addEventListener('click', function(e){
   var t = e.target;
@@ -1327,6 +1472,26 @@ chat.addEventListener('click', function(e){
     gm.innerHTML = open ? '사진 접기 ▴' : ('사진 ' + gm.getAttribute('data-total') + '장 모두 보기 ▾');
     return;
   }
+  // 공실 방 선택 (하단 방문 예약 바)
+  var pick = t.closest('.room-pick');
+  if (pick){
+    var pmsg = pick.closest('.msg');
+    if (!pmsg) return;
+    var pbranch = pmsg.getAttribute('data-branch-name') || state.branch || '';
+    if (!state.sel || state.sel.branch !== pbranch){
+      var prev = chat.querySelectorAll('.room-pick[aria-pressed="true"]');
+      for (var pi = 0; pi < prev.length; pi++){
+        if (!pmsg.contains(prev[pi])) prev[pi].setAttribute('aria-pressed', 'false');
+      }
+      state.sel = { branch: pbranch, rooms: [], msg: pmsg };
+    }
+    state.sel.msg = pmsg;
+    pick.setAttribute('aria-pressed', pick.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+    state.sel.rooms = selectedRoomsIn(pmsg);
+    updateBookBar();
+    return;
+  }
+
   // 버튼
   var a = t.closest('[data-act]');
   if (!a) return;
@@ -1337,14 +1502,14 @@ chat.addEventListener('click', function(e){
   var label = lblEl ? lblEl.textContent : a.textContent.trim();
   var reply;
   switch (act){
-    case 'other': reply = branchReply(state.lockedBranch); break;
+    case 'other': reply = otherReply(); break;
     case 'visit': reply = visitReply(state.branch || ''); break;
     case 'branch':
       if (val && BY_ID[val]) reply = branchReply(val);
       else reply = fallbackReply();
       break;
     case 'group': reply = groupReply(val); break;
-    case 'topic': reply = topicChipReply(val, state.lockedBranch); break;
+    case 'topic': reply = topicChipReply(val); break;
     default: reply = fallbackReply();
   }
   pushExchange(label, reply);
@@ -1353,6 +1518,7 @@ chat.addEventListener('click', function(e){
 if (homeBtn) homeBtn.addEventListener('click', function(){
   if (busy) return;
   state.branch = '';
+  resetPick();
   chat.innerHTML = '';
   addBot(welcome());
   chat.scrollTop = 0;
@@ -1395,15 +1561,36 @@ function findBranchFromQuery(){
   } catch (err){}
   return null;
 }
-var startBranch = BRANCHES[0];
-state.branch = startBranch.id;
-state.lockedBranch = startBranch.id;
-var r0 = branchReply(startBranch.id);
-r0.buttons = stdButtons(startBranch.id);
-addBot(r0);
-chat.scrollTop = 0;
+if (window.__SMC_SINGLE__){
+  var sb = BRANCHES[0];
+  state.branch = sb.id;
+  state.lockedBranch = sb.id;
+  var sr = branchReply(sb.id);
+  sr.buttons = (sr.buttons || []).filter(function(bt){ return bt.act === 'visit'; });
+  addBot(sr);
+  chat.scrollTop = 0;
+} else {
+  var startBranch = findBranchFromQuery();
+  if (startBranch){
+    state.branch = startBranch.id;
+    state.lockedBranch = startBranch.id;
+    var styleLock = document.createElement('style');
+    styleLock.textContent = '#homeBtn, .qrs button[data-act="other"], .qrs button[data-act="visit"] { display:none !important; }';
+    document.head.appendChild(styleLock);
+    var subEl = document.querySelector('.hd-status');
+    if (subEl) subEl.innerHTML = '<span class="dot" aria-hidden="true"></span>' + esc(startBranch.name) + ' 공실 안내';
+    var inpEl = document.getElementById('chatInput');
+    if (inpEl) inpEl.placeholder = startBranch.name + ' 궁금한 점을 편하게 물어보세요';
+    var r = branchReply(startBranch.id);
+    r.buttons = (r.buttons || []).filter(function(bt){ return !!bt.sms; });
+    addBot(r);
+    chat.scrollTop = 0;
+  } else {
+    addBot(welcome());
+  }
+}
 document.documentElement.setAttribute('data-ready', '1');
-window.SMC_DEBUG = { routeText: routeText, extractQuery: extractQuery };
+window.SMC_DEBUG = { routeText: routeText, extractQuery: extractQuery, smsHref: smsHref };
 })();
 
 </script>
