@@ -169,7 +169,7 @@ button{font-family:inherit}
 .b-sms-in:active{transform:scale(.985);opacity:.9}
 .b-sms-in > span{line-height:1.4;word-break:keep-all;min-width:0}
 .b-sms-phone{display:inline-block;white-space:nowrap;font-size:12px;font-weight:600;opacity:.92}
-@media (max-width:340px){.b-cta-pick{font-size:10.5px}.b-sms-in{font-size:10.5px;gap:4px;padding:9px 8px;letter-spacing:-.3px}}
+@media (max-width:340px){.b-cta-pick{font-size:10.5px}}
 .b-info-line{font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.45}
 .b-other{font-size:12.5px;color:var(--ink-2)}
 .b-pick-hint{font-size:11px;font-weight:700;color:#334155;background:var(--sage-soft-2);border:1px dashed #C4D4BB;border-radius:8px;padding:3px 8px;margin:0 0 4px;line-height:1.35;word-break:keep-all}
@@ -558,7 +558,7 @@ function stdButtons(branchName){
   return [
     {label: '다른 지점 보기', act: 'other'},
     {label: '방문 예약 안내', act: 'visit'},
-    {label: '문자 보내기 (010-7990-6387 / rooms 010-4917-9202)', sms: {branch: branchName || ''}, solid: true}
+    {label: '문자 보내기 (010-4917-9202)', sms: {branch: branchName || ''}, solid: true}
   ];
 }
 function branchButtons(branchName){
@@ -1569,7 +1569,7 @@ function updateMsgSms(msg){
   var lbl = a.querySelector('span');
   if (lbl) lbl.innerHTML = rooms.length
     ? ('선택한 ' + rooms.length + '개 방 문자 보내기')
-    : ('문자 보내기 (010-7990-6387 / rooms 010-4917-9202)');
+    : ('문자 보내기 (' + PHONE + ')');
 }
 /* 방 안의 기간 칩(원래 금액 / 6개월 / 1년) 단일 선택 상태 지정 (빈 term이면 전부 해제) */
 function setRoomTerm(pick, term){
