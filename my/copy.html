@@ -305,7 +305,7 @@ function makePriceMsg(name, toks){
       lines.push('· 6개월: 월 ' + r[3] + '만 원 / 1년: 월 ' + r[4] + '만 원');
       if (r[5]) lines.push('· ⏳ ' + r[5]);
     } else {
-      lines.push('· 현재 공실 아님 (참고)');
+      lines.push('· 현재 계약완료');
       lines.push('· 기준 기본 금액: 월 ' + r[2] + '만 원');
     }
     lines.push('');
@@ -401,7 +401,7 @@ function syncCard(card){
     } else {
       var segs = [];
       if (rr.vac.length) segs.push(fl + ' 공실');
-      if (rr.occ.length) segs.push(ol + ' 현재 공실 아님 (참고 가격)');
+      if (rr.occ.length) segs.push(ol + ' 현재 계약완료 (참고 가격)');
       if (rr.missing.length) segs.push(ml + ' 공실 목록에 없음');
       stat.className = rr.vac.length ? 'rstat' : 'rstat warn';
       stat.textContent = (rr.vac.length ? '✓ ' : '⚠ ') + segs.join(' · ');

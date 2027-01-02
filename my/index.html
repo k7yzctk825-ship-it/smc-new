@@ -461,7 +461,7 @@ button{font-family:inherit}
 /* 방 필터(?r=) 안내 */
 .room-none{margin:4px 0 2px;padding:9px 11px;border-radius:10px;background:#FDF3EE;border:1.2px solid #EFC7B6;font-size:12.5px;font-weight:800;color:#8A3B2A;text-align:center;line-height:1.45;word-break:keep-all}
 .room-note{font-size:11px;font-weight:700;color:#8A5A12;margin:4px 0 2px;line-height:1.4;word-break:keep-all}
-/* 입실 중인 방 참고 카드(현재 공실 아님 · 기준 기본 금액만) */
+/* 입실 중인 방 참고 카드(현재 계약완료 · 기준 기본 금액만) */
 .room-ref{margin:0 0 4px;padding:6px 8px 7px;border:1.5px dashed #CFC8BA;border-radius:10px;background:#F4F1EA}
 .room-ref .room-top{display:flex;align-items:center;flex-wrap:wrap;gap:3px 5px;line-height:1.25}
 .room-ref .room-id{flex:none;font-size:12.5px;font-weight:800;color:#5E6259;white-space:nowrap}
@@ -709,10 +709,10 @@ function roomAllowed(b, r){
 }
 /* ?r= 로 들어온 방만 남기고 나머지 방 카드·안내를 정리
    - 공실 방: 기존 선택 카드 그대로
-   - 입실 중인 방(my 데이터에만 있음): '현재 공실 아님' 참고 카드 + 기준 기본 금액만 */
+   - 입실 중인 방(my 데이터에만 있음): '현재 계약완료' 참고 카드 + 기준 기본 금액만 */
 function refRoomHtml(r){
   return '<div class="room-ref" data-ref-room="' + esc(r.id) + '">'
-    + '<div class="room-top"><span class="room-id">' + esc(r.id) + '</span><span class="room-ref-badge">현재 공실 아님</span><span class="room-spec">' + esc(r.specShort || r.spec || '') + '</span></div>'
+    + '<div class="room-top"><span class="room-id">' + esc(r.id) + '</span><span class="room-ref-badge">현재 계약완료</span><span class="room-spec">' + esc(r.specShort || r.spec || '') + '</span></div>'
     + '<div class="room-ref-price">기준 기본 금액<b>' + esc(String(r.orig)) + '만 원</b><span>(참고)</span></div>'
     + '</div>';
 }
