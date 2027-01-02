@@ -298,7 +298,7 @@ function makePriceMsg(name, toks){
   var rr = resolveRoom(name, toks);
   if (!rr.found.length) return null;
   var rd = rr.rd;
-  var lines = [name + ' ' + rr.foundLabels.join('·') + ' 방 안내드립니다!', ''];
+  var lines = ['SMC ' + name + ' ' + rr.foundLabels.join('·') + ' 방 안내드립니다!', ''];
   rr.found.forEach(function(r){
     lines.push('▪ ' + roomLabelOf(r[0]) + ' 방 (' + r[1] + ')');
     if (r[6]){
