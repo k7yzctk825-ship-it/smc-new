@@ -70,8 +70,8 @@ h1{margin:0;font-size:16px;font-weight:800}
 .droom-p{flex:none;font-size:11.5px;font-weight:800;color:#4A5F41;white-space:nowrap}
 .droom-spec{font-size:10px;color:#6E7368;line-height:1.3;word-break:keep-all}
 .droom-d{font-size:10px;font-weight:700;color:#8A5A12;line-height:1.3;word-break:keep-all}
-.rstat{font-size:11px;font-weight:700;color:var(--sage);margin:-1px 2px 0;line-height:1.35}
-.rstat.warn{color:#A2541B}
+.rstat{margin-top:6px;padding:6px 10px;border-radius:9px;font-size:12.5px;font-weight:800;line-height:1.35;text-align:left;background:#ECF4E7;border:1.2px solid #B7CFA8;color:#2B4A22}
+.rstat.warn{background:#FFF3E0;border:1.3px solid #EBC07E;color:#9A4A0E}
 .rstat[hidden]{display:none}
 .qbar{display:flex;gap:4px}
 .qbar[hidden]{display:none}
@@ -193,7 +193,8 @@ function makeMsg(name){
     + '편하게 방문해주세요♡\n\n'
     + '방문 예약은 링크에서\n'
     + '방·계약 기간 선택 후\n'
-    + '[문자 보내기] 버튼 눌러 주세요!';
+    + '[방문 예약 문자 보내기] 버튼을 누르면\n'
+    + '방문 날짜·시간을 바로 고를 수 있어요!';
 }
 /* ─────────── 방 번호 필터 (?r=10,11) + 가격 문자 ─────────── */
 function escAttr(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
@@ -292,7 +293,8 @@ function makeFilteredMsg(name, toks){
     + '편하게 방문해주세요♡\n\n'
     + '방문 예약은 링크에서\n'
     + '방·계약 기간 선택 후\n'
-    + '[문자 보내기] 버튼 눌러 주세요!';
+    + '[방문 예약 문자 보내기] 버튼을 누르면\n'
+    + '방문 날짜·시간을 바로 고를 수 있어요!';
   return msg;
 }
 function makePriceMsg(name, toks){
@@ -400,14 +402,12 @@ function syncCard(card){
       stat.textContent = '✓ ' + fl + ' 방만 보이는 링크·문자로 바뀜';
     } else if (!rr.found.length){
       stat.className = 'rstat warn';
-      stat.textContent = '⚠ ' + ml + ' 방은 현재 공실 목록에 없어요';
+      stat.textContent = '⚠ ' + ml + ' 방은 현재 사용 중';
     } else {
-      var segs = [];
-      if (rr.vac.length) segs.push(fl + ' 공실');
-      if (rr.occ.length) segs.push(ol + ' 현재 사용 중 (참고 가격)');
-      if (rr.missing.length) segs.push(ml + ' 공실 목록에 없음');
-      stat.className = rr.vac.length ? 'rstat' : 'rstat warn';
-      stat.textContent = (rr.vac.length ? '✓ ' : '⚠ ') + segs.join(' · ');
+      var othersLbl = [ol, ml].filter(function(x){ return !!x; }).join('·');
+      stat.className = 'rstat warn';
+      if (rr.vac.length) stat.textContent = '✓ ' + fl + ' 방만 공실 (' + othersLbl + ' 사용 중)';
+      else stat.textContent = '⚠ ' + othersLbl + ' 방은 현재 사용 중';
     }
   }
 }
