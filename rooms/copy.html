@@ -207,14 +207,27 @@ function lookupRooms(name, toks){
   found.sort(function(a, b){ return rooms.indexOf(a) - rooms.indexOf(b); });
   return { rd: rd, found: found, missing: missing };
 }
-/* 입력한 번호 → 공실 매칭 결과 (rooms 데이터는 공실 방만 저장되어 있음) */
+/* 방 번호 오름차순 정렬 키 (숫자 방 먼저, B01·V01 같은 글자 방은 뒤) */
+function roomNumSortKey(id){
+  var s = String(id == null ? '' : id).replace(/^ROOM\s+/i, '').trim();
+  var m = s.match(/^(\d+)/);
+  return m ? parseInt(m[1], 10) : 9007199254740991;
+}
+function sortByRoomNum(arr){
+  return arr.slice().sort(function(a, b){ return roomNumSortKey(a) - roomNumSortKey(b); });
+}
+/* 입력한 번호 → 공실 매칭 결과 (rooms 데이터는 공실 방만 저장되어 있음)
+   입력 순서와 상관없이 방 번호 오름차순으로 정렬해 돌려준다 */
 function resolveRoom(name, toks){
   var res = lookupRooms(name, toks);
+  var found = sortByRoomNum(res.found);
+  var missing = sortByRoomNum(res.missing);
+  var linkToks = found.length ? sortByRoomNum(found.map(function(r){ return normRoomToken(r[0]); })) : sortByRoomNum(toks);
   return {
-    rd: res.rd, found: res.found, missing: res.missing,
-    foundLabels: res.found.map(function(r){ return roomLabelOf(r[0]); }),
-    missingLabels: res.missing.map(roomTokLabel),
-    linkToks: res.found.length ? res.found.map(function(r){ return normRoomToken(r[0]); }) : toks.slice()
+    rd: res.rd, found: found, missing: missing,
+    foundLabels: found.map(function(r){ return roomLabelOf(r[0]); }),
+    missingLabels: missing.map(roomTokLabel),
+    linkToks: linkToks
   };
 }
 function fullLink(name, toks){
