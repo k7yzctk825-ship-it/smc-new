@@ -20,6 +20,12 @@ h1{margin:0;font-size:16px;font-weight:800}
 .search:focus{border-color:var(--sage)}
 .first-card{background:var(--sage);color:#F8F6EF;border-radius:14px;padding:12px 14px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;border:none;width:100%;text-align:left;font-family:inherit}
 .first-card:active{opacity:.88}
+.quick-row{display:flex;gap:6px;margin-bottom:8px}
+.quick-row .first-card{flex:1;min-width:0;margin-bottom:0}
+.mancard{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 11px;border-radius:14px;border:1.5px solid #E5B95C;background:#FFF4DC;color:#7A4B00;font-family:inherit;cursor:pointer;box-shadow:0 1px 4px rgba(200,140,20,.12)}
+.mancard:active{opacity:.85}
+.man-t{font-size:12.5px;font-weight:800;line-height:1.25;white-space:nowrap}
+.man-s{font-size:10.5px;font-weight:700;color:#9A5B00;background:#fff;border:1px solid #E9CF9A;border-radius:999px;padding:1px 7px;white-space:nowrap;line-height:1.4}
 .first-t{font-size:13px;font-weight:800}
 .first-s{font-size:11.5px;opacity:.9;margin-top:2px}
 .pill{background:rgba(255,255,255,.2);padding:5px 10px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
@@ -90,13 +96,19 @@ h1{margin:0;font-size:16px;font-weight:800}
     </div>
   </div>
   <input id="q" class="search" type="search" placeholder="지점 빠른 검색 (예: 광명, 신림, 구로)">
-  <button class="first-card" id="firstBtn" type="button">
-    <div>
-      <div class="first-t">1단계 · 지점 모를 때</div>
-      <div class="first-s">"어느 지점 문의 주셨을까요?"</div>
-    </div>
-    <span class="pill">복사</span>
-  </button>
+  <div class="quick-row">
+    <button class="first-card" id="firstBtn" type="button">
+      <div>
+        <div class="first-t">1단계 · 지점 모를 때</div>
+        <div class="first-s">"어느 지점 문의 주셨을까요?"</div>
+      </div>
+      <span class="pill">복사</span>
+    </button>
+    <button class="mancard" id="manBtn" type="button" aria-label="만실 안내 문자 복사">
+      <span class="man-t">만실 안내</span>
+      <span class="man-s">1탭 복사</span>
+    </button>
+  </div>
   <div class="all-row">
     <a class="all-card" id="allOpen" href="https://k7yzctk825-ship-it.github.io/smc-new/my/" target="_blank" rel="noopener noreferrer">
       <div>
@@ -251,6 +263,9 @@ function makePriceMsg(name, toks){
 }
 document.getElementById('firstBtn').addEventListener('click', function(){
   copyText('안녕하세요, SMC음악연습실입니다!\n어느 지점 문의 주셨을까요? 말씀해 주시면 해당 지점 공실·가격표·도면·사진·할인 안내 링크를 바로 보내 드리겠습니다.', '✅ 첫 인사말 복사 완료!');
+});
+document.getElementById('manBtn').addEventListener('click', function(){
+  copyText('안녕하세요, SMC음악연습실입니다!\n문의하신 지점은 현재 만실이라 공실이 없습니다.\n공실 나오면 연락 드릴까요?', '✅ 만실 안내 복사 완료!');
 });
 document.getElementById('allBtn').addEventListener('click', function(){
   copyText('SMC음악연습실 전체 지점 안내입니다!\n' + '실시간 공실·가격·할인 정보 👇\n\n' + ALLURL + '\n\n' + '직접 오셔서 보시는게 제일 정확합니다!\n' + '편하게 방문해주세요♡\n\n' + '방문 예약은 링크에서\n방·계약 기간 선택 후\n[문자 보내기] 버튼 눌러 주세요!', '✅ 전체 안내 링크 복사 완료!');
