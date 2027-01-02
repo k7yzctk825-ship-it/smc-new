@@ -158,7 +158,7 @@ function makeMsg(name){
     + '직접 오셔서 보시는게 제일 정확합니다!\n'
     + '편하게 방문해주세요♡\n\n'
     + '방문 예약은 링크에서\n'
-    + '[방문 예약 문자 보내기] 버튼을 누르시면 됩니다!';
+    + '[방문 예약 문자 보내기] 버튼을 눌러 주세요!';
 }
 /* ─────────── 방 번호 필터 (?r=12,33) + 가격 문자 ─────────── */
 function escAttr(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
@@ -267,7 +267,7 @@ function makeFilteredMsg(name, toks){
   msg += '직접 오셔서 보시는게 제일 정확합니다!\n'
     + '편하게 방문해주세요♡\n\n'
     + '방문 예약은 링크에서\n'
-    + '[방문 예약 문자 보내기] 버튼을 누르시면 됩니다!';
+    + '[방문 예약 문자 보내기] 버튼을 눌러 주세요!';
   return msg;
 }
 function makePriceMsg(name, toks){
