@@ -1278,7 +1278,11 @@ function extrasHtml(q, ids){
     else if (few) rows.push(['🚧 공사 중', bs.map(function(b){ return '<b>' + esc(b.name) + '</b> 공사 중인 매장이 아닙니다'; }).join(' · ')]);
   }
   if (f.vacancy){
-    rows.push(['✅ 공실', bs.map(function(b){ return '<b>' + esc(b.name) + '</b> ' + (b.vacant ? b.vacant + '실' : '마감'); }).join(' · ')]);
+    rows.push(['✅ 공실', bs.map(function(b){
+      var fr = activeRoomFilter(b) ? b.rooms.filter(function(r){ return roomPassesFilter(b, r); }) : null;
+      var cnt = fr ? fr.length : b.vacant;
+      return '<b>' + esc(b.name) + '</b> ' + (cnt ? (cnt + '실') : (fr ? '해당 방 없음' : '마감'));
+    }).join(' · ')]);
   }
   if (f.addr && few){
     rows.push(['📍 주소', bs.map(function(b){ return '<b>' + esc(b.name) + '</b> ' + esc(b.address); }).join(' / ')]);
@@ -1306,7 +1310,11 @@ function highlightFor(b, q){
   if (f.deposit) rows.push({k: '보증금 · 시설', v: esc(b.deposit) + ' / ' + esc(b.facilityRaw)});
   if (f.hvac) rows.push({k: '냉난방 · 바닥난방', v: esc(b.facilityRaw)});
   if (f.construction) rows.push({k: '준공 예정', v: b.upcoming ? esc(b.whenFull) : '공사 중인 지점이 아닙니다'});
-  if (f.vacancy) rows.push({k: '공실', v: b.vacant ? (b.vacant + '실 예약 가능') : '현재 공실이 없습니다 (전 실 마감 · 대기 문의 가능)'});
+  if (f.vacancy){
+    var hfr = activeRoomFilter(b) ? b.rooms.filter(function(r){ return roomPassesFilter(b, r); }) : null;
+    if (hfr) rows.push({k: '공실', v: hfr.length ? ('문의하신 방 ' + hfr.length + '실 예약 가능') : '해당 방 번호를 찾지 못했습니다'});
+    else rows.push({k: '공실', v: b.vacant ? (b.vacant + '실 예약 가능') : '현재 공실이 없습니다 (전 실 마감 · 대기 문의 가능)'});
+  }
   if (f.piano) rows.push({k: '시간제 피아노방', v: b.piano.length ? ('ROOM ' + b.piano.join(' · ') + ' — 네이버 예약') : '이 지점에는 없습니다 (염창1호점 ROOM 14·16 · 영통1호점 ROOM 01)'});
   if (f.visit && !f.parking && !f.discount && !f.deposit && !f.hvac && !f.vacancy && !f.addr && !f.construction){
     rows.push({k: '방문 예약', v: '보고 싶으신 방·계약 기간 선택 후 [문자 보내기] 버튼 눌러 주세요! (' + PHONE + ')'});
