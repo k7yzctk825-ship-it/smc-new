@@ -388,7 +388,7 @@ function render(filter){
         : '<div class="dtog none"><span class="dtog-main"><span class="dtog-t">현재 공실 없음</span></span></div>';
       html += '<div class="bcard" data-branch="' + escAttr(n) + '">'
         + '<div class="row">'
-        + '<button class="btn-main" type="button" data-msg="' + escAttr(n) + '"><span>' + escAttr(n) + '</span><span class="tag">문자 복사</span></button>'
+        + '<button class="btn-main" type="button" data-msg="' + escAttr(n) + '"><span>' + escAttr(n) + '</span><span class="tag">지점 링크+문자</span></button>'
         + '<button class="btn-url" type="button" data-url="' + escAttr(n) + '">링크만</button>'
         + '<a class="btn-open" href="' + escAttr(openLink(n, toks.length ? resolveRoom(n, toks).linkToks : toks)) + '" target="_blank" rel="noopener noreferrer" aria-label="' + escAttr(n) + ' 페이지 열기">열기</a>'
         + '</div>'
@@ -396,11 +396,11 @@ function render(filter){
         + droomHtml(n)
         + '<div class="rrow">'
         + '<input class="rin" type="text" autocomplete="off" placeholder="방 번호 (예: 12,33)" aria-label="' + escAttr(n) + ' 방 번호" value="' + escAttr(v) + '">'
-        + '<button class="btn-price" type="button" data-price="' + escAttr(n) + '"' + (toks.length ? '' : ' disabled') + '>가격 문자 복사</button>'
+        + '<button class="btn-price" type="button" data-price="' + escAttr(n) + '"' + (toks.length ? '' : ' disabled') + '>가격 문자만</button>'
         + '</div>'
         + '<div class="qbar" hidden>'
-        + '<button class="qbtn qbtn-main" type="button" data-qmsg="' + escAttr(n) + '">선택 방 문자 복사</button>'
-        + '<button class="qbtn" type="button" data-qurl="' + escAttr(n) + '">선택 방 링크</button>'
+        + '<button class="qbtn qbtn-main" type="button" data-qmsg="' + escAttr(n) + '">고른방 링크+문자</button>'
+        + '<button class="qbtn" type="button" data-qurl="' + escAttr(n) + '">고른방 링크</button>'
         + '<a class="qlink" href="#" target="_blank" rel="noopener noreferrer" aria-label="' + escAttr(n) + ' 선택 방 페이지 열기">열기 ↗</a>'
         + '</div>'
         + '<div class="rstat" hidden></div>'
