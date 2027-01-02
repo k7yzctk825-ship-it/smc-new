@@ -724,6 +724,7 @@ function applyRoomFilter(html, b){
   matched.forEach(function(r){
     if (r.vacant && pickById[r.id]) vac.push(r); else occ.push(r);
   });
+  if (!vac.length && hint){ hint.parentNode.removeChild(hint); hint = null; }
   var anchor = hint || sec;
   if (anchor){
     var frag = document.createDocumentFragment();
