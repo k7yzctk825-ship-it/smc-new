@@ -267,10 +267,15 @@ function resolveRoom(name, toks){
 function fullLink(name, toks){
   return branchUrl(name) + ((toks && toks.length) ? ('?r=' + toks.join(',')) : '');
 }
+function roomLabelsTxt(labels){
+  if (!labels || !labels.length) return '';
+  return labels.map(function(x){ return String(x).replace(/번$/, ''); }).join('·') + '번';
+}
 function makeFilteredMsg(name, toks){
   var rr = resolveRoom(name, toks);
-  var head = rr.found.length ? rr.foundLabels.join('·') : rr.missingLabels.join('·');
-  var msg = 'SMC음악연습실 ' + name + ' ' + head + ' 안내입니다!\n'
+  var head = rr.found.length ? rr.foundLabels : rr.missingLabels;
+  var msg = 'SMC음악연습실 ' + name + '\n'
+    + '문의하신 ' + roomLabelsTxt(head) + ' 방 안내드립니다!\n'
     + '실시간 공실·가격·할인 정보 👇\n\n'
     + fullLink(name, rr.linkToks) + '\n\n';
   if (rr.vac.length && (rr.occ.length || rr.missing.length)){
