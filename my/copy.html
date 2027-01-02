@@ -275,7 +275,8 @@ function makeFilteredMsg(name, toks){
   var rr = resolveRoom(name, toks);
   var head = rr.found.length ? rr.foundLabels : rr.missingLabels;
   var msg = 'SMC음악연습실 ' + name + '\n'
-    + '문의하신 ' + roomLabelsTxt(head) + ' 방 안내드립니다!\n\n'
+    + '문의하신 ' + roomLabelsTxt(head) + ' 방 안내드립니다!\n'
+    + '가격·할인 정보 👇\n\n'
     + fullLink(name, rr.linkToks) + '\n\n';
   if (rr.vac.length && (rr.occ.length || rr.missing.length)){
     var others = rr.occLabels.concat(rr.missingLabels).join('·');
