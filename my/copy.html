@@ -305,11 +305,13 @@ function makePriceMsg(name, toks){
   var rd = rr.rd;
   var lines = ['SMC ' + name + ' ' + rr.foundLabels.join('·') + ' 방 안내드립니다!', ''];
   rr.found.forEach(function(r){
-    lines.push('▪ ' + roomLabelOf(r[0]) + ' 방 (' + r[1] + ')');
-    lines.push(r[6] ? '🟢 공실 · 예약 가능' : '⚠️ 현재 사용 중');
-    lines.push('· 기본: 월 ' + r[2] + '만 원');
-    lines.push('· 6개월: 월 ' + r[3] + '만 원 / 1년: 월 ' + r[4] + '만 원');
-    if (r[6] && r[5]) lines.push('· ⏳ ' + r[5]);
+    lines.push('▌ ' + roomLabelOf(r[0]) + ' 방 (' + r[1] + ')');
+    if (!r[6]) lines.push('현재 사용 중 ⚠️');
+    else if (r[5]) lines.push(r[5] + ' · 예약 가능 ⏳');
+    else lines.push('공실 · 예약 가능 🟢');
+    lines.push('- 기본금액: 월 ' + r[2] + '만 원');
+    lines.push('- 6개월 계약: 월 ' + r[3] + '만 원');
+    lines.push('- 1년 계약: 월 ' + r[4] + '만 원');
     lines.push('');
   });
   if (rr.missing.length) lines.push('※ ' + rr.missingLabels.join('·') + ' 방은 이 지점에 없어 안내드리지 못했습니다.', '');
