@@ -472,6 +472,16 @@ button{font-family:inherit}
 .room-ref-price b{font-size:12.5px;font-weight:800;color:#4A5F41;margin-left:2px}
 .room-ref-price span{font-weight:600;color:#8A867B;font-size:10px;margin-left:2px}
 
+/* ── 접근 안내 / 만료 화면 ─────────────── */
+.gate-screen{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:24px;background:var(--bg);color:var(--ink);text-align:center;z-index:100}
+.gate-screen.on{display:flex}
+.gate-card{width:100%;max-width:340px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:30px 22px;box-shadow:var(--shadow)}
+.gate-logo{height:40px;margin:0 auto 16px;padding:4px 7px;border-radius:10px;background:#fff;border:1px solid #DDD6C7;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
+.gate-logo img{display:block;height:100%;width:auto}
+.gate-msg{font-size:14.5px;font-weight:700;line-height:1.55;word-break:keep-all}
+.gate-tel{margin-top:8px;font-size:13px;color:var(--muted);font-weight:600;letter-spacing:-.1px}
+.gate-date{margin-top:14px;font-size:10.5px;color:#9C9A8E;letter-spacing:.1px}
+.gate-expired{font-size:15px;font-weight:700;line-height:1.6;color:var(--ink);word-break:keep-all}
 </style>
 <body>
 <div class="app">
@@ -498,6 +508,10 @@ button{font-family:inherit}
     </form>
     <div class="foot">SMC음악연습실 · 2027년 1월 2일 기준</div>
   </div>
+</div>
+
+<div class="gate-screen" id="expiredScreen">
+  <div class="gate-expired">🔒 안내 기간이 만료된 링크입니다</div>
 </div>
 
 <div class="lb" id="lightbox" aria-hidden="true" role="dialog" aria-label="사진·도면 확대 보기">
@@ -530,6 +544,8 @@ var ALL_IDS = BRANCHES.map(function(b){ return b.id; });
 var ORDER = {}; ALL_IDS.forEach(function(id, i){ ORDER[id] = i; });
 var PHONE = '010-7990-6387';
 var PHONE_RAW = '01079906387';
+/* 액세스 코드 (2주마다 교체 · smc-16-rooms/access_code.json) */
+var ACCESS_CODE = 'uvmgbf';
 var TYPING_MS = 320;
 var ASSET = (typeof window !== 'undefined' && window.__SMC_ASSET_PREFIX__) ? window.__SMC_ASSET_PREFIX__ : '';
 
@@ -1791,7 +1807,12 @@ function findBranchFromQuery(){
 var startRoomFilter = [];
 try { startRoomFilter = parseRoomFilter(new URLSearchParams(window.location.search).get('r') || ''); } catch(e){}
 if (startRoomFilter.length) state.roomFilter = startRoomFilter;
-if (window.__SMC_SINGLE__){
+var keyOk = false;
+try { keyOk = ((new URLSearchParams(window.location.search).get('k') || '').trim() === ACCESS_CODE); } catch(e){}
+if (!keyOk){
+  document.querySelector('.app').style.display = 'none';
+  document.getElementById('expiredScreen').classList.add('on');
+} else if (window.__SMC_SINGLE__){
   var sb = BRANCHES[0];
   state.branch = sb.id;
   state.lockedBranch = sb.id;

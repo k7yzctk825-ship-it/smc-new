@@ -471,6 +471,16 @@ button{font-family:inherit}
 .room-ref-price b{font-size:12.5px;font-weight:800;color:#4A5F41;margin-left:2px}
 .room-ref-price span{font-weight:600;color:#8A867B;font-size:10px;margin-left:2px}
 
+/* ── 접근 안내 / 만료 화면 ─────────────── */
+.gate-screen{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:24px;background:var(--bg);color:var(--ink);text-align:center;z-index:100}
+.gate-screen.on{display:flex}
+.gate-card{width:100%;max-width:340px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:30px 22px;box-shadow:var(--shadow)}
+.gate-logo{height:40px;margin:0 auto 16px;padding:4px 7px;border-radius:10px;background:#fff;border:1px solid #DDD6C7;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
+.gate-logo img{display:block;height:100%;width:auto}
+.gate-msg{font-size:14.5px;font-weight:700;line-height:1.55;word-break:keep-all}
+.gate-tel{margin-top:8px;font-size:13px;color:var(--muted);font-weight:600;letter-spacing:-.1px}
+.gate-date{margin-top:14px;font-size:10.5px;color:#9C9A8E;letter-spacing:.1px}
+.gate-expired{font-size:15px;font-weight:700;line-height:1.6;color:var(--ink);word-break:keep-all}
 </style>
 <body>
 <div class="app">
@@ -499,6 +509,15 @@ button{font-family:inherit}
       </button>
     </form>
     <div class="foot">SMC음악연습실 · 2027년 1월 2일 기준</div>
+  </div>
+</div>
+
+<div class="gate-screen" id="noticeScreen">
+  <div class="gate-card">
+    <div class="gate-logo"><img src="smc-mark.png" alt="SMC"></div>
+    <div class="gate-msg">안내받으신 지점 링크로 접속해 주세요.</div>
+    <div class="gate-tel">지점 문의 · 010-7990-6387</div>
+    <div class="gate-date" id="syncDate">2027년 1월 2일 기준</div>
   </div>
 </div>
 
@@ -1792,34 +1811,9 @@ function findBranchFromQuery(){
 var startRoomFilter = [];
 try { startRoomFilter = parseRoomFilter(new URLSearchParams(window.location.search).get('r') || ''); } catch(e){}
 if (startRoomFilter.length) state.roomFilter = startRoomFilter;
-if (window.__SMC_SINGLE__){
-  var sb = BRANCHES[0];
-  state.branch = sb.id;
-  state.lockedBranch = sb.id;
-  var sr = branchReply(sb.id);
-  sr.buttons = (sr.buttons || []).filter(function(bt){ return bt.act === 'visit'; });
-  addBot(sr);
-  chat.scrollTop = 0;
-} else {
-  var startBranch = findBranchFromQuery();
-  if (startBranch){
-    state.branch = startBranch.id;
-    state.lockedBranch = startBranch.id;
-    var styleLock = document.createElement('style');
-    styleLock.textContent = '#homeBtn, .qrs button[data-act="other"], .qrs button[data-act="visit"] { display:none !important; }';
-    document.head.appendChild(styleLock);
-    var subEl = document.querySelector('.hd-status');
-    if (subEl) subEl.innerHTML = '<span class="dot" aria-hidden="true"></span>' + esc(startBranch.name) + ' 공실 안내';
-    var inpEl = document.getElementById('chatInput');
-    if (inpEl) inpEl.placeholder = startBranch.name + ' 궁금한 점을 편하게 물어보세요';
-    var r = branchReply(startBranch.id);
-    r.buttons = (r.buttons || []).filter(function(bt){ return !!bt.sms; });
-    addBot(r);
-    chat.scrollTop = 0;
-  } else {
-    addBot(welcome());
-  }
-}
+/* 전체 목록 페이지는 숨기고 안내 화면만 노출 */
+document.querySelector('.app').style.display = 'none';
+document.getElementById('noticeScreen').classList.add('on');
 document.documentElement.setAttribute('data-ready', '1');
 window.SMC_DEBUG = { routeText: routeText, extractQuery: extractQuery, smsHref: smsHref, parseRoomFilter: parseRoomFilter, normRoomToken: normRoomToken, state: state };
 })();
