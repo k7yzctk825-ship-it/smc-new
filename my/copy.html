@@ -16,6 +16,8 @@ body{margin:0;font-family:'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Noto 
 .logo img{height:100%;width:auto;display:block}
 h1{margin:0;font-size:16px;font-weight:800}
 .sub{font-size:12px;color:var(--muted);margin-top:2px}
+.sync-date{display:flex;align-items:center;gap:6px;background:var(--sage-soft);border:1px solid #D6E0CE;border-radius:10px;padding:7px 11px;font-size:12px;font-weight:700;color:var(--sage);margin-bottom:10px;line-height:1.2;white-space:nowrap}
+.sync-date::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--sage)}
 .search{width:100%;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-size:14px;outline:none;margin-bottom:12px}
 .search:focus{border-color:var(--sage)}
 .first-card{background:var(--sage);color:#F8F6EF;border-radius:14px;padding:12px 14px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;border:none;width:100%;text-align:left;font-family:inherit}
@@ -123,6 +125,7 @@ h1{margin:0;font-size:16px;font-weight:800}
       <div class="sub">방 번호 넣으면 그 방만 · 고객 응대 멘트 1탭 복사</div>
     </div>
   </div>
+  <div class="sync-date" id="syncDate">2027년 1월 2일 기준</div>
   <input id="q" class="search" type="search" placeholder="지점 빠른 검색 (예: 광명, 신림, 구로)">
   <div class="quick-row">
     <button class="first-card" id="firstBtn" type="button">
