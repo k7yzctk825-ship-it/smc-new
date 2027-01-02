@@ -36,8 +36,19 @@ h1{margin:0;font-size:16px;font-weight:800}
 .btn-url:active{opacity:.75}
 .btn-open{flex:none;display:flex;align-items:center;justify-content:center;background:var(--sage);border:1.2px solid var(--sage);border-radius:12px;padding:0 12px;font-size:12px;font-weight:700;color:#F8F6EF;text-decoration:none;white-space:nowrap;cursor:pointer}
 .btn-open:active{opacity:.8}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#1F241D;color:#fff;padding:11px 18px;border-radius:999px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:all .18s;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.22);z-index:50}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#1F241D;color:#fff;padding:11px 18px;border-radius:999px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:all .18s;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.22);z-index:50;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.bcard{display:flex;flex-direction:column;gap:5px}
+.rrow{display:flex;gap:6px}
+.rin{flex:1;min-width:0;border:1.2px solid var(--line);border-radius:10px;background:#fff;padding:9px 10px;font-size:13px;font-family:inherit;color:var(--ink);outline:none;-webkit-appearance:none;appearance:none}
+.rin:focus{border-color:var(--sage)}
+.rin::placeholder{color:#A9ACA2;font-size:12px}
+.btn-price{flex:none;background:#FFF1D6;border:1.2px solid #E9CF9A;border-radius:10px;padding:0 11px;font-size:12px;font-weight:800;color:#8A5A12;cursor:pointer;font-family:inherit;white-space:nowrap}
+.btn-price:active{opacity:.8}
+.btn-price[disabled]{background:#EFEBE0;border-color:#D6CEC0;color:#9B978C;opacity:.75;cursor:default}
+.rstat{font-size:11px;font-weight:700;color:var(--sage);margin:-1px 2px 0;line-height:1.35}
+.rstat.warn{color:#A2541B}
+.rstat[hidden]{display:none}
 .tip{margin-top:18px;font-size:11.5px;color:var(--muted);line-height:1.55;text-align:center}
 </style>
 </head>
@@ -47,7 +58,7 @@ h1{margin:0;font-size:16px;font-weight:800}
     <div class="logo"><img src="smc-mark.png" alt="SMC"></div>
     <div>
       <h1>지점 링크 1탭 복사판</h1>
-      <div class="sub">전용 링크 바로 복사 · 주소 고정</div>
+      <div class="sub">전용 링크 바로 복사 · 방 번호 넣으면 그 방만 보이는 링크</div>
     </div>
   </div>
   <input id="q" class="search" type="search" placeholder="빠른 검색 (예: 부평, 홍대, AS, 위탁)">
@@ -73,6 +84,7 @@ h1{margin:0;font-size:16px;font-weight:800}
 <script>
 var BASE = 'https://k7yzctk825-ship-it.github.io/smc-new/rooms/?b=';
 var GROUPS = [{"group": "west", "title": "서울 서부 (7)", "names": ["마포구청점", "홍대점", "까치산점", "등촌1호점", "염창1호점", "염창3호점", "염창4호점"]}, {"group": "east", "title": "서울 동부·북부·중구 (5)", "names": ["태릉입구점", "방이점", "잠실동점", "청구역점", "노원점"]}, {"group": "capital", "title": "경기·인천 (7)", "names": ["안양점", "부평시장점", "구래점", "영통1호점", "동오역점", "군포점", "예술회관점"]}];
+var RD = {"마포구청점":{"dep":"10만 원","m6":2,"m12":3,"ev":0,"rooms":[["ROOM 06","3.03×2.73m · 창문 O",42,""],["ROOM 09","3.65×1.95m · 창문 O",45,""],["ROOM 14","3.6×1.9m · 창문 O",48,""]]},"홍대점":{"dep":"10만 원","m6":2,"m12":3,"ev":0,"rooms":[["ROOM 10","2.98×2.98m · 창문 O · 테라스",78,""]]},"까치산점":{"dep":"10만 원","m6":2,"m12":3,"ev":0,"rooms":[]},"등촌1호점":{"dep":"10만 원","m6":2,"m12":3,"ev":0,"rooms":[["ROOM 05","3.39×1.93m · 창문 O",48,""],["ROOM 08","2.63×2.1m · 창문 X · 기둥",38,""],["ROOM 13","3.18×1.93m · 창문 O",48,"1월 4일 퇴실 예정"]]},"염창1호점":{"dep":"10만 원","m6":2,"m12":3,"ev":0,"rooms":[["ROOM 12","2.95×1.82m · 창문 O",45,"1월 14일 퇴실 예정"]]},"염창3호점":{"dep":"10만 원","m6":2,"m12":3,"ev":0,"rooms":[["ROOM 01","3.25×1.95m · 창문 O",48,""]]},"염창4호점":{"dep":"10만 원","m6":2,"m12":3,"ev":0,"rooms":[]},"노원점":{"dep":"20만 원","m6":2,"m12":3,"ev":0,"rooms":[["ROOM 01","4.1×1.95m · 창문 O",58,""],["ROOM 04","3×1.95m · 창문 O",52,""],["ROOM 06","4.2×2m · 창문 O",58,""]]},"태릉입구점":{"dep":"20만 원","m6":2,"m12":3,"ev":0,"rooms":[["ROOM 01","3×2.257m · 창문 O",50,"1월 8일 퇴실 예정"],["ROOM 02","3×2.257m · 창문 O",50,""],["ROOM 03","2×3.477m · 창문 O",52,""],["ROOM 04","3.252×2.031m · 창문 O",50,""],["ROOM 05","3.072×2.031m · 창문 X",44,""],["ROOM 06","3.072×2.031m · 창문 X",44,""],["ROOM 07","3.072×2.031m · 창문 X · 기둥",43,""],["ROOM 08","3.072×2.031m · 창문 X · 기둥",43,""],["ROOM 11","2.021×3m · 창문 X · 기둥",41,""],["ROOM 13","2.021×3m · 창문 X",42,""],["ROOM 17","3.72×2.031m · 창문 O",49,""],["ROOM 18","3.072×2.031m · 창문 X",44,""],["ROOM 19","3.072×2.031m · 창문 X",44,""],["ROOM 20","4.493×2.031m · 창문 X",56,""],["ROOM 21","2.222×4.356m · 창문 O",64,""],["ROOM 23","2.925×3.219m · 창문 X",54,""]]},"방이점":{"dep":"20만 원","m6":2,"m12":3,"ev":0,"rooms":[["ROOM 01","2.31×3.03m · 창문 X",55,""],["ROOM 02","2.31×3.03m · 창문 X",55,""],["ROOM 03","2.31×3.03m · 창문 O",59,""],["ROOM 04","1.8×4.38m · 창문 O",66,""],["ROOM 05","2.06×2.97m · 창문 X",48,""],["ROOM 06","2.06×2.97m · 창문 X",48,""],["ROOM 07","2.06×2.97m · 창문 X",48,""],["ROOM 08","2.06×2.97m · 창문 X",48,""],["ROOM 09","2.06×2.97m · 창문 X",48,""],["ROOM 10","1.82×2.9m · 창문 O",46,""],["ROOM 11","3.04×2.81m · 창문 O",71,""],["ROOM 12","2.06×2.81m · 창문 O",50,""],["ROOM 13","2.06×2.81m · 창문 O",50,""],["ROOM 14","2.06×2.81m · 창문 O",50,""],["ROOM 15","2.06×2.81m · 창문 O",50,""],["ROOM 16","2.06×2.81m · 창문 O",50,""],["ROOM 17","1.8×4.03m · 창문 O",61,""]]},"잠실동점":{"dep":"20만 원","m6":2,"m12":3,"ev":0,"rooms":[["ROOM 01","3.06×1.93m · 창문 O · 기둥",51,""],["ROOM 02","1.93×3.15m · 창문 O",54,""],["ROOM 03","2.84×1.8m · 창문 X",42,""],["ROOM 04","2.84×1.8m · 창문 X",42,""],["ROOM 05","1.93×3.15m · 창문 O",54,""],["ROOM 06","3.15×1.93m · 창문 O · 기둥",53,""],["ROOM 07","1.93×3.02m · 창문 X",48,""],["ROOM 08","1.93×3.02m · 창문 X",48,""],["ROOM 09","3.15×1.93m · 창문 O",54,""],["ROOM 10","1.93×3.16m · 창문 O · 기둥",53,""],["ROOM 11","1.93×3.01m · 창문 O",52,""],["ROOM 12","3.21×2.29m · 창문 O · 기둥",63,""],["ROOM 13","3.16×2.29m · 창문 O",63,""],["ROOM 14","3.159×2.29m · 창문 O · 기둥",62,""],["ROOM 15","2.93×2.29m · 창문 O",59,""],["ROOM 16","2.93×2.29m · 창문 O · 기둥",56,""]]},"청구역점":{"dep":"20만 원","m6":2,"m12":3,"ev":0,"rooms":[["ROOM 01","4.53×1.76m · 창문 O",72,""],["ROOM 02","2.915×2.19m · 창문 X",54,""],["ROOM 03","4.01×2m · 창문 O · 기둥",71,""],["ROOM 04","2.79×1.95m · 창문 X",46,""],["ROOM 05","3.22×2m · 창문 O",59,""],["ROOM 06","2×3.17m · 창문 O",58,""],["ROOM 07","3.98×3m · 창문 O",80,""],["ROOM 08","2.073×3m · 창문 X",53,""],["ROOM 09","2.084×3m · 창문 X · 기둥",52,""],["ROOM 10","2.073×3m · 창문 X",53,""],["ROOM 11","1.96×3.22m · 창문 O",58,""],["ROOM 12","3.07×2m · 창문 O",56,""],["ROOM 13","3.07×2m · 창문 O",56,""],["ROOM 14","3.07×2m · 창문 O",56,""]]},"안양점":{"dep":"10만 원","m6":2,"m12":3,"ev":0,"rooms":[["ROOM 07","2.18×1.91m · 창문 O",38,""],["ROOM 09","2.23×2.06m · 창문 X · 기둥",28,""],["ROOM 11","1.95×1.91m · 창문 X",28,""]]},"군포점":{"dep":"20만 원","m6":0,"m12":0,"ev":1,"rooms":[["ROOM 10","3.5×2m · 창문 O",52,""],["ROOM 13","2.183×3.3m · 창문 X",46,""]]},"부평시장점":{"dep":"10만 원","m6":4,"m12":6,"ev":0,"rooms":[["ROOM B01","2.88×1.96m · 창문 X · 복층+4/드럼",46,""],["ROOM B02","2.97×1.86m · 창문 X · 복층+4/드럼",46,""],["ROOM B03","2.97×1.86m · 창문 X · 복층+4/드럼",46,""],["ROOM B04","2.83×1.96m · 창문 X · 복층+4/드럼",46,""],["ROOM B06","2.92×1.85m · 창문 X · 복층+4/드럼",44,""],["ROOM B08","2.92×1.85m · 창문 X · 복층+4/드럼",44,""],["ROOM B09","2.92×1.85m · 창문 X · 기둥 · 복층+4/드럼",43,""],["ROOM B11","2.93×2m · 창문 X · 복층+4/드럼",46,""],["ROOM B13","2.95×1.93m · 창문 X · 복층+4/드럼",46,""],["ROOM B14","2.95×1.93m · 창문 X · 복층+4/드럼",46,""],["ROOM B15","2.95×1.93m · 창문 X · 복층+4/드럼",46,""],["ROOM B16","2.93×2m · 창문 X · 복층+4/드럼",46,""],["ROOM 1","3.58×1.93m · 창문 X · 복층+4",52,""],["ROOM 3","3.13×2.03m · 창문 X · 복층+4",50,""],["ROOM 4","3.13×2.03m · 창문 O · 복층+4",52,""],["ROOM 6","3.05×2.16m · 창문 X · 복층+4",49,""],["V01","3.971×3.215m · 창문 O",80,""],["V02","3.971×3.22m · 창문 O",80,""],["ROOM 27","3.9×2.85m · 창문 O",80,""]]},"예술회관점":{"dep":"20만 원","m6":0,"m12":0,"ev":1,"rooms":[["ROOM 01","3.86×1.94m · 창문 O",48,""],["ROOM 02","3.86×1.94m · 창문 O",48,""],["ROOM 05","3.51×2.33m · 창문 O",50,""],["ROOM 06","3.55×2.33m · 창문 O",50,""],["ROOM 07","5.04×2.45m · 창문 X · 기둥",66,""],["ROOM 08","5.04×2.45m · 창문 X",66,""],["ROOM 09","4.11×2.31m · 창문 X",60,""],["ROOM 11","2.9×2.55m · 창문 X",44,""],["ROOM 13","2.9×2.55m · 창문 X",44,""],["ROOM 15","2.9×2.55m · 창문 X",44,""],["ROOM 16","4.11×2.31m · 창문 O",60,""],["ROOM 19","4.42×2.33m · 창문 O · 기둥",56,""]]},"구래점":{"dep":"10만 원","m6":2,"m12":3,"ev":0,"rooms":[["ROOM 01","2.75×1.83m · 창문 X",36,""],["ROOM 02","2.75×1.83m · 창문 X · 기둥",34,"1월 2일 퇴실 예정"],["ROOM 06","2.83×1.83m · 창문 X",38,""],["ROOM 14","2.83×1.85m · 창문 O · 기둥",43,""],["ROOM 17","4.4×1.85m · 창문 O",54,""],["ROOM 18","2.83×1.85m · 창문 X",42,""]]},"영통1호점":{"dep":"10만 원","m6":2,"m12":3,"ev":0,"rooms":[["ROOM 10","2.43×1.8m · 창문 X",42,""],["ROOM 21","2.58×2.08m · 창문 X",48,""]]},"동오역점":{"dep":"10만 원","m6":2,"m12":3,"ev":0,"rooms":[["ROOM 01","2.54×2.16m · 창문 X · 복층+4/드럼",36,""],["ROOM 03","2.84×2.15m · 창문 X · 기둥 · 복층+4/드럼",38,""],["ROOM 04","2.84×2.15m · 창문 X · 복층+4/드럼",39,""],["ROOM 09","3.24×1.8m · 창문 X",34,""],["ROOM 11","2.78×1.8m · 창문 X",32,""],["ROOM 12","4×1.8m · 창문 X",42,""],["ROOM 17","2.46×1.93m · 창문 X · 기둥",28,""],["ROOM 23","2.78×1.8m · 창문 X",32,""],["ROOM 24","2.78×1.8m · 창문 X",32,""],["ROOM 25","2.78×1.8m · 창문 X · 기둥",30,""],["ROOM 26","2.78×1.9m · 창문 X",32,""],["ROOM 27","2.78×1.9m · 창문 X",32,""],["ROOM 29","3.23×1.8m · 창문 X · 기둥",33,""],["ROOM 32","3.23×1.8m · 창문 X",34,""],["ROOM 33","3.23×1.8m · 창문 X",34,""],["ROOM 34","3.23×1.8m · 창문 X",34,""],["ROOM 35","3.23×1.8m · 창문 X",34,""],["ROOM 36","3.23×1.8m · 창문 X",34,""]]}};
 var GUIDES = [
   { name: '태영디자인 AS 안내', url: 'https://k7yzctk825-ship-it.github.io/smc-as/?1', keywords: '태영디자인 AS 에이에스 시설 수리 접수', msg: '안녕하세요, SMC음악연습실입니다!\n시설 A/S 신청 전 증상별 해결 방법과 접수 안내는 아래 링크에서 확인하실 수 있습니다.\n\nhttps://k7yzctk825-ship-it.github.io/smc-as/?1\n\n안내된 방법대로 확인해 보시고 해결이 안 되시면 홈페이지에서 A/S 접수 부탁드립니다!' },
   { name: '신규 소비자 안내', url: 'https://k7yzctk825-ship-it.github.io/smc-new/?1', keywords: '신규 소비자 매뉴얼 홈페이지 사용법 안내', msg: '안녕하세요, SMC음악연습실입니다!\n신규 매장 운영 매뉴얼과 홈페이지 사용법 등 소비자 안내사항은 아래 링크에서 확인하실 수 있습니다.\n\nhttps://k7yzctk825-ship-it.github.io/smc-new/?1\n\n궁금한 점은 편하게 말씀해 주세요!' },
@@ -112,9 +124,125 @@ function makeMsg(name){
     + '방·계약 기간 선택 후\n'
     + '[문자 보내기] 버튼 눌러 주세요!';
 }
+/* ─────────── 방 번호 필터 (?r=12,33) + 가격 문자 ─────────── */
+function escAttr(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function roomLabelOf(id){
+  var s = String(id || '').replace(/^ROOM\s+/i, '').trim();
+  if (/^\d+$/.test(s)) s = String(parseInt(s, 10));
+  return s + '번';
+}
+function normRoomToken(s){
+  var t = String(s == null ? '' : s).toUpperCase().replace(/ROOM/g, '').replace(/[^0-9A-Z]/g, '');
+  if (!t) return '';
+  if (/^\d+$/.test(t)) return String(parseInt(t, 10));
+  var m = t.match(/^([A-Z]+)0*(\d+)$/);
+  if (m) return m[1] + String(parseInt(m[2], 10));
+  return t;
+}
+/* 12, 33 · 12 33 · 12/33 · 12번 33번 → ['12','33'] */
+function parseRoomInput(raw){
+  var s = String(raw == null ? '' : raw).replace(/번/g, ' ');
+  var parts = s.split(/[^0-9A-Za-z]+/);
+  var out = [], seen = {};
+  for (var i = 0; i < parts.length; i++){
+    var p = parts[i];
+    if (!/[0-9]/.test(p)) continue;
+    var t = normRoomToken(p);
+    if (!t || seen[t]) continue;
+    seen[t] = true; out.push(t);
+  }
+  return out;
+}
+function roomTokLabel(tok){ return /^\d+$/.test(tok) ? (tok + '번') : tok; }
+function lookupRooms(name, toks){
+  var rd = RD[name] || {rooms: []};
+  var rooms = rd.rooms || [];
+  var found = [], missing = [], seen = {};
+  toks.forEach(function(t){
+    for (var i = 0; i < rooms.length; i++){
+      if (normRoomToken(rooms[i][0]) === t && !seen[rooms[i][0]]){ seen[rooms[i][0]] = true; found.push(rooms[i]); return; }
+    }
+    missing.push(t);
+  });
+  found.sort(function(a, b){ return rooms.indexOf(a) - rooms.indexOf(b); });
+  return { rd: rd, found: found, missing: missing };
+}
+/* 입력한 번호 순서대로 표시 이름 (찾았으면 실제 방 번호, 못 찾았으면 입력값) */
+function tokenLabels(name, toks){
+  var res = lookupRooms(name, toks);
+  return toks.map(function(t){
+    for (var i = 0; i < res.found.length; i++){
+      if (normRoomToken(res.found[i][0]) === t) return roomLabelOf(res.found[i][0]);
+    }
+    return roomTokLabel(t);
+  }).join('·');
+}
+function fullLink(name, toks){
+  return BASE + name + ((toks && toks.length) ? ('&r=' + toks.join(',')) : '');
+}
+function openLink(name, toks){
+  return BASE + encodeURIComponent(name) + ((toks && toks.length) ? ('&r=' + toks.join(',')) : '');
+}
+/* 방 번호가 있을 때만 문자 복사(링크 포함)가 이 문구로 바뀐다 */
+function makeFilteredMsg(name, toks){
+  return 'SMC음악연습실 ' + name + ' ' + tokenLabels(name, toks) + ' 안내입니다!\n'
+    + '실시간 공실·가격·할인 정보 👇\n\n'
+    + fullLink(name, toks) + '\n\n'
+    + '직접 오셔서 보시는게 제일 정확합니다!\n'
+    + '편하게 방문해주세요♡\n\n'
+    + '방문 예약은 링크에서\n'
+    + '방·계약 기간 선택 후\n'
+    + '[문자 보내기] 버튼 눌러 주세요!';
+}
+function makePriceMsg(name, toks){
+  var res = lookupRooms(name, toks);
+  if (!res.found.length) return null;
+  var rd = res.rd;
+  var lines = [name + ' ' + tokenLabels(name, toks) + ' 방 안내드립니다!', ''];
+  res.found.forEach(function(r){
+    lines.push('▪ ' + roomLabelOf(r[0]) + ' 방 (' + r[1] + ')');
+    lines.push('· 기본: 월 ' + r[2] + '만 원');
+    if (rd.ev) lines.push('· 6개월: 첫 달 50% / 1년: 첫 달 무료');
+    else lines.push('· 6개월: 월 ' + (r[2] - rd.m6) + '만 원 / 1년: 월 ' + (r[2] - rd.m12) + '만 원');
+    if (r[3]) lines.push('· ⏳ ' + r[3]);
+    lines.push('');
+  });
+  lines.push('직접 오셔서 보시는게 제일 정확합니다!');
+  lines.push('편하게 방문해주세요♡');
+  return lines.join('\n');
+}
 document.getElementById('firstBtn').addEventListener('click', function(){
   copyText('안녕하세요, SMC음악연습실입니다!\n어느 지점 문의 주셨을까요? 말씀해 주시면 해당 지점 공실·도면·할인 안내 링크를 바로 보내 드리겠습니다.', '✅ 첫 인사말 복사 완료!');
 });
+var ROOM_INPUTS = {};
+function syncCard(card){
+  if (!card) return;
+  var name = card.getAttribute('data-branch') || '';
+  var inp = card.querySelector('.rin');
+  var open = card.querySelector('.btn-open');
+  var pb = card.querySelector('.btn-price');
+  var stat = card.querySelector('.rstat');
+  var toks = parseRoomInput(inp ? inp.value : '');
+  if (open) open.setAttribute('href', openLink(name, toks));
+  if (pb) pb.disabled = !toks.length;
+  if (stat){
+    if (!toks.length){ stat.hidden = true; stat.textContent = ''; stat.className = 'rstat'; return; }
+    var res = lookupRooms(name, toks);
+    var fl = res.found.map(function(r){ return roomLabelOf(r[0]); }).join('·');
+    var ml = res.missing.map(roomTokLabel).join('·');
+    stat.hidden = false;
+    if (!res.found.length){
+      stat.className = 'rstat warn';
+      stat.textContent = '⚠️ 이 지점 공실에 ' + ml + ' 방이 없어요';
+    } else if (res.missing.length){
+      stat.className = 'rstat warn';
+      stat.textContent = '✓ ' + fl + ' 적용 · ' + ml + '은 공실에 없어요';
+    } else {
+      stat.className = 'rstat';
+      stat.textContent = '✓ ' + fl + ' 방만 보이는 링크·문자로 바뀜';
+    }
+  }
+}
 function render(filter){
   var list = document.getElementById('list');
   var guidesEl = document.getElementById('guides');
@@ -126,15 +254,25 @@ function render(filter){
     if (!items.length) return;
     html += '<div class="sec">' + g.title + '</div><div class="grid">';
     items.forEach(function(n){
-      html += '<div class="row">'
-        + '<button class="btn-main" type="button" data-msg="' + n + '"><span>' + n + '</span><span class="tag">문자 복사</span></button>'
-        + '<button class="btn-url" type="button" data-url="' + n + '">링크만</button>'
-        + '<a class="btn-open" href="' + BASE + encodeURIComponent(n) + '" target="_blank" rel="noopener noreferrer" aria-label="' + n + ' 페이지 열기">열기</a>'
+      var v = ROOM_INPUTS[n] || '';
+      var toks = parseRoomInput(v);
+      html += '<div class="bcard" data-branch="' + escAttr(n) + '">'
+        + '<div class="row">'
+        + '<button class="btn-main" type="button" data-msg="' + escAttr(n) + '"><span>' + escAttr(n) + '</span><span class="tag">문자 복사</span></button>'
+        + '<button class="btn-url" type="button" data-url="' + escAttr(n) + '">링크만</button>'
+        + '<a class="btn-open" href="' + escAttr(openLink(n, toks)) + '" target="_blank" rel="noopener noreferrer" aria-label="' + escAttr(n) + ' 페이지 열기">열기</a>'
+        + '</div>'
+        + '<div class="rrow">'
+        + '<input class="rin" type="text" autocomplete="off" placeholder="방 번호 (예: 12,33)" aria-label="' + escAttr(n) + ' 방 번호" value="' + escAttr(v) + '">'
+        + '<button class="btn-price" type="button" data-price="' + escAttr(n) + '"' + (toks.length ? '' : ' disabled') + '>가격 문자 복사</button>'
+        + '</div>'
+        + '<div class="rstat" hidden></div>'
         + '</div>';
     });
     html += '</div>';
   });
   list.innerHTML = html;
+  Array.prototype.forEach.call(list.querySelectorAll('.bcard'), syncCard);
   var gItems = GUIDES.filter(function(it){
     if (!fl) return true;
     return (it.name + it.keywords).toLowerCase().replace(/\s+/g, '').indexOf(fl) >= 0;
@@ -155,10 +293,41 @@ function render(filter){
   guidesEl.innerHTML = gh;
 }
 document.getElementById('list').addEventListener('click', function(e){
-  var m = e.target.closest('[data-msg]');
-  if (m){ var n = m.getAttribute('data-msg'); copyText(makeMsg(n), '✅ ' + n + ' 문자 복사 완료!'); return; }
-  var u = e.target.closest('[data-url]');
-  if (u){ var n2 = u.getAttribute('data-url'); copyText(BASE + n2, '🔗 ' + n2 + ' 링크만 복사!'); }
+  var t = e.target;
+  if (!t || !t.closest) return;
+  var card = t.closest('.bcard');
+  var toks = card ? parseRoomInput(card.querySelector('.rin').value) : [];
+  var m = t.closest('[data-msg]');
+  if (m){
+    var n = m.getAttribute('data-msg');
+    if (toks.length) copyText(makeFilteredMsg(n, toks), '✅ ' + n + ' ' + tokenLabels(n, toks) + ' 문자 복사 완료!');
+    else copyText(makeMsg(n), '✅ ' + n + ' 문자 복사 완료!');
+    return;
+  }
+  var u = t.closest('[data-url]');
+  if (u){
+    var n2 = u.getAttribute('data-url');
+    copyText(fullLink(n2, toks), '🔗 ' + n2 + (toks.length ? ' ' + tokenLabels(n2, toks) : '') + ' 링크만 복사!');
+    return;
+  }
+  var p = t.closest('[data-price]');
+  if (p){
+    var n3 = p.getAttribute('data-price');
+    if (!toks.length){ showToast('방 번호를 먼저 입력해 주세요'); return; }
+    var res = lookupRooms(n3, toks);
+    if (!res.found.length){ showToast('⚠️ ' + res.missing.map(roomTokLabel).join('·') + ' 방 정보를 찾지 못했어요'); return; }
+    var lbl = res.found.map(function(r){ return roomLabelOf(r[0]); }).join('·');
+    var msg = makePriceMsg(n3, toks);
+    copyText(msg, res.missing.length ? ('✅ ' + lbl + ' 가격 복사 완료! (' + res.missing.map(roomTokLabel).join('·') + ' 없음)') : ('✅ ' + lbl + ' 가격 복사 완료!'));
+  }
+});
+document.getElementById('list').addEventListener('input', function(e){
+  var t = e.target;
+  if (!t || !t.classList || !t.classList.contains('rin')) return;
+  var card = t.closest('.bcard');
+  if (!card) return;
+  ROOM_INPUTS[card.getAttribute('data-branch') || ''] = t.value;
+  syncCard(card);
 });
 document.getElementById('guides').addEventListener('click', function(e){
   var m = e.target.closest('[data-guide-msg]');

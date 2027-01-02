@@ -458,6 +458,10 @@ button{font-family:inherit}
 /* 아주 좁은 화면(320px대) — 링크 알약 글씨 살짝 축소로 잘림 방지 */
 @media (max-width:340px){.b-links{gap:3px}.b-link{font-size:10px;letter-spacing:-.5px;padding:4px 2px}.room-spec{font-size:10.5px}.room-badge{font-size:9.5px}.b-cta-pick{font-size:10.5px}.b-sms-in{font-size:11.5px}}
 
+/* 방 필터(?r=) 안내 */
+.room-none{margin:4px 0 2px;padding:9px 11px;border-radius:10px;background:#FDF3EE;border:1.2px solid #EFC7B6;font-size:12.5px;font-weight:800;color:#8A3B2A;text-align:center;line-height:1.45;word-break:keep-all}
+.room-note{font-size:11px;font-weight:700;color:#8A5A12;margin:4px 0 2px;line-height:1.4;word-break:keep-all}
+
 </style>
 <body>
 <div class="app">
@@ -533,7 +537,7 @@ var chat = $('#chat');
 var inputForm = $('#inputForm');
 var input = $('#chatInput');
 var homeBtn = $('#homeBtn');
-var state = { branch: '', sel: null };
+var state = { branch: '', sel: null, roomFilter: null };
 var busy = false;
 var sleep = function(ms){ return new Promise(function(r){ setTimeout(r, ms); }); };
 
@@ -638,6 +642,82 @@ function smsHref(branch, room, dateVal, timeVal){
     + '· 시간 : ' + fmtVisitTime(timeVal);
   var ios = /iPhone|iPad|iPod/i.test(navigator.userAgent || '');
   return 'sms:' + PHONE_RAW + (ios ? '&' : '?') + 'body=' + encodeURIComponent(body);
+}
+
+/* ─────────── room filter (?r=10,11) ─────────── */
+function normRoomToken(s){
+  var t = String(s == null ? '' : s).toUpperCase().replace(/ROOM/g, '').replace(/[^0-9A-Z]/g, '');
+  if (!t) return '';
+  if (/^\d+$/.test(t)) return String(parseInt(t, 10));
+  var m = t.match(/^([A-Z]+)0*(\d+)$/);
+  if (m) return m[1] + String(parseInt(m[2], 10));
+  return t;
+}
+function parseRoomFilter(raw){
+  var s = String(raw == null ? '' : raw).replace(/번/g, ' ');
+  var parts = s.split(/[^0-9A-Za-z]+/);
+  var out = [], seen = {};
+  for (var i = 0; i < parts.length; i++){
+    var p = parts[i];
+    if (!/[0-9]/.test(p)) continue;
+    var t = normRoomToken(p);
+    if (!t || seen[t]) continue;
+    seen[t] = true; out.push(t);
+  }
+  return out;
+}
+function roomTokLabel(tok){
+  return /^\d+$/.test(tok) ? (tok + '번') : tok;
+}
+function activeRoomFilter(b){
+  if (!state.roomFilter || !state.roomFilter.length) return null;
+  if (state.lockedBranch && (!b || b.id !== state.lockedBranch)) return null;
+  return state.roomFilter;
+}
+function roomAllowed(b, r){
+  var f = activeRoomFilter(b);
+  if (!f) return true;
+  return f.indexOf(normRoomToken(r && r.id)) >= 0;
+}
+/* ?r= 로 들어온 방만 남기고 나머지 방 카드·안내를 정리 */
+function applyRoomFilter(html, b){
+  var tokens = activeRoomFilter(b);
+  if (!tokens || !tokens.length || !html) return html;
+  var tmp = document.createElement('div');
+  tmp.innerHTML = html;
+  var picks = tmp.querySelectorAll('.room-pick');
+  var seen = {}, kept = 0, last = null;
+  Array.prototype.forEach.call(picks, function(el){
+    var rid = el.getAttribute('data-pick-room') || '';
+    var key = normRoomToken(rid);
+    if (!rid || tokens.indexOf(key) < 0 || seen[key]){
+      el.parentNode.removeChild(el);
+      return;
+    }
+    seen[key] = true; kept++; last = el;
+  });
+  var missing = tokens.filter(function(t){ return !seen[t]; });
+  var sec = tmp.querySelector('.b-sec');
+  var hint = tmp.querySelector('.pick-hint');
+  if (kept){
+    if (sec) sec.textContent = '문의하신 방 (' + kept + '실)';
+    if (missing.length && last){
+      var note = document.createElement('div');
+      note.className = 'room-note';
+      note.textContent = '※ ' + missing.map(roomTokLabel).join(' · ') + ' 방은 현재 공실 목록에 없습니다.';
+      last.parentNode.insertBefore(note, last.nextSibling);
+    }
+  } else {
+    if (hint) hint.parentNode.removeChild(hint);
+    if (sec){
+      sec.textContent = '문의하신 방';
+      var none = document.createElement('div');
+      none.className = 'room-none';
+      none.textContent = '해당 방 번호를 찾지 못했습니다.';
+      sec.parentNode.insertBefore(none, sec.nextSibling);
+    }
+  }
+  return tmp.innerHTML;
 }
 
 /* ─────────── buttons ─────────── */
@@ -771,7 +851,7 @@ function branchReply(id){
   var b = BY_ID[id];
   state.branch = b.name;
   // 방문 예약 안내·문자 보내기는 지점 카드 안에 항상 들어 있으므로 다른 지점 버튼만 붙인다
-  return { html: b.html, buttons: [{label: '다른 지점 보기', act: 'other'}], branchName: b.name };
+  return { html: applyRoomFilter(b.html, b), buttons: [{label: '다른 지점 보기', act: 'other'}], branchName: b.name };
 }
 function visitReply(branch){
   var html = '<div class="b-head"><div class="b-title">📍 SMC음악연습실 방문 예약 안내</div></div>'
@@ -786,7 +866,7 @@ function allRooms(ids){
   var out = [];
   (ids || ALL_IDS).forEach(function(id){
     var b = BY_ID[id];
-    b.rooms.forEach(function(r){ out.push({b: b, r: r}); });
+    b.rooms.forEach(function(r){ if (roomAllowed(b, r)) out.push({b: b, r: r}); });
   });
   return out;
 }
@@ -807,8 +887,10 @@ function vacancyReply(bid){
   var body = '';
   if (bid){
     var b0 = BY_ID[bid];
+    var rms0 = b0.rooms.filter(function(r){ return roomAllowed(b0, r); });
     body = '<div class="b-greet"><b>' + esc(b0.name) + '</b> 현재 공실 목록입니다.</div>';
-    body += b0.vacant ? '<div class="b-names" style="margin-top:4px">' + b0.rooms.map(function(r){ return esc(r.id); }).join(' · ') + '</div>' : '';
+    if (rms0.length) body += '<div class="b-names" style="margin-top:4px">' + rms0.map(function(r){ return esc(r.id); }).join(' · ') + '</div>';
+    else if (b0.vacant) body += '<div class="b-info-line">해당 방 번호를 찾지 못했습니다.</div>';
   } else {
     body = '<div class="b-greet">현재 4개 지점 예약 가능한 공실입니다.</div>';
     list.forEach(function(id){ body += vacLine(BY_ID[id]); });
@@ -1639,6 +1721,9 @@ function findBranchFromQuery(){
       var b = BRANCHES[i];
       if (b.name.replace(/\s+/g, '').toLowerCase() === clean) return b;
     }
+    for (var sIdx = 0; sIdx < BRANCHES.length; sIdx++){
+      if (String(BRANCHES[sIdx].slug || '').toLowerCase() === clean) return BRANCHES[sIdx];
+    }
     for (var j = 0; j < ALIAS_PAIRS.length; j++){
       if (ALIAS_PAIRS[j].alias === clean) return BY_ID[ALIAS_PAIRS[j].id];
     }
@@ -1654,6 +1739,9 @@ function findBranchFromQuery(){
   } catch (err){}
   return null;
 }
+var startRoomFilter = [];
+try { startRoomFilter = parseRoomFilter(new URLSearchParams(window.location.search).get('r') || ''); } catch(e){}
+if (startRoomFilter.length) state.roomFilter = startRoomFilter;
 if (window.__SMC_SINGLE__){
   var sb = BRANCHES[0];
   state.branch = sb.id;
@@ -1683,7 +1771,7 @@ if (window.__SMC_SINGLE__){
   }
 }
 document.documentElement.setAttribute('data-ready', '1');
-window.SMC_DEBUG = { routeText: routeText, extractQuery: extractQuery, smsHref: smsHref };
+window.SMC_DEBUG = { routeText: routeText, extractQuery: extractQuery, smsHref: smsHref, parseRoomFilter: parseRoomFilter, normRoomToken: normRoomToken, state: state };
 })();
 
 </script>

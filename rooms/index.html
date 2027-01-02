@@ -158,6 +158,8 @@ button{font-family:inherit}
 .b-disc-t{font-size:11.5px;font-weight:800;color:#9A5B00;letter-spacing:0.2px;margin-bottom:2px}
 .b-closed-t{font-size:13.5px;font-weight:700;color:var(--ink-2)}
 .b-closed-s{font-size:12px;color:var(--muted);margin-top:1px}
+.b-room-none{margin:4px 0 2px;padding:9px 11px;border-radius:10px;background:#FDF3EE;border:1.2px solid #EFC7B6;font-size:12.5px;font-weight:800;color:#8A3B2A;text-align:center;line-height:1.45;word-break:keep-all}
+.b-room-note{font-size:11px;font-weight:700;color:#8A5A12;margin-top:4px;line-height:1.4;word-break:keep-all}
 .b-cta-main{font-size:13px;font-weight:700;color:#1F241D;text-align:center;line-height:1.45}
 .b-visit-callout{margin:2px 0 9px;padding:10px 12px 9px 14px;border-radius:12px;background:linear-gradient(160deg,#FFF9EC,#FFF1D2);border:1.5px solid #E6BC63;border-left:5px solid #5E7355;box-shadow:0 2px 9px rgba(170,125,30,.13);text-align:center;word-break:keep-all}
 .b-visit-callout .vc-l1{display:block;font-size:13.5px;font-weight:800;color:#3E2B06;line-height:1.5;letter-spacing:-.25px;white-space:nowrap}
@@ -408,7 +410,7 @@ var chat = $('#chat');
 var inputForm = $('#inputForm');
 var input = $('#chatInput');
 var homeBtn = $('#homeBtn');
-var state = { branch: '' };
+var state = { branch: '', roomFilter: null };
 var busy = false;
 var sleep = function(ms){ return new Promise(function(r){ setTimeout(r, ms); }); };
 
@@ -550,6 +552,94 @@ function smsHref(branch, room){
     + '· 시간 : ';
   var ios = /iPhone|iPad|iPod/i.test(navigator.userAgent || '');
   return 'sms:' + PHONE_RAW + (ios ? '&' : '?') + 'body=' + encodeURIComponent(body);
+}
+
+/* ─────────── room filter (?r=12,33) ─────────── */
+function normRoomToken(s){
+  var t = String(s == null ? '' : s).toUpperCase().replace(/ROOM/g, '').replace(/[^0-9A-Z]/g, '');
+  if (!t) return '';
+  if (/^\d+$/.test(t)) return String(parseInt(t, 10));
+  var m = t.match(/^([A-Z]+)0*(\d+)$/);
+  if (m) return m[1] + String(parseInt(m[2], 10));
+  return t;
+}
+function parseRoomFilter(raw){
+  var s = String(raw == null ? '' : raw).replace(/번/g, ' ');
+  var parts = s.split(/[^0-9A-Za-z]+/);
+  var out = [], seen = {};
+  for (var i = 0; i < parts.length; i++){
+    var p = parts[i];
+    if (!/[0-9]/.test(p)) continue;
+    var t = normRoomToken(p);
+    if (!t || seen[t]) continue;
+    seen[t] = true; out.push(t);
+  }
+  return out;
+}
+function roomTokLabel(tok){
+  return /^\d+$/.test(tok) ? (tok + '번') : tok;
+}
+function activeRoomFilter(b){
+  if (!state.roomFilter || !state.roomFilter.length) return null;
+  if (state.lockedBranch && (!b || b.id !== state.lockedBranch)) return null;
+  return state.roomFilter;
+}
+function roomPassesFilter(b, r){
+  var f = activeRoomFilter(b);
+  if (!f) return true;
+  return f.indexOf(normRoomToken(r && r.id)) >= 0;
+}
+/* ?r= 로 들어온 방만 남기고 나머지 방 카드·안내를 정리 */
+function applyRoomFilter(html, b){
+  var tokens = activeRoomFilter(b);
+  if (!tokens || !tokens.length || !html) return html;
+  var tmp = document.createElement('div');
+  tmp.innerHTML = html;
+  var rooms = tmp.querySelectorAll('.b-room');
+  var seen = {}, kept = 0, last = null;
+  Array.prototype.forEach.call(rooms, function(el){
+    var nm = el.querySelector('.b-roomname');
+    var rid = nm ? nm.textContent.replace(/^[\s▪]+/, '').trim() : '';
+    var key = normRoomToken(rid);
+    if (!rid || tokens.indexOf(key) < 0 || seen[key]){
+      el.parentNode.removeChild(el);
+      return;
+    }
+    seen[key] = true; kept++; last = el;
+  });
+  var missing = tokens.filter(function(t){ return !seen[t]; });
+  var sec = tmp.querySelector('.b-sec');
+  if (kept){
+    if (sec) sec.textContent = '문의하신 방 (' + kept + '실 · 기본금액)';
+    if (missing.length && last){
+      var note = document.createElement('div');
+      note.className = 'b-room-note';
+      note.textContent = '※ ' + missing.map(roomTokLabel).join(' · ') + ' 방은 현재 공실 목록에 없습니다.';
+      last.parentNode.insertBefore(note, last.nextSibling);
+    }
+  } else {
+    var ct = tmp.querySelector('.b-closed-t');
+    var cs = tmp.querySelector('.b-closed-s');
+    if (sec){
+      sec.textContent = '문의하신 방';
+      var none = document.createElement('div');
+      none.className = 'b-room-none';
+      none.textContent = '해당 방 번호를 찾지 못했습니다.';
+      sec.parentNode.insertBefore(none, sec.nextSibling);
+    } else if (ct){
+      var h2 = document.createElement('div');
+      h2.className = 'b-sec';
+      h2.textContent = '문의하신 방';
+      var n2 = document.createElement('div');
+      n2.className = 'b-room-none';
+      n2.textContent = '해당 방 번호를 찾지 못했습니다.';
+      ct.parentNode.insertBefore(h2, ct);
+      ct.parentNode.insertBefore(n2, ct);
+      ct.parentNode.removeChild(ct);
+      if (cs) cs.parentNode.removeChild(cs);
+    }
+  }
+  return tmp.innerHTML;
 }
 
 /* ─────────── buttons ─────────── */
@@ -737,10 +827,12 @@ function pickableHtml(b){
   var tmp = document.createElement('div');
   tmp.innerHTML = b.html;
   var rooms = tmp.querySelectorAll('.b-room');
+  var pickCount = 0;
   Array.prototype.forEach.call(rooms, function(el){
     var nm = el.querySelector('.b-roomname');
     var rid = nm ? nm.textContent.replace(/^[\s▪]+/, '').trim() : '';
     if (!rid) return;
+    pickCount++;
     // 안에 기간 선택 버튼(data-term)을 넣어야 해서 바깥은 role="button" div로 둔다
     var card = document.createElement('div');
     card.className = 'b-room b-room-pick';
@@ -763,7 +855,7 @@ function pickableHtml(b){
     el.parentNode.replaceChild(card, el);
   });
   var sec = tmp.querySelector('.b-sec');
-  if (sec){
+  if (sec && pickCount){
     var hint = document.createElement('div');
     hint.className = 'b-pick-hint';
     hint.textContent = '👇 보고 싶으신 방과 희망하시는 계약 기간을 눌러 주세요';
@@ -788,7 +880,12 @@ function branchReply(id, hlRows){
       return '<div class="hl-row"><span class="hl-k">' + esc(h.k) + '</span><span class="hl-v">' + h.v + '</span></div>';
     }).join('') + '</div>';
   }
-  return { html: hl + pickableHtml(withBranchFacts(b)), buttons: branchButtons(b.name), branchName: b.name };
+  var facts = withBranchFacts(b);
+  if (facts && facts.html && facts !== b){
+    var fh = applyRoomFilter(facts.html, b);
+    if (fh !== facts.html) facts.html = fh;
+  }
+  return { html: hl + pickableHtml(facts), buttons: branchButtons(b.name), branchName: b.name };
 }
 function visitReply(branch){
   var html = '<div class="b-head"><div class="b-title">📍 SMC음악연습실 방문 예약 안내</div></div>'
@@ -919,6 +1016,16 @@ function floorHeatReply(){
   return topicReply('🔥 바닥난방 안내', body);
 }
 function vacancyReply(){
+  var fb = state.lockedBranch ? BY_ID[state.lockedBranch] : null;
+  var ff = fb ? activeRoomFilter(fb) : null;
+  if (fb && ff && ff.length){
+    var frs = fb.rooms.filter(function(r){ return roomPassesFilter(fb, r); });
+    var fbBody = '<div class="b-greet"><b>' + esc(fb.name) + '</b> 문의하신 방 현재 예약 가능 현황입니다.</div>';
+    if (frs.length) fbBody += groupRoomsHtml(frs.map(function(r){ return {b: fb, r: r}; }));
+    else fbBody += '<div class="b-info-line">해당 방 번호를 찾지 못했습니다.</div>';
+    fbBody += '<div class="b-info-line">※ 문의하신 방 기준으로만 안내합니다.</div>';
+    return topicReply('✅ 공실 현황', fbBody, stdButtons());
+  }
   var body = '<div class="b-greet">현재 ' + BRANCHES.length + '개 지점 · 총 <b>' + TOTAL_VACANT + '실</b> 예약 가능합니다.</div>';
   ['region-west', 'region-east', 'region-capital'].forEach(function(gid){
     var G = GROUPS[gid];
@@ -939,7 +1046,7 @@ function allRooms(ids){
   var out = [];
   (ids || ALL_IDS).forEach(function(id){
     var b = BY_ID[id];
-    b.rooms.forEach(function(r){ out.push({b: b, r: r}); });
+    b.rooms.forEach(function(r){ if (roomPassesFilter(b, r)) out.push({b: b, r: r}); });
   });
   return out;
 }
@@ -1682,6 +1789,9 @@ var startBranch = findBranchFromQuery();
 if (startBranch){
   state.branch = startBranch.id;
   state.lockedBranch = startBranch.id;
+  var startRooms = [];
+  try { startRooms = parseRoomFilter(new URLSearchParams(window.location.search).get('r') || ''); } catch(e){}
+  if (startRooms.length) state.roomFilter = startRooms;
   var styleLock = document.createElement('style');
   styleLock.textContent = '#homeBtn, .qrs button[data-act="other"], .qrs button[data-act="visit"], .chip-other { display:none !important; }';
   document.head.appendChild(styleLock);
@@ -1697,7 +1807,7 @@ if (startBranch){
   addBot(welcome());
 }
 document.documentElement.setAttribute('data-ready', '1');
-window.SMC_DEBUG = { routeText: routeText, extractQuery: extractQuery };
+window.SMC_DEBUG = { routeText: routeText, extractQuery: extractQuery, parseRoomFilter: parseRoomFilter, normRoomToken: normRoomToken };
 })();
 </script>
 </body>
