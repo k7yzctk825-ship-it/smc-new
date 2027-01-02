@@ -232,8 +232,7 @@ function makeFilteredMsg(name, toks){
   var rr = resolveRoom(name, toks);
   var head = rr.found.length ? rr.foundLabels : rr.missingLabels;
   var msg = 'SMC음악연습실 ' + name + '\n'
-    + '문의하신 ' + roomLabelsTxt(head) + ' 방 안내드립니다!\n'
-    + '실시간 공실·가격·할인 정보 👇\n\n'
+    + '문의하신 ' + roomLabelsTxt(head) + ' 방 안내드립니다!\n\n'
     + fullLink(name, rr.linkToks) + '\n\n';
   if (rr.found.length && rr.missing.length){
     msg += '현재 ' + rr.foundLabels.join('·') + ' 방만 공실입니다! (' + rr.missingLabels.join('·') + ' 방은 공실 아님)\n\n';
