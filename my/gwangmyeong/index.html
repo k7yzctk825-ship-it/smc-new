@@ -121,11 +121,11 @@ button{font-family:inherit}
 
 /* ── bubble content ───────────────────── */
 .b-greet{font-size:13.5px;line-height:1.62}
-.b-head{margin-bottom:5px}
+.b-head{margin-bottom:3px}
 .b-title{font-size:14px;font-weight:700;letter-spacing:-.2px;line-height:1.4}
 .b-when{font-size:12px;color:var(--amber);font-weight:600;margin-top:2px}
-.b-kvs{margin-top:2px}
-.b-kv{display:flex;gap:8px;font-size:12.5px;line-height:1.55;margin-top:3px}
+.b-kvs{margin-top:0}
+.b-kv{display:flex;gap:8px;font-size:12.5px;line-height:1.42;margin-top:1px}
 .b-kv .k{flex:none;width:44px;color:var(--sage);font-weight:700;letter-spacing:-.2px;white-space:nowrap}
 .b-kv .v{color:var(--ink-2);word-break:keep-all}
 .b-maprow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:4px}
@@ -134,9 +134,9 @@ button{font-family:inherit}
 .b-map:active{background:var(--sage-soft);border-color:#A9BC9F}
 .b-place{background:#EFEBE0;border:1px solid #D6CEC0;color:#4A4436}
 .b-place:active{background:#E6E0D0;border-color:#C4BAA6}
-.b-hr{height:1px;background:var(--line);margin:9px 0 8px}
-.b-sec{font-size:11.5px;font-weight:700;color:var(--sage);letter-spacing:.1px;margin:9px 0 3px}
-.b-room{padding:6px 0 7px;border-bottom:1px dashed var(--line)}
+.b-hr{height:1px;background:var(--line);margin:6px 0 5px}
+.b-sec{font-size:11.5px;font-weight:700;color:var(--sage);letter-spacing:.1px;margin:7px 0 2px}
+.b-room{padding:4px 0 5px;border-bottom:1px dashed var(--line)}
 .b-room:last-child{border-bottom:0;padding-bottom:2px}
 .b-roomname{font-size:13px;font-weight:700;letter-spacing:.1px}
 .b-moveout{display:inline-block;margin-top:4px;font-size:11px;font-weight:700;color:#8A5A12;background:#FFF1D6;border:1px solid #E9CF9A;border-radius:999px;padding:2px 8px;letter-spacing:-.1px;line-height:1.5}
@@ -147,7 +147,7 @@ button{font-family:inherit}
 .b-piano-s{font-size:11.5px;color:var(--muted);margin-top:1px}
 .b-note{margin:8px 0 2px;padding:8px 10px;border-radius:10px;font-size:12px;line-height:1.5}
 .b-construct{background:var(--amber-soft);border:1px solid #EEDCBC;color:#7A5416}
-.b-discount{margin-top:10px;font-size:13px;font-weight:700;color:#7A4B00;background:#FFF4DC;border:1.5px solid #E5B95C;padding:10px 12px;border-radius:11px;line-height:1.55;box-shadow:0 1px 4px rgba(200,140,20,0.12)}
+.b-discount{margin-top:8px;font-size:13px;font-weight:700;color:#7A4B00;background:#FFF4DC;border:1.5px solid #E5B95C;padding:8px 10px;border-radius:11px;line-height:1.5;box-shadow:0 1px 4px rgba(200,140,20,0.12)}
 .b-disc-t{font-size:11.5px;font-weight:800;color:#9A5B00;letter-spacing:0.2px;margin-bottom:2px}
 .b-closed-t{font-size:13.5px;font-weight:700;color:var(--ink-2)}
 .b-closed-s{font-size:12px;color:var(--muted);margin-top:1px}
@@ -215,16 +215,17 @@ button{font-family:inherit}
   flex:none;background:rgba(250,248,243,.95);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
   border-top:1px solid var(--line);padding:9px 12px calc(7px + env(safe-area-inset-bottom, 0px));z-index:6;
 }
+.input-ic{flex:none;font-size:14px;line-height:1;margin-right:1px;-webkit-user-select:none;user-select:none}
 .inputbar{
-  display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line-2);border-radius:999px;
-  padding:4px 5px 4px 14px;box-shadow:0 2px 8px rgba(60,52,34,.06);transition:border-color .15s,box-shadow .15s;
+  display:flex;align-items:center;gap:6px;background:#FFFFFF;border:1.5px solid #AEB9A6;border-radius:999px;
+  padding:4px 5px 4px 14px;box-shadow:0 2px 8px rgba(45,60,38,.08);transition:border-color .15s,box-shadow .15s;
 }
 .inputbar:focus-within{border-color:#A9BC9F;box-shadow:0 0 0 3px rgba(94,115,85,.13)}
 .chat-input{
   flex:1;min-width:0;border:0;outline:0;background:transparent;font-family:inherit;
   font-size:14px;color:var(--ink);padding:8px 0;letter-spacing:-.1px;
 }
-.chat-input::placeholder{color:#A3A196;font-size:11.5px;letter-spacing:-.2px}
+.chat-input::placeholder{color:#6E7668;font-size:11.5px;font-weight:500;letter-spacing:-.2px}
 .send-btn{
   flex:none;width:38px;height:38px;border-radius:50%;border:0;
   background:linear-gradient(160deg,#66795C,#54684D);color:#fff;
@@ -288,10 +289,10 @@ button{font-family:inherit}
 .qrs + .qrs{margin-top:5px}
 
 /* 2) 클릭하는 외부 링크 버튼 3개 (한 줄 · 부티크 호텔/에이솝풍 아이보리 알약 버튼 · 지점명 바로 아래) */
-.b-links{display:flex;gap:5px;margin-top:6px}
+.b-links{display:flex;gap:4px;margin-top:3px}
 .b-link{
-  flex:1 1 0;min-width:0;min-height:28px;display:inline-flex;align-items:center;justify-content:center;gap:2px;
-  padding:4px 6px;border-radius:999px;
+  flex:1 1 0;min-width:0;min-height:26px;display:inline-flex;align-items:center;justify-content:center;gap:2px;
+  padding:2px 6px;border-radius:999px;
   background:#FFFDF9;border:1px solid #C9C3B8;color:#1E2421;
   font-size:11.5px;font-weight:600;letter-spacing:-.3px;text-decoration:none;white-space:nowrap;line-height:1.2;
   box-shadow:0 1px 3px rgba(24,28,24,.08);
@@ -301,7 +302,7 @@ button{font-family:inherit}
 .b-link-ic{font-size:11px;font-weight:700;color:#5A6B52;line-height:1;margin-left:1px}
 
 /* 3.5) 장기계약 할인 박스 (도면 바로 아래 · 위탁 rooms/와 동일 스타일) */
-.b-discount{margin:2px 0 7px;font-size:13px;font-weight:700;color:#7A4B00;background:#FFF4DC;border:1.5px solid #E5B95C;padding:8px 10px;border-radius:11px;line-height:1.5;box-shadow:0 1px 4px rgba(200,140,20,0.12)}
+.b-discount{margin:2px 0 5px;font-size:13px;font-weight:700;color:#7A4B00;background:#FFF4DC;border:1.5px solid #E5B95C;padding:6px 9px;border-radius:11px;line-height:1.45;box-shadow:0 1px 4px rgba(200,140,20,0.12)}
 .b-disc-t{font-size:11.5px;font-weight:800;color:#9A5B00;letter-spacing:0.2px;margin-bottom:2px}
 
 /* 4) 정보 리스트 (주소 · 주차 · 보증금 · 편의 · 이용 시간 · 악기 — 테두리 없는 평면 텍스트 · 13px 고대비) */
@@ -317,19 +318,19 @@ button{font-family:inherit}
 .b-avr-d{font-size:11px;color:#57534E;line-height:1.45;margin-top:1px;word-break:keep-all;letter-spacing:-.15px}
 
 /* 6) 도면 (컴팩트 카드 · 탭 확대) */
-.bp{margin-top:7px;padding-top:6px;border-top:1px solid var(--line)}
-.bp-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:4px}
+.bp{margin-top:5px;padding-top:5px;border-top:1px solid var(--line)}
+.bp-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:3px}
 .bp-t{font-size:12px;font-weight:800;color:var(--sage-deep);letter-spacing:-.1px}
 .bp-sub{font-size:10.5px;color:var(--muted)}
 .bp-item{border-radius:10px}
-.bp-item img{height:110px}
-.bp-cap{padding:12px 6px 4px;font-size:10.5px}
+.bp-item img{height:94px}
+.bp-cap{padding:9px 6px 3px;font-size:10.5px}
 
 /* 7) 현재 입실 가능한 방 */
-.b-sec{font-size:12px;font-weight:800;color:var(--sage-deep);letter-spacing:-.1px;margin:7px 0 2px}
-.pick-hint{font-size:11px;font-weight:700;color:#334155;background:var(--sage-soft-2);border:1px dashed #C4D4BB;border-radius:8px;padding:3px 8px;margin:0 0 4px;line-height:1.35;word-break:keep-all}
+.b-sec{font-size:12px;font-weight:800;color:var(--sage-deep);letter-spacing:-.1px;margin:5px 0 2px}
+.pick-hint{font-size:11px;font-weight:700;color:#334155;background:var(--sage-soft-2);border:1px dashed #C4D4BB;border-radius:8px;padding:2px 8px;margin:0 0 3px;line-height:1.35;word-break:keep-all}
 .room-pick{
-  display:flex;align-items:flex-start;gap:6px;width:100%;margin:0 0 4px;padding:5px 7px;
+  display:flex;align-items:flex-start;gap:6px;width:100%;margin:0 0 3px;padding:4px 7px;
   border:1.5px solid #E6DFD0;border-radius:10px;background:#FCFBF7;text-align:left;
   font-family:inherit;color:var(--ink);cursor:pointer;-webkit-appearance:none;appearance:none;
   box-sizing:border-box;-webkit-tap-highlight-color:transparent;
@@ -349,9 +350,9 @@ button{font-family:inherit}
 .room-pg{margin-left:auto;font-size:11px;font-weight:700;color:#7A6A48;white-space:nowrap}
 /* 방 상단 1줄 병합 — 치수·창문·옵션은 11px #64748B, 남는 폭에 맞춰 필요할 때만 깔끔 wrap */
 .room-spec{flex:1 1 0;min-width:0;font-size:11px;color:#64748B;margin-top:0;line-height:1.35;word-break:keep-all;white-space:normal}
-.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:4px}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:3px}
 .price-grid.three{grid-template-columns:repeat(3,1fr)}
-.pr{display:block;box-sizing:border-box;width:100%;margin:0;background:#fff;border:1px solid #E7DCC4;border-radius:7px;padding:3px 4px;text-align:center;min-width:0;
+.pr{display:block;box-sizing:border-box;width:100%;margin:0;background:#fff;border:1px solid #E7DCC4;border-radius:7px;padding:2px 4px;text-align:center;min-width:0;
   font-family:inherit;color:inherit;line-height:normal;cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent;
   box-shadow:0 1px 2px rgba(0,0,0,.05);
   transition:background .12s,border-color .12s,box-shadow .12s,transform .08s}
@@ -368,16 +369,16 @@ button{font-family:inherit}
 .pr[aria-pressed="true"] .pr-v{color:#233420}
 
 /* 8) 방문 예약 안내 + 문자 보내기 (항상 표시) */
-.b-cta{margin-top:8px;padding-top:6px;border-top:1px solid var(--line)}
+.b-cta{margin-top:6px;padding-top:5px;border-top:1px solid var(--line)}
 .b-cta-main{font-size:13px;font-weight:700;color:#1F241D;text-align:center;line-height:1.45}
-.b-visit-callout{margin:2px 0 9px;padding:10px 12px 9px 14px;border-radius:12px;background:linear-gradient(160deg,#FFF9EC,#FFF1D2);border:1.5px solid #E6BC63;border-left:5px solid #5E7355;box-shadow:0 2px 9px rgba(170,125,30,.13);text-align:center;word-break:keep-all}
+.b-visit-callout{margin:1px 0 6px;padding:7px 10px 6px 12px;border-radius:12px;background:linear-gradient(160deg,#FFF9EC,#FFF1D2);border:1.5px solid #E6BC63;border-left:5px solid #5E7355;box-shadow:0 2px 9px rgba(170,125,30,.13);text-align:center;word-break:keep-all}
 .b-visit-callout .vc-l1{display:block;font-size:13.5px;font-weight:800;color:#3E2B06;line-height:1.5;letter-spacing:-.25px;white-space:nowrap}
 .b-visit-callout .vc-l2{display:block;font-size:14px;font-weight:800;color:#8A4B00;line-height:1.5;letter-spacing:-.25px;white-space:nowrap;margin-top:1px}
 .b-visit-callout .vc-heart{color:#D2495B;font-weight:900}
 @media (max-width:340px){.b-visit-callout{padding:8px 8px 8px 10px}.b-visit-callout .vc-l1{font-size:12px}.b-visit-callout .vc-l2{font-size:12.5px}}
-.b-cta-pick{font-size:11.5px;color:#475569;text-align:center;margin:4px 0 6px;white-space:nowrap}
+.b-cta-pick{font-size:11.5px;color:#475569;text-align:center;margin:2px 0 4px;white-space:nowrap}
 .b-sms-note{font-size:10.5px;color:#64748B;text-align:center;line-height:1.4;margin-top:4px}
-.b-cta-phone{font-size:13px;color:var(--ink);margin-top:4px;font-weight:700}
+.b-cta-phone{font-size:13px;color:var(--ink);margin-top:3px;font-weight:700}
 .b-cta-phone strong{color:var(--sage-deep);font-weight:800;letter-spacing:.1px}
 .b-cta-box{margin-top:3px;padding:3px 2px;border:0;border-radius:0;background:transparent;color:#64748B;font-size:11px;font-weight:500;line-height:1.5;letter-spacing:-.1px}
 .b-sms-in{
@@ -393,15 +394,15 @@ button{font-family:inherit}
 .i-sms{width:17px;height:17px;flex:none}
 
 /* 9) 사진 갤러리 (3열 · 라이트박스) */
-.gal{margin-top:8px;padding-top:7px;border-top:1px solid var(--line)}
+.gal{margin-top:6px;padding-top:5px;border-top:1px solid var(--line)}
 .gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
-.gitem{position:relative;display:block;width:100%;padding:0;border:1px solid var(--line-2);border-radius:9px;overflow:hidden;background:#EFECE4;cursor:pointer;aspect-ratio:4/3;-webkit-appearance:none;appearance:none}
+.gitem{position:relative;display:block;width:100%;padding:0;border:1px solid var(--line-2);border-radius:9px;overflow:hidden;background:#EFECE4;cursor:pointer;aspect-ratio:3/2;-webkit-appearance:none;appearance:none}
 .gitem img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .2s}
 .gitem:active img{transform:scale(1.04)}
 .gitem .gn{position:absolute;right:4px;bottom:3px;font-size:9.5px;font-weight:700;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.65);line-height:1}
 .gitem.grest{display:none}
 .gal-grid.open .gitem.grest{display:block}
-.gal-more{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;margin-top:5px;padding:7px 10px;border-radius:10px;border:1px solid var(--line-2);background:#fff;font-size:12px;font-weight:700;color:var(--ink-2);cursor:pointer;font-family:inherit}
+.gal-more{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;margin-top:4px;padding:5px 10px;border-radius:10px;border:1px solid var(--line-2);background:#fff;font-size:12px;font-weight:700;color:var(--ink-2);cursor:pointer;font-family:inherit}
 .gal-more:active{background:var(--sage-soft)}
 
 /* 라이트박스 좌우 넘김 */
@@ -460,15 +461,18 @@ button{font-family:inherit}
 /* 방 필터(?r=) 안내 */
 .room-none{margin:4px 0 2px;padding:9px 11px;border-radius:10px;background:#FDF3EE;border:1.2px solid #EFC7B6;font-size:12.5px;font-weight:800;color:#8A3B2A;text-align:center;line-height:1.45;word-break:keep-all}
 .room-note{font-size:11px;font-weight:700;color:#8A5A12;margin:4px 0 2px;line-height:1.4;word-break:keep-all}
-/* 입실 중인 방 참고 카드(현재 사용 중 · 기준 기본 금액만) */
-.room-ref{margin:0 0 4px;padding:6px 8px 7px;border:1.5px dashed #CFC8BA;border-radius:10px;background:#F4F1EA}
+/* 입실 중인 방 참고 카드(현재 사용 중 · 3단 가격 보기 전용) */
+.room-ref{margin:0 0 3px;padding:4px 7px 5px;border:1.5px dashed #CFC8BA;border-radius:10px;background:#F4F1EA}
 .room-ref .room-top{display:flex;align-items:center;flex-wrap:wrap;gap:3px 5px;line-height:1.25}
 .room-ref .room-id{flex:none;font-size:12.5px;font-weight:800;color:#5E6259;white-space:nowrap}
 .room-ref-badge{flex:none;font-size:10px;font-weight:800;color:#8A3B2A;background:#FDF3EE;border:1px solid #EFC7B6;border-radius:999px;padding:1px 6px;line-height:1.5;white-space:nowrap}
 .room-ref .room-spec{flex:1 1 100px;min-width:0;font-size:11px;color:#6E7368;line-height:1.35;word-break:keep-all}
-.room-ref-price{margin-top:3px;font-size:11px;font-weight:700;color:#5E6259}
-.room-ref-price b{font-size:12.5px;font-weight:800;color:#4A5F41;margin-left:2px}
-.room-ref-price span{font-weight:600;color:#8A867B;font-size:10px;margin-left:2px}
+.room-ref .price-grid{margin-top:3px}
+.room-ref .pr{background:#FBF9F4;border:1px dashed #CFC8BA;box-shadow:none;cursor:default;padding:2px 4px}
+.room-ref .pr:active{transform:none}
+.room-ref .pr .pr-k{color:#8A867B}
+.room-ref .pr .pr-k::before{display:none}
+.room-ref .pr .pr-v{color:#5E6259}
 
 /* ── 접근 안내 / 만료 화면 ─────────────── */
 .gate-screen{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:24px;background:var(--bg);color:var(--ink);text-align:center;z-index:100}
@@ -482,9 +486,9 @@ button{font-family:inherit}
 .gate-expired{font-size:15px;font-weight:700;line-height:1.6;color:var(--ink);word-break:keep-all}
 
 /* ── 방문 예약 문자 보내기 (프리미엄 세이지 버튼) · 방문 날짜·시간 선택 바텀시트 ── */
-.b-cta-pick{font-size:13.5px;color:#4A463B;font-weight:700;letter-spacing:-.2px;line-height:1.5;text-align:center;margin:2px 0 8px;white-space:normal;word-break:keep-all}
+.b-cta-pick{font-size:13.5px;color:#4A463B;font-weight:700;letter-spacing:-.2px;line-height:1.5;text-align:center;margin:2px 0 5px;white-space:normal;word-break:keep-all}
 .b-sms-in{
-  display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:50px;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:50px;
   padding:0 20px;border-radius:14px;box-sizing:border-box;margin-top:0;
   background:linear-gradient(135deg,#526849 0%,#3E5236 100%);
   border:1px solid rgba(255,255,255,.14);color:#FAF9F5;text-decoration:none;
@@ -494,9 +498,9 @@ button{font-family:inherit}
 }
 .b-sms-in:active{transform:scale(.985);opacity:.94}
 .b-sms-in > span{line-height:1.25;word-break:keep-all;min-width:0}
-.b-sms-in .i-sms{width:18px;height:18px;stroke-width:2.1;flex:none}
+.b-sms-in .i-sms{width:18px;height:18px;flex:none}
 .qr.wide.solid{
-  justify-content:center;gap:7px;text-align:center;min-height:50px;padding:0 20px;border-radius:14px;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;text-align:center;min-height:50px;padding:0 20px;border-radius:14px;
   background:linear-gradient(135deg,#526849 0%,#3E5236 100%);
   border:1px solid rgba(255,255,255,.14);color:#FAF9F5;
   font-size:15.5px;font-weight:800;letter-spacing:-.3px;line-height:1.25;
@@ -504,7 +508,7 @@ button{font-family:inherit}
   transition:transform .08s,opacity .12s;
 }
 .qr.wide.solid .qr-l{flex:none;text-align:center;min-width:0}
-.qr.wide.solid .i-sms{width:18px;height:18px;stroke-width:2.1;flex:none}
+.qr.wide.solid .i-sms{width:18px;height:18px;flex:none}
 .qr.wide.solid:active{transform:scale(.985);opacity:.94;background:linear-gradient(135deg,#4C6143 0%,#384A31 100%);border-color:rgba(255,255,255,.14);color:#FAF9F5}
 @media (max-width:340px){.b-cta-pick{font-size:12.5px}.b-sms-in,.qr.wide.solid{font-size:14px}}
 
@@ -528,8 +532,14 @@ body.vs-lock{overflow:hidden}
 .vs-q[aria-pressed="true"]{background:var(--sage-soft);border-color:var(--sage-deep);box-shadow:0 0 0 1px var(--sage-deep)}
 .vs-q[aria-pressed="true"] b{color:#22331F}
 .vs-q[aria-pressed="true"] small{color:#44563D}
-.vs-date{width:100%;box-sizing:border-box;padding:0 12px;border-radius:11px;border:1.5px solid #E4DDCC;background:#fff;color:var(--ink);font-family:inherit;font-size:14px;font-weight:700;letter-spacing:-.1px;height:42px;-webkit-appearance:none;appearance:none;margin-bottom:12px}
-.vs-date:focus-visible,.vs-time:focus-visible{outline:2px solid var(--sage);outline-offset:1px}
+.vs-date-box{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1.5px solid #D5CEC0;border-radius:12px;background:#fff;padding:0 14px;min-height:46px;cursor:pointer;margin:0 0 12px;box-sizing:border-box}
+.vs-date-box:focus-within{border-color:var(--sage);box-shadow:0 0 0 1px var(--sage)}
+.vs-date-lab{flex:none;font-size:13px;font-weight:800;color:#4A5F41;white-space:nowrap;letter-spacing:-.1px;cursor:pointer}
+.vs-date{flex:1;min-width:0;width:auto;height:44px;margin:0;padding:0 2px;border:0;border-radius:0;background:transparent;color:var(--ink);font-family:inherit;font-size:14px;font-weight:700;letter-spacing:-.1px;text-align:right;-webkit-appearance:none;appearance:none;outline:none;cursor:pointer;box-sizing:border-box}
+.vs-date::-webkit-date-and-time-value{text-align:right}
+.vs-date:focus-visible{outline:none}
+.vs-date-arrow{flex:none;font-size:11px;line-height:1;color:#6E7368;pointer-events:none}
+.vs-time:focus-visible{outline:2px solid var(--sage);outline-offset:1px}
 .vs-time-wrap{position:relative;margin-bottom:12px}
 .vs-time{width:100%;box-sizing:border-box;height:42px;padding:0 34px 0 12px;border-radius:11px;border:1.5px solid #E4DDCC;background:#fff;color:var(--ink);font-family:inherit;font-size:14px;font-weight:700;letter-spacing:-.1px;-webkit-appearance:none;appearance:none;cursor:pointer}
 .vs-time-wrap::after{content:"";position:absolute;right:14px;top:50%;width:7px;height:7px;border-right:2px solid var(--sage-deep);border-bottom:2px solid var(--sage-deep);transform:translateY(-70%) rotate(45deg);pointer-events:none}
@@ -537,7 +547,7 @@ body.vs-lock{overflow:hidden}
 .vs-preview.empty{color:#8B8574;font-weight:600;background:#F4F1EA;border-color:#D9D1C0}
 .vs-actions{display:flex;flex-direction:column;gap:8px}
 .vs-go{
-  display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:50px;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:50px;
   padding:0 20px;border-radius:14px;box-sizing:border-box;
   background:linear-gradient(135deg,#526849 0%,#3E5236 100%);
   border:1px solid rgba(255,255,255,.14);color:#FAF9F5;text-decoration:none;
@@ -546,7 +556,7 @@ body.vs-lock{overflow:hidden}
   -webkit-tap-highlight-color:transparent;transition:transform .08s,opacity .12s;
 }
 .vs-go:active{transform:scale(.985);opacity:.94}
-.vs-go .i-sms{width:18px;height:18px;stroke-width:2.1;flex:none}
+.vs-go .i-sms{width:18px;height:18px;flex:none}
 .vs-skip{display:flex;align-items:center;justify-content:center;width:100%;min-height:42px;padding:0 16px;border-radius:12px;box-sizing:border-box;background:#F4F1EA;border:1px solid var(--line-2);color:#4A5142;text-decoration:none;font-size:12.5px;font-weight:700;letter-spacing:-.1px;white-space:nowrap}
 .vs-skip:active{background:#ECE7DB}
 @media (max-width:340px){.vs-title{font-size:15px}.vs-q b{font-size:12.5px}.vs-go{font-size:14px}}
@@ -567,6 +577,7 @@ body.vs-lock{overflow:hidden}
 
   <div class="dock">
     <form class="inputbar" id="inputForm" autocomplete="off">
+      <span class="input-ic" aria-hidden="true">🔎</span>
       <input class="chat-input" id="chatInput" type="text" enterkeyhint="send"
              placeholder="예: 공실, 가격, 창문 있는 방, 40만원대"
              aria-label="궁금한 내용을 입력해 주세요">
@@ -613,7 +624,11 @@ body.vs-lock{overflow:hidden}
       <button class="vs-q" type="button" data-vs-day="1" aria-pressed="false"><b>내일</b><small></small></button>
       <button class="vs-q" type="button" data-vs-day="2" aria-pressed="false"><b>모레</b><small></small></button>
     </div>
-    <input class="vs-date" type="date" id="vsDate" aria-label="방문 날짜 선택">
+    <div class="vs-date-box" id="vsDateBox">
+      <label class="vs-date-lab" for="vsDate">📅 달력 선택</label>
+      <input class="vs-date" type="date" id="vsDate" aria-label="방문 날짜 선택">
+      <span class="vs-date-arrow" aria-hidden="true">▾</span>
+    </div>
     <div class="vs-label">방문 시간 (30분 단위)</div>
     <div class="vs-time-wrap">
       <select class="vs-time" id="vsTime" aria-label="방문 시간 선택">
@@ -622,14 +637,14 @@ body.vs-lock{overflow:hidden}
     </div>
     <div class="vs-preview empty" id="vsPreview">날짜·시간을 선택하면 문자에 자동으로 들어갑니다.</div>
     <div class="vs-actions">
-      <a class="vs-go" id="vsGo" href="#"><span>방문 예약 문자 보내기</span><svg class="i-sms" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16A1.5 1.5 0 0 1 21.5 7v8.5A1.5 1.5 0 0 1 20 17H9.2L5 20v-3H4a1.5 1.5 0 0 1-1.5-1.5V7A1.5 1.5 0 0 1 4 5.5z"/></svg></a>
+      <a class="vs-go" id="vsGo" href="#"><svg class="i-sms" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.48 3 2 6.86 2 11.6c0 2.7 1.44 5.1 3.7 6.68-.18.92-.7 2.4-1.56 3.56-.15.2.01.48.26.44 2.02-.34 4.02-1.26 5.22-1.94.77.14 1.57.21 2.38.21 5.52 0 10-3.86 10-8.95C22 6.86 17.52 3 12 3z"/></svg><span>방문 예약 문자 보내기</span></a>
       <a class="vs-skip" id="vsSkip" href="#">날짜 없이 바로 보내기</a>
     </div>
   </div>
 </div>
 
 <script>window.__SMC_ASSET_PREFIX__='../';window.__SMC_SINGLE__=true;</script>
-<script>window.__SMC_DATA__ = {"updated":"2027-01-02","phone":"010-7990-6387","branches":[{"id":"광명사거리 1호점","name":"광명사거리 1호점","slug":"gwangmyeong","region":"경기","address":"경기 광명시 광명로 912-2 3층","deposit":30,"parking":"인근 공영주차장 이용","microwave":true,"purifier":true,"washer":"X","washerNote":"","coffee":false,"links":{"naver":"https://naver.me/5nhKoPWW","homepage":"https://smcstudio2407.webmaker21.kr/place/list?viewMode=view&idx=77","mule":"https://www.mule.co.kr/m/room/66276161"},"photoCount":14,"allRooms":[{"id":"ROOM 01","num":1,"vacant":false,"badge":"입실 가능","pyeong":2.17,"window":"O","extras":[],"orig":54,"p6":48,"p12":46,"from":46,"spec":"3.01×2.38m · 창문 O","specShort":"3.01×2.38m · 창문 O"},{"id":"ROOM 02","num":2,"vacant":false,"badge":"입실 가능","pyeong":2.17,"window":"O","extras":[],"orig":54,"p6":48,"p12":46,"from":46,"spec":"3.01×2.38m · 창문 O","specShort":"3.01×2.38m · 창문 O"},{"id":"ROOM 03","num":3,"vacant":false,"badge":"입실 가능","pyeong":2.17,"window":"O","extras":[],"orig":54,"p6":48,"p12":46,"from":46,"spec":"3.01×2.38m · 창문 O","specShort":"3.01×2.38m · 창문 O"},{"id":"ROOM 04","num":4,"vacant":false,"badge":"입실 가능","pyeong":2.17,"window":"O","extras":[],"orig":54,"p6":48,"p12":46,"from":46,"spec":"3.01×2.38m · 창문 O","specShort":"3.01×2.38m · 창문 O"},{"id":"ROOM 05","num":5,"vacant":false,"badge":"입실 가능","pyeong":2.17,"window":"O","extras":[],"orig":54,"p6":48,"p12":46,"from":46,"spec":"3.01×2.38m · 창문 O","specShort":"3.01×2.38m · 창문 O"},{"id":"ROOM 06","num":6,"vacant":false,"badge":"입실 가능","pyeong":2.17,"window":"O","extras":[],"orig":54,"p6":48,"p12":46,"from":46,"spec":"3.01×2.38m · 창문 O","specShort":"3.01×2.38m · 창문 O"},{"id":"ROOM 07","num":7,"vacant":false,"badge":"입실 가능","pyeong":2.17,"window":"O","extras":[],"orig":54,"p6":48,"p12":46,"from":46,"spec":"3.01×2.38m · 창문 O","specShort":"3.01×2.38m · 창문 O"},{"id":"ROOM 08","num":8,"vacant":false,"badge":"입실 가능","pyeong":2.17,"window":"O","extras":[],"orig":54,"p6":48,"p12":46,"from":46,"spec":"3.01×2.38m · 창문 O","specShort":"3.01×2.38m · 창문 O"},{"id":"ROOM 09","num":9,"vacant":false,"badge":"입실 가능","pyeong":2.09,"window":"O","extras":[],"orig":54,"p6":48,"p12":46,"from":46,"spec":"3.58×1.93m · 창문 O","specShort":"3.58×1.93m · 창문 O"},{"id":"ROOM 10","num":10,"vacant":true,"badge":"2월 4일 퇴실 예정","pyeong":2.41,"window":"O","extras":[],"orig":56,"p6":50,"p12":48,"from":48,"spec":"3.37×2.36m · 창문 O","specShort":"3.37×2.36m · 창문 O"},{"id":"ROOM 11","num":11,"vacant":false,"badge":"입실 가능","pyeong":2.41,"window":"O","extras":[],"orig":56,"p6":50,"p12":48,"from":48,"spec":"3.37×2.36m · 창문 O","specShort":"3.37×2.36m · 창문 O"},{"id":"ROOM 12","num":12,"vacant":false,"badge":"입실 가능","pyeong":2.41,"window":"O","extras":[],"orig":56,"p6":50,"p12":48,"from":48,"spec":"3.37×2.36m · 창문 O","specShort":"3.37×2.36m · 창문 O"},{"id":"ROOM 13","num":13,"vacant":false,"badge":"입실 가능","pyeong":2.41,"window":"O","extras":[],"orig":56,"p6":50,"p12":48,"from":48,"spec":"3.37×2.36m · 창문 O","specShort":"3.37×2.36m · 창문 O"}],"html":"<div class=\"b-head\"><div class=\"b-title\">📍 SMC 광명사거리역 1호점</div><div class=\"b-sub\">쾌적한 지상 3층 단독 사용 · 전 호실 대형 창문 방</div></div><div class=\"b-links\"><a class=\"b-link\" href=\"https://naver.me/5nhKoPWW\" target=\"_blank\" rel=\"noopener\">📍 네이버 지도<span class=\"b-link-ic\" aria-hidden=\"true\">↗</span></a><a class=\"b-link\" href=\"https://smcstudio2407.webmaker21.kr/place/list?viewMode=view&amp;idx=77\" target=\"_blank\" rel=\"noopener\">🌐 SMC 홈페이지<span class=\"b-link-ic\" aria-hidden=\"true\">↗</span></a><a class=\"b-link\" href=\"https://www.mule.co.kr/m/room/66276161\" target=\"_blank\" rel=\"noopener\">🎵 뮬<span class=\"b-link-ic\" aria-hidden=\"true\">↗</span></a></div><div class=\"b-info\"><div class=\"b-irow\"><span class=\"ik\">주소</span><span class=\"iv\">경기 광명시 광명로 912-2 3층</span></div><div class=\"b-irow\"><span class=\"ik\">주차</span><span class=\"iv\">인근 공영주차장 이용</span></div><div class=\"b-irow\"><span class=\"ik\">이용 시간</span><span class=\"iv\">24시간 이용 가능</span></div><div class=\"b-irow\"><span class=\"ik\">악기</span><span class=\"iv\">관악기·타악기 불가</span></div><div class=\"b-irow\"><span class=\"ik\">보증금</span><span class=\"iv\">30만 원</span></div><div class=\"b-irow\"><span class=\"ik\">냉난방</span><span class=\"iv\">에어컨(냉방전용) · 바닥난방(스마트플러그 설치)</span></div><div class=\"b-irow\"><span class=\"ik\">편의</span><span class=\"iv\"><span class=\"ni\">전자레인지</span> · <span class=\"ni\">냉온정수기</span> · <span class=\"ni\">무선 청소기</span> · <span class=\"ni\">남녀 화장실 구분</span> · <span class=\"ni\">샤워 가능</span> · <span class=\"ni\">기업용 인터넷</span></span></div></div><div class=\"gal\"><div class=\"bp-h\"><span class=\"bp-t\">📷 매장 사진</span><span class=\"bp-sub\">14장 · 탭하면 크게 · 좌우 넘김</span></div><div class=\"gal-grid\"><button class=\"gitem\" type=\"button\" data-gal=\"gwangmyeong\" data-idx=\"0\" aria-label=\"사진 1 크게 보기\"><img src=\"../photos/gwangmyeong/t/01.jpg\" alt=\"광명사거리 1호점 매장 사진 1\" loading=\"lazy\"><span class=\"gn\">1</span></button><button class=\"gitem\" type=\"button\" data-gal=\"gwangmyeong\" data-idx=\"1\" aria-label=\"사진 2 크게 보기\"><img src=\"../photos/gwangmyeong/t/02.jpg\" alt=\"광명사거리 1호점 매장 사진 2\" loading=\"lazy\"><span class=\"gn\">2</span></button><button class=\"gitem\" type=\"button\" data-gal=\"gwangmyeong\" data-idx=\"2\" aria-label=\"사진 3 크게 보기\"><img src=\"../photos/gwangmyeong/t/03.jpg\" alt=\"광명사거리 1호점 매장 사진 3\" loading=\"lazy\"><span class=\"gn\">3</span></button><button class=\"gitem\" type=\"button\" data-gal=\"gwangmyeong\" data-idx=\"3\" aria-label=\"사진 4 크게 보기\"><img src=\"../photos/gwangmyeong/t/04.jpg\" alt=\"광명사거리 1호점 매장 사진 4\" loading=\"lazy\"><span class=\"gn\">4</span></button><button class=\"gitem\" type=\"button\" data-gal=\"gwangmyeong\" data-idx=\"4\" aria-label=\"사진 5 크게 보기\"><img src=\"../photos/gwangmyeong/t/05.jpg\" alt=\"광명사거리 1호점 매장 사진 5\" loading=\"lazy\"><span class=\"gn\">5</span></button><button class=\"gitem\" type=\"button\" data-gal=\"gwangmyeong\" data-idx=\"5\" aria-label=\"사진 6 크게 보기\"><img src=\"../photos/gwangmyeong/t/06.jpg\" alt=\"광명사거리 1호점 매장 사진 6\" loading=\"lazy\"><span class=\"gn\">6</span></button><button class=\"gitem\" type=\"button\" data-gal=\"gwangmyeong\" data-idx=\"6\" aria-label=\"사진 7 크게 보기\"><img src=\"../photos/gwangmyeong/t/07.jpg\" alt=\"광명사거리 1호점 매장 사진 7\" loading=\"lazy\"><span class=\"gn\">7</span></button><button class=\"gitem\" type=\"button\" data-gal=\"gwangmyeong\" data-idx=\"7\" aria-label=\"사진 8 크게 보기\"><img src=\"../photos/gwangmyeong/t/08.jpg\" alt=\"광명사거리 1호점 매장 사진 8\" loading=\"lazy\"><span class=\"gn\">8</span></button><button class=\"gitem\" type=\"button\" data-gal=\"gwangmyeong\" data-idx=\"8\" aria-label=\"사진 9 크게 보기\"><img src=\"../photos/gwangmyeong/t/09.jpg\" alt=\"광명사거리 1호점 매장 사진 9\" loading=\"lazy\"><span class=\"gn\">9</span></button><button class=\"gitem grest\" type=\"button\" data-gal=\"gwangmyeong\" data-idx=\"9\" aria-label=\"사진 10 크게 보기\"><img src=\"../photos/gwangmyeong/t/10.jpg\" alt=\"광명사거리 1호점 매장 사진 10\" loading=\"lazy\"><span class=\"gn\">10</span></button><button class=\"gitem grest\" type=\"button\" data-gal=\"gwangmyeong\" data-idx=\"10\" aria-label=\"사진 11 크게 보기\"><img src=\"../photos/gwangmyeong/t/11.jpg\" alt=\"광명사거리 1호점 매장 사진 11\" loading=\"lazy\"><span class=\"gn\">11</span></button><button class=\"gitem grest\" type=\"button\" data-gal=\"gwangmyeong\" data-idx=\"11\" aria-label=\"사진 12 크게 보기\"><img src=\"../photos/gwangmyeong/t/12.jpg\" alt=\"광명사거리 1호점 매장 사진 12\" loading=\"lazy\"><span class=\"gn\">12</span></button><button class=\"gitem grest\" type=\"button\" data-gal=\"gwangmyeong\" data-idx=\"12\" aria-label=\"사진 13 크게 보기\"><img src=\"../photos/gwangmyeong/t/13.jpg\" alt=\"광명사거리 1호점 매장 사진 13\" loading=\"lazy\"><span class=\"gn\">13</span></button><button class=\"gitem grest\" type=\"button\" data-gal=\"gwangmyeong\" data-idx=\"13\" aria-label=\"사진 14 크게 보기\"><img src=\"../photos/gwangmyeong/t/14.jpg\" alt=\"광명사거리 1호점 매장 사진 14\" loading=\"lazy\"><span class=\"gn\">14</span></button></div><button class=\"gal-more\" type=\"button\" data-galmore=\"1\" data-total=\"14\">사진 14장 모두 보기 ▾</button></div><div class=\"bp\"><div class=\"bp-h\"><span class=\"bp-t\">📐 도면</span><span class=\"bp-sub\">탭하면 크게 볼 수 있어요</span></div><button class=\"bp-item\" type=\"button\" data-lb=\"../floorplans/full/gwangmyeong.png\" data-lb-title=\"광명사거리 1호점 도면\"><img src=\"../floorplans/thumbs/gwangmyeong.jpg\" alt=\"광명사거리 1호점 도면\" loading=\"lazy\"><span class=\"bp-cap\">도면 보기</span></button></div><div class=\"b-discount\"><div class=\"b-disc-t\">🎉 장기계약 할인</div><div>· 6개월 계약 시 월 -6만 원<br>· 1년 계약 시 월 -8만 원</div></div><div class=\"b-sec\">현재 입실 가능한 방</div><div class=\"pick-hint\">👇 보고 싶으신 방과 희망하시는 계약 기간을 눌러 주세요</div><div class=\"room-pick\" role=\"button\" tabindex=\"0\" data-pick-room=\"ROOM 10\" aria-pressed=\"false\"><span class=\"b-tick\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></span><span class=\"room-body\"><span class=\"room-top\"><span class=\"room-id\">ROOM 10</span><span class=\"room-badge\">2월 4일 퇴실 예정</span><span class=\"room-spec\">3.37×2.36m · 창문 O</span></span><span class=\"price-grid three\" role=\"group\" aria-label=\"계약 기간 선택\"><button class=\"pr\" type=\"button\" data-term=\"orig\" aria-pressed=\"false\"><span class=\"pr-k\">기본 금액</span><span class=\"pr-v\">56만</span></button><button class=\"pr\" type=\"button\" data-term=\"p6\" aria-pressed=\"false\"><span class=\"pr-k\">6개월 계약 시</span><span class=\"pr-v\">50만</span></button><button class=\"pr\" type=\"button\" data-term=\"p12\" aria-pressed=\"false\"><span class=\"pr-k\">1년 계약 시</span><span class=\"pr-v\">48만</span></button></span></span></div><div class=\"b-cta\"><div class=\"b-visit-callout\"><div class=\"vc-l1\">직접 오셔서 보시는게 제일 정확합니다!</div><div class=\"vc-l2\">편하게 방문해주세요<span class=\"vc-heart\">♡</span></div></div><div class=\"b-cta-pick\">방문 예약은 보고 싶으신 방·희망 계약 기간 선택 후 <span style=\"font-size:15px;vertical-align:-2px;\">👇</span></div><a class=\"b-sms-in\" data-sms-branch=\"광명사거리 1호점\" href=\"#\"><span>방문 예약 문자 보내기</span><svg class=\"i-sms\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 5.5h16A1.5 1.5 0 0 1 21.5 7v8.5A1.5 1.5 0 0 1 20 17H9.2L5 20v-3H4a1.5 1.5 0 0 1-1.5-1.5V7A1.5 1.5 0 0 1 4 5.5z\"/></svg></a></div>"}]};</script>
+<script>window.__SMC_DATA__ = {"updated":"2027-01-02","phone":"010-7990-6387","branches":[{"id":"광명사거리 1호점","name":"광명사거리 1호점","slug":"gwangmyeong","region":"경기","address":"경기 광명시 광명로 912-2 3층","deposit":30,"parking":"인근 공영주차장 이용","microwave":true,"purifier":true,"washer":"X","washerNote":"","coffee":false,"links":{"naver":"https://naver.me/5nhKoPWW","homepage":"https://smcstudio2407.webmaker21.kr/place/list?viewMode=view&idx=77","mule":"https://www.mule.co.kr/m/room/66276161"},"photoCount":14,"allRooms":[{"id":"ROOM 01","num":1,"vacant":false,"badge":"입실 가능","pyeong":2.17,"window":"O","extras":[],"orig":54,"p6":48,"p12":46,"from":46,"spec":"3.01×2.38m · 창문 O","specShort":"3.01×2.38m · 창문 O"},{"id":"ROOM 02","num":2,"vacant":false,"badge":"입실 가능","pyeong":2.17,"window":"O","extras":[],"orig":54,"p6":48,"p12":46,"from":46,"spec":"3.01×2.38m · 창문 O","specShort":"3.01×2.38m · 창문 O"},{"id":"ROOM 03","num":3,"vacant":false,"badge":"입실 가능","pyeong":2.17,"window":"O","extras":[],"orig":54,"p6":48,"p12":46,"from":46,"spec":"3.01×2.38m · 창문 O","specShort":"3.01×2.38m · 창문 O"},{"id":"ROOM 04","num":4,"vacant":false,"badge":"입실 가능","pyeong":2.17,"window":"O","extras":[],"orig":54,"p6":48,"p12":46,"from":46,"spec":"3.01×2.38m · 창문 O","specShort":"3.01×2.38m · 창문 O"},{"id":"ROOM 05","num":5,"vacant":false,"badge":"입실 가능","pyeong":2.17,"window":"O","extras":[],"orig":54,"p6":48,"p12":46,"from":46,"spec":"3.01×2.38m · 창문 O","specShort":"3.01×2.38m · 창문 O"},{"id":"ROOM 06","num":6,"vacant":false,"badge":"입실 가능","pyeong":2.17,"window":"O","extras":[],"orig":54,"p6":48,"p12":46,"from":46,"spec":"3.01×2.38m · 창문 O","specShort":"3.01×2.38m · 창문 O"},{"id":"ROOM 07","num":7,"vacant":false,"badge":"입실 가능","pyeong":2.17,"window":"O","extras":[],"orig":54,"p6":48,"p12":46,"from":46,"spec":"3.01×2.38m · 창문 O","specShort":"3.01×2.38m · 창문 O"},{"id":"ROOM 08","num":8,"vacant":false,"badge":"입실 가능","pyeong":2.17,"window":"O","extras":[],"orig":54,"p6":48,"p12":46,"from":46,"spec":"3.01×2.38m · 창문 O","specShort":"3.01×2.38m · 창문 O"},{"id":"ROOM 09","num":9,"vacant":false,"badge":"입실 가능","pyeong":2.09,"window":"O","extras":[],"orig":54,"p6":48,"p12":46,"from":46,"spec":"3.58×1.93m · 창문 O","specShort":"3.58×1.93m · 창문 O"},{"id":"ROOM 10","num":10,"vacant":true,"badge":"2월 4일 퇴실 예정","pyeong":2.41,"window":"O","extras":[],"orig":56,"p6":50,"p12":48,"from":48,"spec":"3.37×2.36m · 창문 O","specShort":"3.37×2.36m · 창문 O"},{"id":"ROOM 11","num":11,"vacant":false,"badge":"입실 가능","pyeong":2.41,"window":"O","extras":[],"orig":56,"p6":50,"p12":48,"from":48,"spec":"3.37×2.36m · 창문 O","specShort":"3.37×2.36m · 창문 O"},{"id":"ROOM 12","num":12,"vacant":false,"badge":"입실 가능","pyeong":2.41,"window":"O","extras":[],"orig":56,"p6":50,"p12":48,"from":48,"spec":"3.37×2.36m · 창문 O","specShort":"3.37×2.36m · 창문 O"},{"id":"ROOM 13","num":13,"vacant":false,"badge":"입실 가능","pyeong":2.41,"window":"O","extras":[],"orig":56,"p6":50,"p12":48,"from":48,"spec":"3.37×2.36m · 창문 O","specShort":"3.37×2.36m · 창문 O"}],"html":"<div class=\"b-head\"><div class=\"b-title\">📍 SMC 광명사거리역 1호점</div><div class=\"b-sub\">쾌적한 지상 3층 단독 사용 · 전 호실 대형 창문 방</div></div><div class=\"b-links\"><a class=\"b-link\" href=\"https://naver.me/5nhKoPWW\" target=\"_blank\" rel=\"noopener\">📍 네이버 지도<span class=\"b-link-ic\" aria-hidden=\"true\">↗</span></a><a class=\"b-link\" href=\"https://smcstudio2407.webmaker21.kr/place/list?viewMode=view&amp;idx=77\" target=\"_blank\" rel=\"noopener\">🌐 SMC 홈페이지<span class=\"b-link-ic\" aria-hidden=\"true\">↗</span></a><a class=\"b-link\" href=\"https://www.mule.co.kr/m/room/66276161\" target=\"_blank\" rel=\"noopener\">🎵 뮬<span class=\"b-link-ic\" aria-hidden=\"true\">↗</span></a></div><div class=\"b-info\"><div class=\"b-irow\"><span class=\"ik\">주소</span><span class=\"iv\">경기 광명시 광명로 912-2 3층</span></div><div class=\"b-irow\"><span class=\"ik\">주차</span><span class=\"iv\">인근 공영주차장 이용</span></div><div class=\"b-irow\"><span class=\"ik\">이용 시간</span><span class=\"iv\">24시간 이용 가능</span></div><div class=\"b-irow\"><span class=\"ik\">악기</span><span class=\"iv\">관악기·타악기 불가</span></div><div class=\"b-irow\"><span class=\"ik\">보증금</span><span class=\"iv\">30만 원</span></div><div class=\"b-irow\"><span class=\"ik\">냉난방</span><span class=\"iv\">에어컨(냉방전용) · 바닥난방(스마트플러그 설치)</span></div><div class=\"b-irow\"><span class=\"ik\">편의</span><span class=\"iv\"><span class=\"ni\">전자레인지</span> · <span class=\"ni\">냉온정수기</span> · <span class=\"ni\">무선 청소기</span> · <span class=\"ni\">남녀 화장실 구분</span> · <span class=\"ni\">샤워 가능</span> · <span class=\"ni\">기업용 인터넷</span></span></div></div><div class=\"gal\"><div class=\"bp-h\"><span class=\"bp-t\">📷 매장 사진</span><span class=\"bp-sub\">14장 · 탭하면 크게 · 좌우 넘김</span></div><div class=\"gal-grid\"><button class=\"gitem\" type=\"button\" data-gal=\"gwangmyeong\" data-idx=\"0\" aria-label=\"사진 1 크게 보기\"><img src=\"../photos/gwangmyeong/t/01.jpg\" alt=\"광명사거리 1호점 매장 사진 1\" loading=\"lazy\"><span class=\"gn\">1</span></button><button class=\"gitem\" type=\"button\" data-gal=\"gwangmyeong\" data-idx=\"1\" aria-label=\"사진 2 크게 보기\"><img src=\"../photos/gwangmyeong/t/02.jpg\" alt=\"광명사거리 1호점 매장 사진 2\" loading=\"lazy\"><span class=\"gn\">2</span></button><button class=\"gitem\" type=\"button\" data-gal=\"gwangmyeong\" data-idx=\"2\" aria-label=\"사진 3 크게 보기\"><img src=\"../photos/gwangmyeong/t/03.jpg\" alt=\"광명사거리 1호점 매장 사진 3\" loading=\"lazy\"><span class=\"gn\">3</span></button><button class=\"gitem\" type=\"button\" data-gal=\"gwangmyeong\" data-idx=\"3\" aria-label=\"사진 4 크게 보기\"><img src=\"../photos/gwangmyeong/t/04.jpg\" alt=\"광명사거리 1호점 매장 사진 4\" loading=\"lazy\"><span class=\"gn\">4</span></button><button class=\"gitem\" type=\"button\" data-gal=\"gwangmyeong\" data-idx=\"4\" aria-label=\"사진 5 크게 보기\"><img src=\"../photos/gwangmyeong/t/05.jpg\" alt=\"광명사거리 1호점 매장 사진 5\" loading=\"lazy\"><span class=\"gn\">5</span></button><button class=\"gitem\" type=\"button\" data-gal=\"gwangmyeong\" data-idx=\"5\" aria-label=\"사진 6 크게 보기\"><img src=\"../photos/gwangmyeong/t/06.jpg\" alt=\"광명사거리 1호점 매장 사진 6\" loading=\"lazy\"><span class=\"gn\">6</span></button><button class=\"gitem\" type=\"button\" data-gal=\"gwangmyeong\" data-idx=\"6\" aria-label=\"사진 7 크게 보기\"><img src=\"../photos/gwangmyeong/t/07.jpg\" alt=\"광명사거리 1호점 매장 사진 7\" loading=\"lazy\"><span class=\"gn\">7</span></button><button class=\"gitem\" type=\"button\" data-gal=\"gwangmyeong\" data-idx=\"7\" aria-label=\"사진 8 크게 보기\"><img src=\"../photos/gwangmyeong/t/08.jpg\" alt=\"광명사거리 1호점 매장 사진 8\" loading=\"lazy\"><span class=\"gn\">8</span></button><button class=\"gitem\" type=\"button\" data-gal=\"gwangmyeong\" data-idx=\"8\" aria-label=\"사진 9 크게 보기\"><img src=\"../photos/gwangmyeong/t/09.jpg\" alt=\"광명사거리 1호점 매장 사진 9\" loading=\"lazy\"><span class=\"gn\">9</span></button><button class=\"gitem grest\" type=\"button\" data-gal=\"gwangmyeong\" data-idx=\"9\" aria-label=\"사진 10 크게 보기\"><img src=\"../photos/gwangmyeong/t/10.jpg\" alt=\"광명사거리 1호점 매장 사진 10\" loading=\"lazy\"><span class=\"gn\">10</span></button><button class=\"gitem grest\" type=\"button\" data-gal=\"gwangmyeong\" data-idx=\"10\" aria-label=\"사진 11 크게 보기\"><img src=\"../photos/gwangmyeong/t/11.jpg\" alt=\"광명사거리 1호점 매장 사진 11\" loading=\"lazy\"><span class=\"gn\">11</span></button><button class=\"gitem grest\" type=\"button\" data-gal=\"gwangmyeong\" data-idx=\"11\" aria-label=\"사진 12 크게 보기\"><img src=\"../photos/gwangmyeong/t/12.jpg\" alt=\"광명사거리 1호점 매장 사진 12\" loading=\"lazy\"><span class=\"gn\">12</span></button><button class=\"gitem grest\" type=\"button\" data-gal=\"gwangmyeong\" data-idx=\"12\" aria-label=\"사진 13 크게 보기\"><img src=\"../photos/gwangmyeong/t/13.jpg\" alt=\"광명사거리 1호점 매장 사진 13\" loading=\"lazy\"><span class=\"gn\">13</span></button><button class=\"gitem grest\" type=\"button\" data-gal=\"gwangmyeong\" data-idx=\"13\" aria-label=\"사진 14 크게 보기\"><img src=\"../photos/gwangmyeong/t/14.jpg\" alt=\"광명사거리 1호점 매장 사진 14\" loading=\"lazy\"><span class=\"gn\">14</span></button></div><button class=\"gal-more\" type=\"button\" data-galmore=\"1\" data-total=\"14\">사진 14장 모두 보기 ▾</button></div><div class=\"bp\"><div class=\"bp-h\"><span class=\"bp-t\">📐 도면</span><span class=\"bp-sub\">탭하면 크게 볼 수 있어요</span></div><button class=\"bp-item\" type=\"button\" data-lb=\"../floorplans/full/gwangmyeong.png\" data-lb-title=\"광명사거리 1호점 도면\"><img src=\"../floorplans/thumbs/gwangmyeong.jpg\" alt=\"광명사거리 1호점 도면\" loading=\"lazy\"><span class=\"bp-cap\">도면 보기</span></button></div><div class=\"b-discount\"><div class=\"b-disc-t\">🎉 장기계약 할인</div><div>· 6개월 계약 시 월 -6만 원<br>· 1년 계약 시 월 -8만 원</div></div><div class=\"b-sec\">현재 입실 가능한 방</div><div class=\"pick-hint\">👇 보고 싶으신 방과 희망하시는 계약 기간을 눌러 주세요</div><div class=\"room-pick\" role=\"button\" tabindex=\"0\" data-pick-room=\"ROOM 10\" aria-pressed=\"false\"><span class=\"b-tick\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></span><span class=\"room-body\"><span class=\"room-top\"><span class=\"room-id\">ROOM 10</span><span class=\"room-badge\">2월 4일 퇴실 예정</span><span class=\"room-spec\">3.37×2.36m · 창문 O</span></span><span class=\"price-grid three\" role=\"group\" aria-label=\"계약 기간 선택\"><button class=\"pr\" type=\"button\" data-term=\"orig\" aria-pressed=\"false\"><span class=\"pr-k\">기본 금액</span><span class=\"pr-v\">56만</span></button><button class=\"pr\" type=\"button\" data-term=\"p6\" aria-pressed=\"false\"><span class=\"pr-k\">6개월 계약 시</span><span class=\"pr-v\">50만</span></button><button class=\"pr\" type=\"button\" data-term=\"p12\" aria-pressed=\"false\"><span class=\"pr-k\">1년 계약 시</span><span class=\"pr-v\">48만</span></button></span></span></div><div class=\"b-cta\"><div class=\"b-visit-callout\"><div class=\"vc-l1\">직접 오셔서 보시는게 제일 정확합니다!</div><div class=\"vc-l2\">편하게 방문해주세요<span class=\"vc-heart\">♡</span></div></div><div class=\"b-cta-pick\">방문 예약은 보고 싶으신 방·희망 계약 기간 선택 후 <span style=\"font-size:15px;vertical-align:-2px;\">👇</span></div><a class=\"b-sms-in\" data-sms-branch=\"광명사거리 1호점\" href=\"#\"><svg class=\"i-sms\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 3C6.48 3 2 6.86 2 11.6c0 2.7 1.44 5.1 3.7 6.68-.18.92-.7 2.4-1.56 3.56-.15.2.01.48.26.44 2.02-.34 4.02-1.26 5.22-1.94.77.14 1.57.21 2.38.21 5.52 0 10-3.86 10-8.95C22 6.86 17.52 3 12 3z\"/></svg><span>방문 예약 문자 보내기</span></a></div>"}]};</script>
 <script>
 (function(){
 'use strict';
@@ -664,7 +679,7 @@ var sleep = function(ms){ return new Promise(function(r){ setTimeout(r, ms); });
 
 var ICON = {
   chev: '<svg class="i-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
-  sms: '<svg class="i-sms" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16A1.5 1.5 0 0 1 21.5 7v8.5A1.5 1.5 0 0 1 20 17H9.2L5 20v-3H4a1.5 1.5 0 0 1-1.5-1.5V7A1.5 1.5 0 0 1 4 5.5z"/></svg>'
+  sms: '<svg class="i-sms" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.48 3 2 6.86 2 11.6c0 2.7 1.44 5.1 3.7 6.68-.18.92-.7 2.4-1.56 3.56-.15.2.01.48.26.44 2.02-.34 4.02-1.26 5.22-1.94.77.14 1.57.21 2.38.21 5.52 0 10-3.86 10-8.95C22 6.86 17.52 3 12 3z"/></svg>'
 };
 
 /* ─────────── gallery paths ─────────── */
@@ -806,7 +821,11 @@ function roomAllowed(b, r){
 function refRoomHtml(r){
   return '<div class="room-ref" data-ref-room="' + esc(r.id) + '">'
     + '<div class="room-top"><span class="room-id">' + esc(r.id) + '</span><span class="room-ref-badge">현재 사용 중</span><span class="room-spec">' + esc(r.specShort || r.spec || '') + '</span></div>'
-    + '<div class="room-ref-price">기준 기본 금액<b>' + esc(String(r.orig)) + '만 원</b><span>(참고)</span></div>'
+    + '<div class="price-grid three room-ref-prices" aria-label="참고 가격 (보기 전용)">'
+    + '<span class="pr"><span class="pr-k">기본 금액</span><span class="pr-v">' + esc(String(r.orig)) + '만</span></span>'
+    + '<span class="pr"><span class="pr-k">6개월 계약 시</span><span class="pr-v">' + esc(String(r.p6)) + '만</span></span>'
+    + '<span class="pr"><span class="pr-k">1년 계약 시</span><span class="pr-v">' + esc(String(r.p12)) + '만</span></span>'
+    + '</div>'
     + '</div>';
 }
 function applyRoomFilter(html, b){
@@ -852,9 +871,9 @@ function applyRoomFilter(html, b){
     if (sec) sec.textContent = '문의하신 방 (' + matched.length + '실)';
     var noteTxt = '';
     if (vac.length && occ.length){
-      noteTxt = '문의하신 방 중 현재 ' + vac.map(function(r){ return smsRoomLabel(r.id); }).join('·') + ' 방만 공실입니다. (' + occ.map(function(r){ return smsRoomLabel(r.id); }).join('·') + ' 방은 공실 아님 · 참고 가격)';
+      noteTxt = '문의하신 방 중 현재 ' + vac.map(function(r){ return smsRoomLabel(r.id); }).join('·') + ' 방만 공실입니다. (' + occ.map(function(r){ return smsRoomLabel(r.id); }).join('·') + ' 방은 현재 사용 중)';
     } else if (!vac.length && occ.length){
-      noteTxt = '문의하신 방은 현재 공실이 아닙니다. (참고 가격)';
+      noteTxt = '문의하신 방은 현재 사용 중입니다. (참고 가격)';
     }
     if (missing.length) noteTxt += (noteTxt ? ' · ' : '※ ') + missing.map(roomTokLabel).join('·') + ' 방은 이 지점에 없는 번호입니다.';
     if (noteTxt && sec){
@@ -897,7 +916,7 @@ function stdButtons(branchName){
 function btnHtml(b){
   if (b.sms){
     var href = smsHref(b.sms.branch || '', b.sms.room || '');
-    return '<a class="qr wide solid" href="' + esc(href) + '"><span class="qr-l">' + esc(b.label) + '</span>' + ICON.sms + '</a>';
+    return '<a class="qr wide solid" href="' + esc(href) + '">' + ICON.sms + '<span class="qr-l">' + esc(b.label) + '</span></a>';
   }
   var cls = b.chip ? 'qr chip' : ('qr wide' + (b.solid ? ' solid' : ''));
   var ic = b.chip ? '' : ICON.chev;
@@ -939,7 +958,7 @@ function addBot(reply){
   if (smsIdx >= 0 && html.indexOf('b-sms-slot') >= 0 && html.indexOf('b-sms-in') < 0){
     var sb = btns[smsIdx];
     var href = smsHref(sb.sms.branch || '', sb.sms.room || '');
-    var inBtn = '<a class="b-sms-in" data-sms-branch="' + esc(sb.sms.branch || '') + '" href="' + esc(href) + '"><span>' + esc(sb.label) + '</span>' + ICON.sms + '</a>';
+    var inBtn = '<a class="b-sms-in" data-sms-branch="' + esc(sb.sms.branch || '') + '" href="' + esc(href) + '">' + ICON.sms + '<span>' + esc(sb.label) + '</span></a>';
     html = html.replace(/<div class="b-sms-slot"><\/div>/, inBtn);
     btns.splice(smsIdx, 1);
   }
@@ -1891,6 +1910,16 @@ vsQuick.forEach(function(el){
 });
 vsDate.addEventListener('input', vsUpdateLinks);
 vsDate.addEventListener('change', vsUpdateLinks);
+var vsDateBox = document.getElementById('vsDateBox');
+if (vsDateBox){
+  vsDateBox.addEventListener('click', function(e){
+    if (e.target === vsDate) return;
+    e.preventDefault();
+    try { if (vsDate.showPicker){ vsDate.showPicker(); return; } } catch(err){}
+    vsDate.focus();
+    try { vsDate.click(); } catch(err2){}
+  });
+}
 vsTime.addEventListener('change', vsUpdateLinks);
 vsCloseBtn.addEventListener('click', vsClose);
 vsOverlay.addEventListener('click', function(e){ if (e.target === vsOverlay) vsClose(); });

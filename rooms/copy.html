@@ -9,54 +9,55 @@
 <style>
 :root{--bg:#F4F1EA;--card:#FFFFFF;--ink:#1F241D;--muted:#6E7368;--line:#E2DBD0;--sage:#4A5F41;--sage-soft:#EFF4EC;}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Noto Sans KR',sans-serif;background:var(--bg);color:var(--ink);padding:14px 14px 90px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Noto Sans KR',sans-serif;background:var(--bg);color:var(--ink);padding:11px 12px 82px}
 .wrap{max-width:480px;margin:0 auto}
-.hd{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.logo{height:34px;background:#fff;border:1px solid #DDD6C7;border-radius:10px;padding:4px 7px;display:flex;align-items:center}
+.hd{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.logo{height:29px;background:#fff;border:1px solid #DDD6C7;border-radius:9px;padding:3px 6px;display:flex;align-items:center}
 .logo img{height:100%;width:auto;display:block}
-h1{margin:0;font-size:16px;font-weight:800}
-.sub{font-size:12px;color:var(--muted);margin-top:2px}
-.sync-date{display:flex;align-items:center;gap:6px;background:var(--sage-soft);border:1px solid #D6E0CE;border-radius:10px;padding:7px 11px;font-size:12px;font-weight:700;color:var(--sage);margin-bottom:10px;line-height:1.2;white-space:nowrap}
+h1{margin:0;font-size:15.5px;font-weight:800;line-height:1.2}
+.sub{font-size:11.5px;color:var(--muted);margin-top:1px;line-height:1.25}
+.sync-date{display:flex;align-items:center;gap:6px;background:var(--sage-soft);border:1px solid #D6E0CE;border-radius:9px;padding:5px 10px;font-size:11.5px;font-weight:700;color:var(--sage);margin-bottom:7px;line-height:1.2;white-space:nowrap}
 .sync-date::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--sage)}
-.search{width:100%;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-size:14px;outline:none;margin-bottom:12px}
+.search{width:100%;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-size:13.5px;outline:none;margin-bottom:8px}
 .search:focus{border-color:var(--sage)}
-.first-card{background:var(--sage);color:#F8F6EF;border-radius:14px;padding:12px 14px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;border:none;width:100%;text-align:left;font-family:inherit}
+.first-card{background:var(--sage);color:#F8F6EF;border-radius:12px;padding:8px 12px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;border:none;width:100%;text-align:left;font-family:inherit}
 .first-card:active{opacity:.88}
-.quick-row{display:flex;gap:6px;margin-bottom:16px}
-.quick-row .first-card{flex:1;min-width:0;margin-bottom:0}
-.mancard{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 11px;border-radius:14px;border:1.5px solid #E5B95C;background:#FFF4DC;color:#7A4B00;font-family:inherit;cursor:pointer;box-shadow:0 1px 4px rgba(200,140,20,.12)}
+.quick-row{display:flex;gap:6px;margin-bottom:10px}
+.quick-row .first-card{flex:1;min-width:0;margin-bottom:0;padding:7px 12px}
+.mancard{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:5px 10px;border-radius:14px;border:1.5px solid #E5B95C;background:#FFF4DC;color:#7A4B00;font-family:inherit;cursor:pointer;box-shadow:0 1px 4px rgba(200,140,20,.12)}
 .mancard:active{opacity:.85}
 .man-t{font-size:12.5px;font-weight:800;line-height:1.25;white-space:nowrap}
 .man-s{font-size:10.5px;font-weight:700;color:#9A5B00;background:#fff;border:1px solid #E9CF9A;border-radius:999px;padding:1px 7px;white-space:nowrap;line-height:1.4}
-.first-t{font-size:13px;font-weight:800}
-.first-s{font-size:11.5px;opacity:.9;margin-top:2px}
+.first-t{font-size:12.5px;font-weight:800;line-height:1.25}
+.first-s{font-size:11px;opacity:.9;margin-top:1px;line-height:1.25}
 .pill{background:rgba(255,255,255,.2);padding:5px 10px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
-.sec{font-size:12px;font-weight:800;color:var(--muted);margin:14px 2px 7px;letter-spacing:.2px}
-.grid{display:flex;flex-direction:column;gap:8px}
-.row{display:flex;gap:5px}
-.btn-main{flex:1;min-width:0;background:#F7F5EF;border:1px solid #E4DED2;border-radius:9px;padding:6px 8px;min-height:34px;text-align:left;font-size:13px;font-weight:800;color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:5px;cursor:pointer;font-family:inherit}
+.sec{font-size:11.5px;font-weight:800;color:var(--muted);margin:9px 2px 5px;letter-spacing:.2px}
+.grid{display:flex;flex-direction:column;gap:6px}
+.row{display:flex;gap:4px}
+.btn-main{flex:1;min-width:0;background:#F7F5EF;border:1px solid #E4DED2;border-radius:8px;padding:4px 7px;min-height:30px;text-align:left;font-size:12.5px;font-weight:800;color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:5px;cursor:pointer;font-family:inherit}
 .btn-main:active{background:var(--sage-soft);border-color:var(--sage)}
 .btn-main>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .btn-main span.tag{flex:none;font-size:10.5px;font-weight:700;color:var(--sage);background:var(--sage-soft);padding:2px 6px;border-radius:999px;white-space:nowrap}
-.btn-url{flex:none;background:#EFEBE0;border:1.2px solid #D6CEC0;border-radius:9px;padding:0 8px;font-size:11.5px;font-weight:700;color:#4E4A40;cursor:pointer;font-family:inherit;white-space:nowrap}
+.btn-url{flex:none;display:flex;align-items:center;background:#EFEBE0;border:1.2px solid #D6CEC0;border-radius:8px;padding:0 7px;font-size:11px;font-weight:700;color:#4E4A40;cursor:pointer;font-family:inherit;white-space:nowrap}
 .btn-url:active{opacity:.75}
-.btn-open{flex:none;display:flex;align-items:center;justify-content:center;background:var(--sage);border:1.2px solid var(--sage);border-radius:9px;padding:0 9px;font-size:11.5px;font-weight:700;color:#F8F6EF;text-decoration:none;white-space:nowrap;cursor:pointer}
+.btn-open{flex:none;display:flex;align-items:center;justify-content:center;background:var(--sage);border:1.2px solid var(--sage);border-radius:8px;padding:0 8px;font-size:11px;font-weight:700;color:#F8F6EF;text-decoration:none;white-space:nowrap;cursor:pointer}
 .btn-open:active{opacity:.8}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#1F241D;color:#fff;padding:11px 18px;border-radius:999px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:all .18s;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.22);z-index:50;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.bcard{display:flex;flex-direction:column;gap:5px;background:#FFFFFF;border:1.5px solid #D5CEC0;border-radius:12px;padding:7px 8px;box-shadow:0 1px 2px rgba(31,36,29,.05)}
-.rrow{display:flex;gap:5px;align-items:center}
-.rin{flex:1;min-width:82px;height:30px;border:1.2px solid var(--line);border-radius:8px;background:#fff;padding:0 8px;font-size:12px;font-family:inherit;color:var(--ink);outline:none;-webkit-appearance:none;appearance:none}
+.bcard{display:flex;flex-direction:column;gap:0;background:#FFFFFF;border:1.5px solid #D5CEC0;border-radius:11px;padding:5px 7px;box-shadow:0 1px 2px rgba(31,36,29,.05)}
+.rrow{display:flex;gap:4px;align-items:center}
+.rrow-combo{margin-top:4px}
+.rin{flex:1;min-width:82px;height:26px;border:1.2px solid var(--line);border-radius:7px;background:#fff;padding:0 7px;font-size:11.5px;font-family:inherit;color:var(--ink);outline:none;-webkit-appearance:none;appearance:none}
 .rin:focus{border-color:var(--sage)}
 .rin::placeholder{color:#A9ACA2;font-size:12px}
-.btn-price{flex:none;height:30px;background:#FFF1D6;border:1.2px solid #E9CF9A;border-radius:8px;padding:0 9px;font-size:11.5px;font-weight:800;color:#8A5A12;cursor:pointer;font-family:inherit;white-space:nowrap}
+.btn-price{flex:none;height:26px;background:#FFF1D6;border:1.2px solid #E9CF9A;border-radius:7px;padding:0 8px;font-size:11px;font-weight:800;color:#8A5A12;cursor:pointer;font-family:inherit;white-space:nowrap}
 .btn-price:active{opacity:.8}
 .btn-price[disabled]{background:#EFEBE0;border-color:#D6CEC0;color:#9B978C;opacity:.75;cursor:default}
-.dtog{flex:none;display:flex;align-items:center;justify-content:center;gap:4px;width:auto;height:30px;margin-top:0;padding:0 8px;border-radius:8px;border:1px solid var(--line);background:#F6F3EC;color:#4E4A40;font-family:inherit;font-size:11.5px;font-weight:800;letter-spacing:-.1px;cursor:pointer;text-align:left;white-space:nowrap}
+.dtog{flex:none;display:flex;align-items:center;justify-content:center;gap:3px;width:auto;height:26px;margin-top:0;padding:0 7px;border-radius:7px;border:1px solid var(--line);background:#F6F3EC;color:#4E4A40;font-family:inherit;font-size:11.5px;font-weight:800;letter-spacing:-.1px;cursor:pointer;text-align:left;white-space:nowrap}
 .dtog:active{opacity:.8}
 .dtog.none{background:#F1EEE6;color:#8D8A80;border-style:dashed;cursor:default}
 .dtog-main{display:flex;align-items:center;min-width:0;text-align:left}
-.dtog-t{font-size:11.5px;font-weight:800;color:#4E4A40;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.dtog-t{font-size:11px;font-weight:800;color:#4E4A40;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .dtog-rooms{display:none}
 .dtog.none .dtog-t{color:#8D8A80}
 .dtog-c{flex:none;font-size:12px;line-height:1;color:#6E7368;transition:transform .15s}
@@ -83,7 +84,7 @@ h1{margin:0;font-size:16px;font-weight:800}
 .qbtn:active{opacity:.8}
 .qlink{flex:none;display:flex;align-items:center;justify-content:center;background:#FFFDF9;border:1.2px solid #C9C3B8;border-radius:9px;padding:7px 10px;font-size:11.5px;font-weight:800;color:#2E4226;text-decoration:none;white-space:nowrap;cursor:pointer;line-height:1.25}
 .qlink:active{opacity:.8}
-.tip{margin-top:18px;font-size:11.5px;color:var(--muted);line-height:1.55;text-align:center}
+.tip{margin-top:11px;font-size:11px;color:var(--muted);line-height:1.5;text-align:center}
 </style>
 </head>
 <body>
@@ -120,7 +121,7 @@ h1{margin:0;font-size:16px;font-weight:800}
 var ACCESS_CODE = 'xu8ypr';
 var BASE = 'https://k7yzctk825-ship-it.github.io/smc-new/rooms/?k=' + ACCESS_CODE + '&b=';
 var GROUPS = [{"group": "west", "title": "서울 서부 (7)", "names": ["마포구청점", "홍대점", "까치산점", "등촌1호점", "염창1호점", "염창3호점", "염창4호점"]}, {"group": "east", "title": "서울 동부·북부·중구 (5)", "names": ["태릉입구점", "방이점", "잠실동점", "청구역점", "노원점"]}, {"group": "capital", "title": "경기·인천 (7)", "names": ["안양점", "부평시장점", "구래점", "영통1호점", "동오역점", "군포점", "예술회관점"]}];
-var RD = {"마포구청점":{"dep":"10만 원","m6":2,"m12":3,"ev":0,"rooms":[["ROOM 06","3.03×2.73m · 창문 O",42,""],["ROOM 09","3.65×1.95m · 창문 O",45,""],["ROOM 14","3.6×1.9m · 창문 O",48,""]]},"홍대점":{"dep":"10만 원","m6":2,"m12":3,"ev":0,"rooms":[["ROOM 10","2.98×2.98m · 창문 O · 테라스",78,""]]},"까치산점":{"dep":"10만 원","m6":2,"m12":3,"ev":0,"rooms":[]},"등촌1호점":{"dep":"10만 원","m6":2,"m12":3,"ev":0,"rooms":[["ROOM 05","3.39×1.93m · 창문 O",48,""],["ROOM 08","2.63×2.1m · 창문 X",38,""],["ROOM 13","3.18×1.93m · 창문 O",48,"1월 4일 퇴실 예정"]]},"염창1호점":{"dep":"10만 원","m6":2,"m12":3,"ev":0,"rooms":[["ROOM 12","2.95×1.82m · 창문 O",45,"1월 14일 퇴실 예정"]]},"염창3호점":{"dep":"10만 원","m6":2,"m12":3,"ev":0,"rooms":[["ROOM 01","3.25×1.95m · 창문 O",48,""]]},"염창4호점":{"dep":"10만 원","m6":2,"m12":3,"ev":0,"rooms":[]},"노원점":{"dep":"20만 원","m6":2,"m12":3,"ev":0,"rooms":[["ROOM 01","4.1×1.95m · 창문 O",58,""],["ROOM 04","3×1.95m · 창문 O",52,""],["ROOM 06","4.2×2m · 창문 O",58,""]]},"태릉입구점":{"dep":"20만 원","m6":2,"m12":3,"ev":0,"rooms":[["ROOM 01","3×2.257m · 창문 O",50,"1월 8일 퇴실 예정"],["ROOM 02","3×2.257m · 창문 O",50,""],["ROOM 03","2×3.477m · 창문 O",52,""],["ROOM 04","3.252×2.031m · 창문 O",50,""],["ROOM 05","3.072×2.031m · 창문 X",44,""],["ROOM 06","3.072×2.031m · 창문 X",44,""],["ROOM 07","3.072×2.031m · 창문 X",43,""],["ROOM 08","3.072×2.031m · 창문 X",43,""],["ROOM 11","2.021×3m · 창문 X",41,""],["ROOM 13","2.021×3m · 창문 X",42,""],["ROOM 17","3.72×2.031m · 창문 O",49,""],["ROOM 18","3.072×2.031m · 창문 X",44,""],["ROOM 19","3.072×2.031m · 창문 X",44,""],["ROOM 20","4.493×2.031m · 창문 X",56,""],["ROOM 21","2.222×4.356m · 창문 O",64,""],["ROOM 23","2.925×3.219m · 창문 X",54,""]]},"방이점":{"dep":"20만 원","m6":2,"m12":3,"ev":0,"rooms":[["ROOM 01","2.31×3.03m · 창문 X",55,""],["ROOM 02","2.31×3.03m · 창문 X",55,""],["ROOM 03","2.31×3.03m · 창문 O",59,""],["ROOM 04","1.8×4.38m · 창문 O",66,""],["ROOM 05","2.06×2.97m · 창문 X",48,""],["ROOM 06","2.06×2.97m · 창문 X",48,""],["ROOM 07","2.06×2.97m · 창문 X",48,""],["ROOM 08","2.06×2.97m · 창문 X",48,""],["ROOM 09","2.06×2.97m · 창문 X",48,""],["ROOM 10","1.82×2.9m · 창문 O",46,""],["ROOM 11","3.04×2.81m · 창문 O",71,""],["ROOM 12","2.06×2.81m · 창문 O",50,""],["ROOM 13","2.06×2.81m · 창문 O",50,""],["ROOM 14","2.06×2.81m · 창문 O",50,""],["ROOM 15","2.06×2.81m · 창문 O",50,""],["ROOM 16","2.06×2.81m · 창문 O",50,""],["ROOM 17","1.8×4.03m · 창문 O",61,""]]},"잠실동점":{"dep":"20만 원","m6":2,"m12":3,"ev":0,"rooms":[["ROOM 01","3.06×1.93m · 창문 O",51,""],["ROOM 02","1.93×3.15m · 창문 O",54,""],["ROOM 03","2.84×1.8m · 창문 X",42,""],["ROOM 04","2.84×1.8m · 창문 X",42,""],["ROOM 05","1.93×3.15m · 창문 O",54,""],["ROOM 06","3.15×1.93m · 창문 O",53,""],["ROOM 07","1.93×3.02m · 창문 X",48,""],["ROOM 08","1.93×3.02m · 창문 X",48,""],["ROOM 09","3.15×1.93m · 창문 O",54,""],["ROOM 10","1.93×3.16m · 창문 O",53,""],["ROOM 11","1.93×3.01m · 창문 O",52,""],["ROOM 12","3.21×2.29m · 창문 O",63,""],["ROOM 13","3.16×2.29m · 창문 O",63,""],["ROOM 14","3.159×2.29m · 창문 O",62,""],["ROOM 15","2.93×2.29m · 창문 O",59,""],["ROOM 16","2.93×2.29m · 창문 O",56,""]]},"청구역점":{"dep":"20만 원","m6":2,"m12":3,"ev":0,"rooms":[["ROOM 01","4.53×1.76m · 창문 O",72,""],["ROOM 02","2.915×2.19m · 창문 X",54,""],["ROOM 03","4.01×2m · 창문 O",71,""],["ROOM 04","2.79×1.95m · 창문 X",46,""],["ROOM 05","3.22×2m · 창문 O",59,""],["ROOM 06","2×3.17m · 창문 O",58,""],["ROOM 07","3.98×3m · 창문 O",80,""],["ROOM 08","2.073×3m · 창문 X",53,""],["ROOM 09","2.084×3m · 창문 X",52,""],["ROOM 10","2.073×3m · 창문 X",53,""],["ROOM 11","1.96×3.22m · 창문 O",58,""],["ROOM 12","3.07×2m · 창문 O",56,""],["ROOM 13","3.07×2m · 창문 O",56,""],["ROOM 14","3.07×2m · 창문 O",56,""]]},"안양점":{"dep":"10만 원","m6":2,"m12":3,"ev":0,"rooms":[["ROOM 07","2.18×1.91m · 창문 O",38,""],["ROOM 09","2.23×2.06m · 창문 X",28,""],["ROOM 11","1.95×1.91m · 창문 X",28,""]]},"군포점":{"dep":"20만 원","m6":0,"m12":0,"ev":1,"rooms":[["ROOM 10","3.5×2m · 창문 O",52,""],["ROOM 13","2.183×3.3m · 창문 X",46,""]]},"부평시장점":{"dep":"10만 원","m6":4,"m12":6,"ev":0,"rooms":[["ROOM B01","2.88×1.96m · 창문 X · 복층+4/드럼",46,""],["ROOM B02","2.97×1.86m · 창문 X · 복층+4/드럼",46,""],["ROOM B03","2.97×1.86m · 창문 X · 복층+4/드럼",46,""],["ROOM B04","2.83×1.96m · 창문 X · 복층+4/드럼",46,""],["ROOM B06","2.92×1.85m · 창문 X · 복층+4/드럼",44,""],["ROOM B08","2.92×1.85m · 창문 X · 복층+4/드럼",44,""],["ROOM B09","2.92×1.85m · 창문 X · 복층+4/드럼",43,""],["ROOM B11","2.93×2m · 창문 X · 복층+4/드럼",46,""],["ROOM B13","2.95×1.93m · 창문 X · 복층+4/드럼",46,""],["ROOM B14","2.95×1.93m · 창문 X · 복층+4/드럼",46,""],["ROOM B15","2.95×1.93m · 창문 X · 복층+4/드럼",46,""],["ROOM B16","2.93×2m · 창문 X · 복층+4/드럼",46,""],["ROOM 1","3.58×1.93m · 창문 X · 복층+4",52,""],["ROOM 3","3.13×2.03m · 창문 X · 복층+4",50,""],["ROOM 4","3.13×2.03m · 창문 O · 복층+4",52,""],["ROOM 6","3.05×2.16m · 창문 X · 복층+4",49,""],["V01","3.971×3.215m · 창문 O",80,""],["V02","3.971×3.22m · 창문 O",80,""],["ROOM 27","3.9×2.85m · 창문 O",80,""]]},"예술회관점":{"dep":"20만 원","m6":0,"m12":0,"ev":1,"rooms":[["ROOM 01","3.86×1.94m · 창문 O",48,""],["ROOM 02","3.86×1.94m · 창문 O",48,""],["ROOM 05","3.51×2.33m · 창문 O",50,""],["ROOM 06","3.55×2.33m · 창문 O",50,""],["ROOM 07","5.04×2.45m · 창문 X",66,""],["ROOM 08","5.04×2.45m · 창문 X",66,""],["ROOM 09","4.11×2.31m · 창문 X",60,""],["ROOM 11","2.9×2.55m · 창문 X",44,""],["ROOM 13","2.9×2.55m · 창문 X",44,""],["ROOM 15","2.9×2.55m · 창문 X",44,""],["ROOM 16","4.11×2.31m · 창문 O",60,""],["ROOM 19","4.42×2.33m · 창문 O",56,""]]},"구래점":{"dep":"10만 원","m6":2,"m12":3,"ev":0,"rooms":[["ROOM 01","2.75×1.83m · 창문 X",36,""],["ROOM 02","2.75×1.83m · 창문 X",34,"1월 2일 퇴실 예정"],["ROOM 06","2.83×1.83m · 창문 X",38,""],["ROOM 14","2.83×1.85m · 창문 O",43,""],["ROOM 17","4.4×1.85m · 창문 O",54,""],["ROOM 18","2.83×1.85m · 창문 X",42,""]]},"영통1호점":{"dep":"10만 원","m6":2,"m12":3,"ev":0,"rooms":[["ROOM 10","2.43×1.8m · 창문 X",42,""],["ROOM 21","2.58×2.08m · 창문 X",48,""]]},"동오역점":{"dep":"10만 원","m6":2,"m12":3,"ev":0,"rooms":[["ROOM 01","2.54×2.16m · 창문 X · 복층+4/드럼",36,""],["ROOM 03","2.84×2.15m · 창문 X · 복층+4/드럼",38,""],["ROOM 04","2.84×2.15m · 창문 X · 복층+4/드럼",39,""],["ROOM 09","3.24×1.8m · 창문 X",34,""],["ROOM 11","2.78×1.8m · 창문 X",32,""],["ROOM 12","4×1.8m · 창문 X",42,""],["ROOM 17","2.46×1.93m · 창문 X",28,""],["ROOM 23","2.78×1.8m · 창문 X",32,""],["ROOM 24","2.78×1.8m · 창문 X",32,""],["ROOM 25","2.78×1.8m · 창문 X",30,""],["ROOM 26","2.78×1.9m · 창문 X",32,""],["ROOM 27","2.78×1.9m · 창문 X",32,""],["ROOM 29","3.23×1.8m · 창문 X",33,""],["ROOM 32","3.23×1.8m · 창문 X",34,""],["ROOM 33","3.23×1.8m · 창문 X",34,""],["ROOM 34","3.23×1.8m · 창문 X",34,""],["ROOM 35","3.23×1.8m · 창문 X",34,""],["ROOM 36","3.23×1.8m · 창문 X",34,""]]}};
+var RD = {"마포구청점":{"dep":"10만 원","m6":2,"m12":3,"ev":0,"rooms":[["ROOM 01","3.14×3.19m · 창문 O",52,"",0],["ROOM 02","3.2×1.51m · 창문 O",44,"",0],["ROOM 03","3.2×2.03m · 창문 O",44,"",0],["ROOM 04","3.2×1.95m · 창문 O",44,"",0],["ROOM 05","4.63×2.8m · 창문 O",48,"",0],["ROOM 06","3.03×2.73m · 창문 O",42,"",1],["ROOM 07","3.03×2.03m · 창문 O",42,"",0],["ROOM 08","3.7×3.1m · 창문 O",50,"",0],["ROOM 09","3.65×1.95m · 창문 O",45,"",1],["ROOM 10","3.65×1.9m · 창문 O",45,"",0],["ROOM 11","3.65×1.9m · 창문 O",45,"",0],["ROOM 12","3.65×2.84m · 창문 O",54,"",0],["ROOM 13","2.6×3.9m · 창문 O",50,"",0],["ROOM 14","3.6×1.9m · 창문 O",48,"",1],["ROOM 15","3.6×2.38m · 창문 O",54,"",0]]},"홍대점":{"dep":"10만 원","m6":2,"m12":3,"ev":0,"rooms":[["ROOM 01","2.275×1.99m · 창문 O",40,"",0],["ROOM 02","2.03×2.06m · 창문 O",38,"",0],["ROOM 03","3.275×2.415m · 창문 O",56,"",0],["ROOM 04","2.15×1.945m · 창문 X",38,"",0],["ROOM 05","3.38×1.945m · 창문 O",58,"",0],["ROOM 06","2.22×2.9m · 창문 O · 테라스",62,"",0],["ROOM 07","2.19×2.91m · 창문 O · 테라스",62,"",0],["ROOM 08","2×2.9m · 창문 O · 테라스",62,"",0],["ROOM 09","3.04×2.99m · 창문 O · 테라스",78,"",0],["ROOM 10","2.98×2.98m · 창문 O · 테라스",78,"",1],["ROOM 11","2.31×4.125m · 창문 O · 테라스",78,"",0],["ROOM 12","3.6×3.2m · 창문 O",68,"",0]]},"까치산점":{"dep":"10만 원","m6":2,"m12":3,"ev":0,"rooms":[["ROOM 01","1.8×3.3m · 창문 O",42,"",0],["ROOM 02","1.8×3.3m · 창문 O",40,"",0],["ROOM 03","1.8×3.3m · 창문 O",40,"",0],["ROOM 04","1.8×3.3m · 창문 O",40,"",0],["ROOM 05","1.8×4.5m · 창문 O",48,"",0],["ROOM 06","3.1×3.2m · 창문 O",56,"",0],["ROOM 07","2.3×3.2m · 창문 O",48,"",0],["ROOM 08","2.3×3.2m · 창문 O",48,"",0]]},"등촌1호점":{"dep":"10만 원","m6":2,"m12":3,"ev":0,"rooms":[["ROOM 01","2.53×1.74m · 창문 O",38,"",0],["ROOM 02","2.53×1.74m · 창문 O",38,"",0],["ROOM 03","2.53×1.74m · 창문 O",38,"",0],["ROOM 04","3.03×2.53m · 창문 O",53,"",0],["ROOM 05","3.39×1.93m · 창문 O",48,"",1],["ROOM 06","2.63×2.1m · 창문 X",38,"",0],["ROOM 07","2.63×2.1m · 창문 X",38,"",0],["ROOM 08","2.63×2.1m · 창문 X",38,"",1],["ROOM 09","3.28×1.82m · 창문 X",40,"",0],["ROOM 10","3.28×1.82m · 창문 X",44,"",0],["ROOM 11","3.49×1.93m · 창문 O",48,"",0],["ROOM 12","3.18×1.93m · 창문 O",44,"",0],["ROOM 13","3.18×1.93m · 창문 O",48,"1월 4일 퇴실 예정",1],["ROOM 14","3.25×1.93m · 창문 O",48,"",0]]},"염창1호점":{"dep":"10만 원","m6":2,"m12":3,"ev":0,"rooms":[["ROOM 01","2.23×2.05m · 창문 O",33,"",0],["ROOM 02","2.23×1.9m · 창문 O",35,"",0],["ROOM 03","2.23×1.9m · 창문 O",35,"",0],["ROOM 04","2.23×2.95m · 창문 O",45,"",0],["ROOM 05","2.08×1.9m · 창문 O",35,"",0],["ROOM 06","2.08×1.9m · 창문 O",35,"",0],["ROOM 07","2.08×1.9m · 창문 O",35,"",0],["ROOM 08","2.08×1.9m · 창문 O",35,"",0],["ROOM 09","1.8×3.11m · 창문 O",43,"",0],["ROOM 10","1.9×2.78m · 창문 O",45,"",0],["ROOM 11","2.95×1.82m · 창문 O",45,"",0],["ROOM 12","2.95×1.82m · 창문 O",45,"1월 14일 퇴실 예정",1],["ROOM 13","2.22×1.9m · 창문 X",32,"",0],["ROOM 15","2.27×1.9m · 창문 X",28,"",0]]},"염창3호점":{"dep":"10만 원","m6":2,"m12":3,"ev":0,"rooms":[["ROOM 01","3.25×1.95m · 창문 O",48,"",1],["ROOM 02","3.25×1.95m · 창문 O",48,"",0],["ROOM 03","3.25×1.95m · 창문 O",48,"",0],["ROOM 04","3.25×1.95m · 창문 O",48,"",0],["ROOM 05","4.5×1.95m · 창문 O",55,"",0],["ROOM 06","3.8×1.95m · 창문 O",51,"",0],["ROOM 07","3.8×1.95m · 창문 O",51,"",0],["ROOM 08","3.8×1.95m · 창문 O",51,"",0],["ROOM 09","2.25×2.05m · 창문 O",35,"",0],["ROOM 10","2.25×2.05m · 창문 O",35,"",0],["ROOM 11","2.25×2.05m · 창문 O",35,"",0]]},"염창4호점":{"dep":"10만 원","m6":2,"m12":3,"ev":0,"rooms":[["ROOM 01","4.765×3.199m · 창문 X",45,"",0],["ROOM 02","5.375×4.56m · 창문 X",50,"",0]]},"노원점":{"dep":"20만 원","m6":2,"m12":3,"ev":0,"rooms":[["ROOM 01","4.1×1.95m · 창문 O",58,"",1],["ROOM 02","3×1.95m · 창문 X",48,"",0],["ROOM 03","3×1.95m · 창문 O",52,"",0],["ROOM 04","3×1.95m · 창문 O",52,"",1],["ROOM 05","3×1.95m · 창문 X",48,"",0],["ROOM 06","4.2×2m · 창문 O",58,"",1],["ROOM 07","3.2×2.45m · 창문 O",58,"",0],["ROOM 08","3.3×2.45m · 창문 X",54,"",0],["ROOM 09","2.8×2.9m · 창문 O",56,"",0],["ROOM 10","3.2×2.3m · 창문 X",50,"",0],["ROOM 11","2.8×2.1m · 창문 X",48,"",0],["ROOM 12","4×1.8m · 창문 O",52,"",0],["ROOM 13","2.7×3m · 창문 O",58,"",0],["ROOM 14","2.7×2.2m · 창문 O",52,"",0],["ROOM 15","2.7×2.2m · 창문 O",52,"",0],["ROOM 16","2.7×2.2m · 창문 X",48,"",0],["ROOM 17","4.2×1.85m · 창문 O",58,"",0]]},"태릉입구점":{"dep":"20만 원","m6":2,"m12":3,"ev":0,"rooms":[["ROOM 01","3×2.257m · 창문 O",50,"1월 8일 퇴실 예정",1],["ROOM 02","3×2.257m · 창문 O",50,"",1],["ROOM 03","2×3.477m · 창문 O",52,"",1],["ROOM 04","3.252×2.031m · 창문 O",50,"",1],["ROOM 05","3.072×2.031m · 창문 X",44,"",1],["ROOM 06","3.072×2.031m · 창문 X",44,"",1],["ROOM 07","3.072×2.031m · 창문 X",43,"",1],["ROOM 08","3.072×2.031m · 창문 X",43,"",1],["ROOM 09","3.252×2.031m · 창문 X",46,"",0],["ROOM 10","2×3m · 창문 O",46,"",0],["ROOM 11","2.021×3m · 창문 X",41,"",1],["ROOM 12","2.021×3m · 창문 O",46,"",0],["ROOM 13","2.021×3m · 창문 X",42,"",1],["ROOM 14","2.021×3m · 창문 X",42,"",0],["ROOM 15","2.021×3m · 창문 O",46,"",0],["ROOM 16","2.52×3m · 창문 O",44,"",0],["ROOM 17","3.72×2.031m · 창문 O",49,"",1],["ROOM 18","3.072×2.031m · 창문 X",44,"",1],["ROOM 19","3.072×2.031m · 창문 X",44,"",1],["ROOM 20","4.493×2.031m · 창문 X",56,"",1],["ROOM 21","2.222×4.356m · 창문 O",64,"",1],["ROOM 22","3.31×1.85m · 창문 O",46,"",0],["ROOM 23","2.925×3.219m · 창문 X",54,"",1]]},"방이점":{"dep":"20만 원","m6":2,"m12":3,"ev":0,"rooms":[["ROOM 01","2.31×3.03m · 창문 X",55,"",1],["ROOM 02","2.31×3.03m · 창문 X",55,"",1],["ROOM 03","2.31×3.03m · 창문 O",59,"",1],["ROOM 04","1.8×4.38m · 창문 O",66,"",1],["ROOM 05","2.06×2.97m · 창문 X",48,"",1],["ROOM 06","2.06×2.97m · 창문 X",48,"",1],["ROOM 07","2.06×2.97m · 창문 X",48,"",1],["ROOM 08","2.06×2.97m · 창문 X",48,"",1],["ROOM 09","2.06×2.97m · 창문 X",48,"",1],["ROOM 10","1.82×2.9m · 창문 O",46,"",1],["ROOM 11","3.04×2.81m · 창문 O",71,"",1],["ROOM 12","2.06×2.81m · 창문 O",50,"",1],["ROOM 13","2.06×2.81m · 창문 O",50,"",1],["ROOM 14","2.06×2.81m · 창문 O",50,"",1],["ROOM 15","2.06×2.81m · 창문 O",50,"",1],["ROOM 16","2.06×2.81m · 창문 O",50,"",1],["ROOM 17","1.8×4.03m · 창문 O",61,"",1]]},"잠실동점":{"dep":"20만 원","m6":2,"m12":3,"ev":0,"rooms":[["ROOM 01","3.06×1.93m · 창문 O",51,"",1],["ROOM 02","1.93×3.15m · 창문 O",54,"",1],["ROOM 03","2.84×1.8m · 창문 X",42,"",1],["ROOM 04","2.84×1.8m · 창문 X",42,"",1],["ROOM 05","1.93×3.15m · 창문 O",54,"",1],["ROOM 06","3.15×1.93m · 창문 O",53,"",1],["ROOM 07","1.93×3.02m · 창문 X",48,"",1],["ROOM 08","1.93×3.02m · 창문 X",48,"",1],["ROOM 09","3.15×1.93m · 창문 O",54,"",1],["ROOM 10","1.93×3.16m · 창문 O",53,"",1],["ROOM 11","1.93×3.01m · 창문 O",52,"",1],["ROOM 12","3.21×2.29m · 창문 O",63,"",1],["ROOM 13","3.16×2.29m · 창문 O",63,"",1],["ROOM 14","3.159×2.29m · 창문 O",62,"",1],["ROOM 15","2.93×2.29m · 창문 O",59,"",1],["ROOM 16","2.93×2.29m · 창문 O",56,"",1]]},"청구역점":{"dep":"20만 원","m6":2,"m12":3,"ev":0,"rooms":[["ROOM 01","4.53×1.76m · 창문 O",72,"",1],["ROOM 02","2.915×2.19m · 창문 X",54,"",1],["ROOM 03","4.01×2m · 창문 O",71,"",1],["ROOM 04","2.79×1.95m · 창문 X",46,"",1],["ROOM 05","3.22×2m · 창문 O",59,"",1],["ROOM 06","2×3.17m · 창문 O",58,"",1],["ROOM 07","3.98×3m · 창문 O",80,"",1],["ROOM 08","2.073×3m · 창문 X",53,"",1],["ROOM 09","2.084×3m · 창문 X",52,"",1],["ROOM 10","2.073×3m · 창문 X",53,"",1],["ROOM 11","1.96×3.22m · 창문 O",58,"",1],["ROOM 12","3.07×2m · 창문 O",56,"",1],["ROOM 13","3.07×2m · 창문 O",56,"",1],["ROOM 14","3.07×2m · 창문 O",56,"",1]]},"안양점":{"dep":"10만 원","m6":2,"m12":3,"ev":0,"rooms":[["ROOM 01","2.42×1.93m · 창문 O",38,"",0],["ROOM 02","2.42×1.93m · 창문 O",38,"",0],["ROOM 03","2.42×1.93m · 창문 O",38,"",0],["ROOM 04","3.04×2.18m · 창문 O",46,"",0],["ROOM 05","2.18×1.91m · 창문 X",32,"",0],["ROOM 06","2.18×1.91m · 창문 X",32,"",0],["ROOM 07","2.18×1.91m · 창문 O",38,"",1],["ROOM 08","2.23×2.06m · 창문 X",34,"",0],["ROOM 09","2.23×2.06m · 창문 X",28,"",1],["ROOM 10","1.95×1.88m · 창문 X",28,"",0],["ROOM 11","1.95×1.91m · 창문 X",28,"",0],["ROOM 12","1.95×1.91m · 창문 O",32,"",0],["ROOM 13","2.44×1.76m · 창문 X",32,"",0],["ROOM 14","2.44×1.76m · 창문 X",34,"",0]]},"군포점":{"dep":"20만 원","m6":0,"m12":0,"ev":1,"rooms":[["ROOM 01","2.276×3.193m · 창문 O",48,"",0],["ROOM 02","2.276×3.193m · 창문 O",48,"",0],["ROOM 03","2.276×3.193m · 창문 O",48,"",0],["ROOM 04","2.276×3.193m · 창문 O",48,"",0],["ROOM 05","2.276×3.193m · 창문 O",48,"",0],["ROOM 06","2.276×4.334m · 창문 O",56,"",0],["ROOM 07","2.276×4.933m · 창문 O",60,"",0],["ROOM 08","2.278×3.642m · 창문 O",52,"",0],["ROOM 09","3.31×2m · 창문 O",48,"",0],["ROOM 10","3.5×2m · 창문 O",52,"",1],["ROOM 11","2×3.22m · 창문 O",52,"",0],["ROOM 12","2.183×3.3m · 창문 X",46,"",0],["ROOM 13","2.183×3.3m · 창문 X",46,"",1],["ROOM 14","2.197×3.3m · 창문 X",46,"",0]]},"부평시장점":{"dep":"10만 원","m6":4,"m12":6,"ev":0,"rooms":[["ROOM B01","2.88×1.96m · 창문 X · 복층+4/드럼",46,"",1],["ROOM B02","2.97×1.86m · 창문 X · 복층+4/드럼",46,"",1],["ROOM B03","2.97×1.86m · 창문 X · 복층+4/드럼",46,"",1],["ROOM B04","2.83×1.96m · 창문 X · 복층+4/드럼",46,"",1],["ROOM B05","3.18×2.14m · 창문 X · 복층+4/드럼",50,"",0],["ROOM B06","2.92×1.85m · 창문 X · 복층+4/드럼",44,"",1],["ROOM B07","2.92×1.85m · 창문 X · 복층+4/드럼",43,"",0],["ROOM B08","2.92×1.85m · 창문 X · 복층+4/드럼",44,"",1],["ROOM B09","2.92×1.85m · 창문 X · 복층+4/드럼",43,"",1],["ROOM B10","3.21×2.14m · 창문 X · 복층+4/드럼",52,"",0],["ROOM B11","2.93×2m · 창문 X · 복층+4/드럼",46,"",1],["ROOM B12","2.95×1.93m · 창문 X · 복층+4/드럼",46,"",0],["ROOM B13","2.95×1.93m · 창문 X · 복층+4/드럼",46,"",1],["ROOM B14","2.95×1.93m · 창문 X · 복층+4/드럼",46,"",1],["ROOM B15","2.95×1.93m · 창문 X · 복층+4/드럼",46,"",1],["ROOM B16","2.93×2m · 창문 X · 복층+4/드럼",46,"",1],["ROOM B17","3.42×1.57m · 창문 X · 복층+4/드럼",44,"",0],["ROOM 1","3.58×1.93m · 창문 X · 복층+4",52,"",1],["ROOM 2","3.13×1.99m · 창문 X · 복층+4",48,"",0],["ROOM 3","3.13×2.03m · 창문 X · 복층+4",50,"",1],["ROOM 4","3.13×2.03m · 창문 O · 복층+4",52,"",1],["ROOM 5","4.56×2.03m · 창문 O · 복층+4",70,"",0],["ROOM 6","3.05×2.16m · 창문 X · 복층+4",49,"",1],["ROOM 7","3.52×2.26m · 창문 O · 복층+4",58,"",0],["ROOM 8","2.97×1.93m · 창문 X · 복층+4",46,"",0],["V01","3.971×3.215m · 창문 O",80,"",1],["V02","3.971×3.22m · 창문 O",80,"",1],["ROOM 9","3.13×2.01m · 창문 O",46,"",0],["ROOM 10","3.13×2.06m · 창문 O",48,"",0],["ROOM 11","3.13×2.01m · 창문 O",46,"",0],["ROOM 12","4.33×3.08m · 창문 O",82,"",0],["ROOM 13","3.08×2.26m · 창문 O",50,"",0],["ROOM 14","3.08×2.26m · 창문 O",50,"",0],["ROOM 15","3.08×2.29m · 창문 O",50,"",0],["ROOM 16","4.3×2.26m · 창문 O",66,"",0],["ROOM 17","3.44×1.93m · 창문 O",48,"",0],["ROOM 18","2.93×1.93m · 창문 X",42,"",0],["ROOM 20","2.93×1.93m · 창문 X",42,"",0],["ROOM 21","2.93×1.93m · 창문 X",42,"",0],["ROOM 22","3.44×1.93m · 창문 O",48,"",0],["ROOM 23","2.93×2.15m · 창문 O",46,"",0],["ROOM 24","3.37×2.4m · 창문 O",56,"",0],["ROOM 25","4.3×2.04m · 창문 O",62,"",0],["ROOM 26","3.05×2.04m · 창문 O",48,"",0],["ROOM 27","3.9×2.85m · 창문 O",80,"",1]]},"예술회관점":{"dep":"20만 원","m6":0,"m12":0,"ev":1,"rooms":[["ROOM 01","3.86×1.94m · 창문 O",48,"",1],["ROOM 02","3.86×1.94m · 창문 O",48,"",1],["ROOM 03","3.51×2.33m · 창문 O",50,"",0],["ROOM 04","3.51×2.33m · 창문 O",50,"",0],["ROOM 05","3.51×2.33m · 창문 O",50,"",1],["ROOM 06","3.55×2.33m · 창문 O",50,"",1],["ROOM 07","5.04×2.45m · 창문 X",66,"",1],["ROOM 08","5.04×2.45m · 창문 X",66,"",1],["ROOM 09","4.11×2.31m · 창문 X",60,"",1],["ROOM 10","2.9×2.55m · 창문 X",44,"",0],["ROOM 11","2.9×2.55m · 창문 X",44,"",1],["ROOM 12","2.9×2.55m · 창문 X",44,"",0],["ROOM 13","2.9×2.55m · 창문 X",44,"",1],["ROOM 14","2.9×2.55m · 창문 X",44,"",0],["ROOM 15","2.9×2.55m · 창문 X",44,"",1],["ROOM 16","4.11×2.31m · 창문 O",60,"",1],["ROOM 17","4.8×2.33m · 창문 O",62,"",0],["ROOM 18","3.72×2.33m · 창문 O",52,"",0],["ROOM 19","4.42×2.33m · 창문 O",56,"",1]]},"구래점":{"dep":"10만 원","m6":2,"m12":3,"ev":0,"rooms":[["ROOM 01","2.75×1.83m · 창문 X",36,"",1],["ROOM 02","2.75×1.83m · 창문 X",34,"1월 2일 퇴실 예정",1],["ROOM 03","2.75×1.83m · 창문 X",36,"",0],["ROOM 04","2.75×1.83m · 창문 X",36,"",0],["ROOM 05","2.75×1.83m · 창문 X",36,"",0],["ROOM 06","2.83×1.83m · 창문 X",38,"",1],["ROOM 07","2.83×1.83m · 창문 X",38,"",0],["ROOM 08","2.83×1.83m · 창문 X",38,"",0],["ROOM 09","2.83×1.83m · 창문 X",38,"",0],["ROOM 10","2.83×1.83m · 창문 X",38,"",0],["ROOM 11","4.04×1.85m · 창문 O",54,"",0],["ROOM 12","2.83×1.85m · 창문 O",45,"",0],["ROOM 13","2.83×1.85m · 창문 O",45,"",0],["ROOM 14","2.83×1.85m · 창문 O",43,"",1],["ROOM 15","2.83×1.85m · 창문 O",45,"",0],["ROOM 16","2.83×1.85m · 창문 O",45,"",0],["ROOM 17","4.4×1.85m · 창문 O",54,"",1],["ROOM 18","2.83×1.85m · 창문 X",42,"",1],["ROOM 19","2.83×1.85m · 창문 X",42,"",0],["ROOM 20","2.83×1.85m · 창문 X",42,"",0],["ROOM 21","2.83×1.85m · 창문 O",44,"",0]]},"영통1호점":{"dep":"10만 원","m6":2,"m12":3,"ev":0,"rooms":[["ROOM 02","2.63×3.1m · 창문 O",58,"",0],["ROOM 03","2.76×3.1m · 창문 O",58,"",0],["ROOM 04","2.6×3.1m · 창문 O",58,"",0],["ROOM 05","2.63×3.1m · 창문 O",58,"",0],["ROOM 06","3.16×3.2m · 창문 O",62,"",0],["ROOM 07","3.13×3.2m · 창문 X",58,"",0],["ROOM 08","2.4×3.2m · 창문 X",52,"",0],["ROOM 09","2.4×3.2m · 창문 X",52,"",0],["ROOM 10","2.43×1.8m · 창문 X",42,"",1],["ROOM 11","2.43×1.8m · 창문 X",42,"",0],["ROOM 12","2.63×2.36m · 창문 X",48,"",0],["ROOM 13","2.78×2.38m · 창문 O",52,"",0],["ROOM 14","2.77×2.38m · 창문 O",52,"",0],["ROOM 15","2.68×2.38m · 창문 O",52,"",0],["ROOM 16","2.83×2.38m · 창문 O",52,"",0],["ROOM 17","2.83×2.38m · 창문 O",52,"",0],["ROOM 18","2.88×2.38m · 창문 O",52,"",0],["ROOM 19","2.78×2.38m · 창문 O",52,"",0],["ROOM 20","4.58×2.88m · 창문 O",74,"",0],["ROOM 21","2.58×2.08m · 창문 X",48,"",1]]},"동오역점":{"dep":"10만 원","m6":2,"m12":3,"ev":0,"rooms":[["ROOM 01","2.54×2.16m · 창문 X · 복층+4/드럼",36,"",1],["ROOM 02","2.54×2.17m · 창문 X · 복층+4/드럼",36,"",0],["ROOM 03","2.84×2.15m · 창문 X · 복층+4/드럼",38,"",1],["ROOM 04","2.84×2.15m · 창문 X · 복층+4/드럼",39,"",1],["ROOM 05","2.84×2.24m · 창문 X · 복층+4/드럼",39,"",0],["ROOM 06","2.84×2.1m · 창문 X · 복층+4/드럼",38,"",0],["ROOM 07","2.84×2.16m · 창문 X · 복층+4/드럼",39,"",0],["ROOM 08","2.84×2.16m · 창문 X · 복층+4/드럼",39,"",0],["ROOM 09","3.24×1.8m · 창문 X",34,"",1],["ROOM 10","3.24×1.8m · 창문 X",34,"",0],["ROOM 11","2.78×1.8m · 창문 X",32,"",1],["ROOM 12","4×1.8m · 창문 X",42,"",1],["ROOM 13","3.02×1.93m · 창문 X",34,"",0],["ROOM 14","3.02×1.93m · 창문 X",34,"",0],["ROOM 15","2.46×1.93m · 창문 X",28,"",0],["ROOM 16","2.46×1.93m · 창문 X",28,"",0],["ROOM 17","2.46×1.93m · 창문 X",28,"",1],["ROOM 18","2.9×1.93m · 창문 X",32,"",0],["ROOM 19","2.88×1.93m · 창문 X",32,"",0],["ROOM 20","2.9×1.93m · 창문 X",32,"",0],["ROOM 21","3.85×1.82m · 창문 X",40,"",0],["ROOM 22","2.78×1.8m · 창문 X",30,"",0],["ROOM 23","2.78×1.8m · 창문 X",32,"",1],["ROOM 24","2.78×1.8m · 창문 X",32,"",1],["ROOM 25","2.78×1.8m · 창문 X",30,"",1],["ROOM 26","2.78×1.9m · 창문 X",32,"",1],["ROOM 27","2.78×1.9m · 창문 X",32,"",1],["ROOM 28","2.78×1.8m · 창문 X",30,"",0],["ROOM 29","3.23×1.8m · 창문 X",33,"",1],["ROOM 30","3.23×1.8m · 창문 X",34,"",0],["ROOM 31","3.23×1.8m · 창문 X",34,"",0],["ROOM 32","3.23×1.8m · 창문 X",34,"",1],["ROOM 33","3.23×1.8m · 창문 X",34,"",1],["ROOM 34","3.23×1.8m · 창문 X",34,"",1],["ROOM 35","3.23×1.8m · 창문 X",34,"",1],["ROOM 36","3.23×1.8m · 창문 X",34,"",1]]}};
 var GUIDES = [
   { name: '태영디자인 AS 안내', url: 'https://k7yzctk825-ship-it.github.io/smc-as/?1', keywords: '태영디자인 AS 에이에스 시설 수리 접수', msg: '안녕하세요, SMC음악연습실입니다!\n시설 A/S 신청 전 증상별 해결 방법과 접수 안내는 아래 링크에서 확인하실 수 있습니다.\n\nhttps://k7yzctk825-ship-it.github.io/smc-as/?1\n\n안내된 방법대로 확인해 보시고 해결이 안 되시면 홈페이지에서 A/S 접수 부탁드립니다!' },
   { name: '신규 소비자 안내', url: 'https://k7yzctk825-ship-it.github.io/smc-new/?1', keywords: '신규 소비자 매뉴얼 홈페이지 사용법 안내', msg: '안녕하세요, SMC음악연습실입니다!\n신규 매장 운영 매뉴얼과 홈페이지 사용법 등 소비자 안내사항은 아래 링크에서 확인하실 수 있습니다.\n\nhttps://k7yzctk825-ship-it.github.io/smc-new/?1\n\n궁금한 점은 편하게 말씀해 주세요!' },
@@ -213,16 +214,20 @@ function roomNumSortKey(id){
 function sortByRoomNum(arr){
   return arr.slice().sort(function(a, b){ return roomNumSortKey(a) - roomNumSortKey(b); });
 }
-/* 입력한 번호 → 공실 매칭 결과 (rooms 데이터는 공실 방만 저장되어 있음)
+/* 입력한 번호 → 방 매칭 결과 (rooms 데이터: [id, 스펙, 기본금액, 퇴실예정, 공실여부(1/0)])
    입력 순서와 상관없이 방 번호 오름차순으로 정렬해 돌려준다 */
 function resolveRoom(name, toks){
   var res = lookupRooms(name, toks);
   var found = sortByRoomNum(res.found);
   var missing = sortByRoomNum(res.missing);
+  var vac = found.filter(function(r){ return !!r[4]; });
+  var occ = found.filter(function(r){ return !r[4]; });
   var linkToks = found.length ? sortByRoomNum(found.map(function(r){ return normRoomToken(r[0]); })) : sortByRoomNum(toks);
   return {
-    rd: res.rd, found: found, missing: missing,
+    rd: res.rd, found: found, vac: vac, occ: occ, missing: missing,
     foundLabels: found.map(function(r){ return roomLabelOf(r[0]); }),
+    vacLabels: vac.map(function(r){ return roomLabelOf(r[0]); }),
+    occLabels: occ.map(function(r){ return roomLabelOf(r[0]); }),
     missingLabels: missing.map(roomTokLabel),
     linkToks: linkToks
   };
@@ -245,10 +250,21 @@ function makeFilteredMsg(name, toks){
     + '문의하신 ' + roomLabelsTxt(head) + ' 방 안내드립니다!\n'
     + '가격·할인 정보 👇\n\n'
     + fullLink(name, rr.linkToks) + '\n\n';
-  if (rr.found.length && rr.missing.length){
-    msg += '현재 ' + rr.foundLabels.join('·') + ' 방만 공실입니다! (' + rr.missingLabels.join('·') + ' 방은 공실 아님)\n\n';
-  } else if (!rr.found.length){
-    msg += '현재 ' + rr.missingLabels.join('·') + ' 방은 공실이 아닙니다.\n\n';
+  var occLbl = rr.occLabels.join('·');
+  var missLbl = rr.missingLabels.join('·');
+  if (rr.vac.length){
+    if (occLbl || missLbl){
+      msg += '현재 ' + rr.vacLabels.join('·') + ' 방만 공실입니다.\n';
+      if (occLbl) msg += occLbl + ' 방은 현재 사용 중입니다.\n';
+      if (missLbl) msg += missLbl + ' 방은 이 지점에 없는 번호입니다.\n';
+      msg += '\n';
+    }
+  } else if (occLbl){
+    msg += '현재 ' + occLbl + ' 방은 현재 사용 중입니다.\n';
+    if (missLbl) msg += missLbl + ' 방은 이 지점에 없는 번호입니다.\n';
+    msg += '\n';
+  } else if (missLbl){
+    msg += '현재 ' + missLbl + ' 방은 이 지점에 없는 번호입니다.\n\n';
   }
   msg += '직접 오셔서 보시는게 제일 정확합니다!\n'
     + '편하게 방문해주세요♡\n\n'
@@ -265,26 +281,27 @@ function makePriceMsg(name, toks){
   var lines = ['SMC ' + name + ' ' + rr.foundLabels.join('·') + ' 방 안내드립니다!', ''];
   rr.found.forEach(function(r){
     lines.push('▪ ' + roomLabelOf(r[0]) + ' 방 (' + r[1] + ')');
+    lines.push(r[4] ? '🟢 공실 · 예약 가능' : '⚠️ 현재 사용 중');
     lines.push('· 기본: 월 ' + r[2] + '만 원');
     if (rd.ev) lines.push('· 6개월: 첫 달 50% / 1년: 첫 달 무료');
     else lines.push('· 6개월: 월 ' + (r[2] - rd.m6) + '만 원 / 1년: 월 ' + (r[2] - rd.m12) + '만 원');
-    if (r[3]) lines.push('· ⏳ ' + r[3]);
+    if (r[4] && r[3]) lines.push('· ⏳ ' + r[3]);
     lines.push('');
   });
-  if (rr.missing.length) lines.push('※ ' + rr.missingLabels.join('·') + ' 방은 현재 사용 중 — 저장된 가격 정보가 없어 ' + rr.foundLabels.join('·') + ' 방만 안내드립니다.', '');
+  if (rr.missing.length) lines.push('※ ' + rr.missingLabels.join('·') + ' 방은 이 지점에 없어 안내드리지 못했습니다.', '');
   lines.push('직접 오셔서 보시는게 제일 정확합니다!');
   lines.push('편하게 방문해주세요♡');
   return lines.join('\n');
 }
 document.getElementById('firstBtn').addEventListener('click', function(){
-  copyText('안녕하세요, SMC음악연습실입니다!\n어느 지점 문의 주셨을까요? 말씀해 주시면 해당 지점 공실·도면·할인 안내 링크를 바로 보내 드리겠습니다.', '✅ 첫 인사말 복사 완료!');
+  copyText('안녕하세요, SMC음악연습실입니다!\n어느 지점 문의 주셨을까요?', '✅ 첫 인사말 복사 완료!');
 });
 document.getElementById('manBtn').addEventListener('click', function(){
   copyText('안녕하세요, SMC음악연습실입니다!\n문의하신 지점은 현재 만실입니다!', '✅ 만실 안내 복사 완료!');
 });
 function roomNumsLabel(name){
   var rd = RD[name] || {rooms: []};
-  var rooms = rd.rooms || [];
+  var rooms = (rd.rooms || []).filter(function(r){ return r[4]; });
   if (!rooms.length) return '';
   return rooms.map(function(r){
     var s = String(r[0]).replace(/^ROOM\s+/i, '').trim();
@@ -296,7 +313,7 @@ var OPEN_BRANCH = '';
 /* 지점별 공실·가격 폴더 (2열 컴팩트 칩) */
 function droomHtml(name){
   var rd = RD[name] || {rooms: []};
-  var rooms = rd.rooms || [];
+  var rooms = (rd.rooms || []).filter(function(r){ return r[4]; });
   if (!rooms.length) return '';
   var h = '<div class="dpanel" hidden>';
   rooms.forEach(function(r){
@@ -349,18 +366,22 @@ function syncCard(card){
   syncDrooms(card, toks);
   if (stat){
     if (!toks.length){ stat.hidden = true; stat.textContent = ''; stat.className = 'rstat'; return; }
-    var fl = rr.foundLabels.join('·');
+    var vl = rr.vacLabels.join('·');
+    var ol = rr.occLabels.join('·');
     var ml = rr.missingLabels.join('·');
     stat.hidden = false;
     if (!rr.found.length){
       stat.className = 'rstat warn';
-      stat.textContent = '⚠ ' + ml + ' 방은 현재 사용 중';
-    } else if (rr.missing.length){
+      stat.textContent = '⚠ ' + ml + ' 방은 없는 번호예요';
+    } else if (rr.vac.length && (rr.occ.length || rr.missing.length)){
       stat.className = 'rstat warn';
-      stat.textContent = '✓ ' + fl + ' 방만 공실 (' + ml + ' 사용 중)';
+      stat.textContent = '✓ ' + vl + ' 방만 공실' + (ol ? (' (' + ol + ' 사용 중)') : '') + (ml ? (' · ' + ml + ' 없는 번호') : '');
+    } else if (!rr.vac.length){
+      stat.className = 'rstat warn';
+      stat.textContent = '⚠ ' + ol + ' 방은 현재 사용 중';
     } else {
       stat.className = 'rstat';
-      stat.textContent = '✓ ' + fl + ' 방만 보이는 링크·문자로 바뀜';
+      stat.textContent = '✓ ' + vl + ' 방만 보이는 링크·문자로 바뀜';
     }
   }
 }
@@ -377,7 +398,7 @@ function render(filter){
     items.forEach(function(n){
       var v = ROOM_INPUTS[n] || '';
       var toks = parseRoomInput(v);
-      var cnt = (RD[n] && RD[n].rooms) ? RD[n].rooms.length : 0;
+      var cnt = (RD[n] && RD[n].rooms) ? RD[n].rooms.filter(function(r){ return r[4]; }).length : 0;
       var dtog = cnt
         ? '<button class="dtog" type="button" data-dtoggle="' + escAttr(n) + '" aria-expanded="false"><span class="dtog-t">공실 ' + cnt + '실</span><span class="dtog-c" aria-hidden="true">▾</span></button>'
         : '<div class="dtog none"><span class="dtog-t">만실</span></div>';
@@ -494,7 +515,7 @@ document.getElementById('list').addEventListener('click', function(e){
     if (!rrp.found.length){ showToast('⚠️ ' + rrp.missingLabels.join('·') + ' 방 정보를 찾지 못했어요'); return; }
     var lbl = rrp.foundLabels.join('·');
     var msg = makePriceMsg(n3, toks);
-    copyText(msg, rrp.missing.length ? ('✅ ' + lbl + ' 가격 복사 완료! (' + rrp.missingLabels.join('·') + ' 공실 아님)') : ('✅ ' + lbl + ' 가격 복사 완료!'));
+    copyText(msg, rrp.missing.length ? ('✅ ' + lbl + ' 가격 복사 완료! (' + rrp.missingLabels.join('·') + ' 없음)') : ('✅ ' + lbl + ' 가격 복사 완료!'));
   }
 });
 document.getElementById('list').addEventListener('input', function(e){
