@@ -57,7 +57,7 @@ h1{margin:0;font-size:16px;font-weight:800}
 .dtog.none{background:#F1EEE6;color:#8D8A80;border-style:dashed;cursor:default}
 .dtog-main{display:flex;flex-direction:column;gap:1px;min-width:0;text-align:left}
 .dtog-t{font-size:11.5px;font-weight:800;color:#4E4A40;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.dtog-rooms{font-size:10.5px;font-weight:700;color:#6E7368;line-height:1.35;word-break:keep-all}
+.dtog-rooms{font-size:10.5px;font-weight:700;color:#6E7368;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
 .dtog.none .dtog-t{color:#8D8A80}
 .dtog-c{flex:none;font-size:12px;line-height:1;color:#6E7368;transition:transform .15s}
 .dtog.open .dtog-c{transform:rotate(180deg)}
@@ -76,6 +76,13 @@ h1{margin:0;font-size:16px;font-weight:800}
 .rstat{font-size:11px;font-weight:700;color:var(--sage);margin:-1px 2px 0;line-height:1.35}
 .rstat.warn{color:#A2541B}
 .rstat[hidden]{display:none}
+.qbar{display:flex;gap:4px}
+.qbar[hidden]{display:none}
+.qbtn{flex:1;min-width:0;background:#EFEBE0;border:1.2px solid #D6CEC0;border-radius:9px;padding:7px 4px;font-size:11.5px;font-weight:800;font-family:inherit;color:#4E4A40;cursor:pointer;white-space:nowrap;text-align:center;line-height:1.25}
+.qbtn.qbtn-main{background:#54684D;border-color:#54684D;color:#F8F6EF;flex:1.35}
+.qbtn:active{opacity:.8}
+.qlink{flex:none;display:flex;align-items:center;justify-content:center;background:#FFFDF9;border:1.2px solid #C9C3B8;border-radius:9px;padding:7px 10px;font-size:11.5px;font-weight:800;color:#2E4226;text-decoration:none;white-space:nowrap;cursor:pointer;line-height:1.25}
+.qlink:active{opacity:.8}
 .tip{margin-top:18px;font-size:11.5px;color:var(--muted);line-height:1.55;text-align:center}
 </style>
 </head>
@@ -200,15 +207,15 @@ function lookupRooms(name, toks){
   found.sort(function(a, b){ return rooms.indexOf(a) - rooms.indexOf(b); });
   return { rd: rd, found: found, missing: missing };
 }
-/* 입력한 번호 순서대로 표시 이름 (찾았으면 실제 방 번호, 못 찾았으면 입력값) */
-function tokenLabels(name, toks){
+/* 입력한 번호 → 공실 매칭 결과 (rooms 데이터는 공실 방만 저장되어 있음) */
+function resolveRoom(name, toks){
   var res = lookupRooms(name, toks);
-  return toks.map(function(t){
-    for (var i = 0; i < res.found.length; i++){
-      if (normRoomToken(res.found[i][0]) === t) return roomLabelOf(res.found[i][0]);
-    }
-    return roomTokLabel(t);
-  }).join('·');
+  return {
+    rd: res.rd, found: res.found, missing: res.missing,
+    foundLabels: res.found.map(function(r){ return roomLabelOf(r[0]); }),
+    missingLabels: res.missing.map(roomTokLabel),
+    linkToks: res.found.length ? res.found.map(function(r){ return normRoomToken(r[0]); }) : toks.slice()
+  };
 }
 function fullLink(name, toks){
   return BASE + name + ((toks && toks.length) ? ('&r=' + toks.join(',')) : '');
@@ -218,21 +225,29 @@ function openLink(name, toks){
 }
 /* 방 번호가 있을 때만 문자 복사(링크 포함)가 이 문구로 바뀐다 */
 function makeFilteredMsg(name, toks){
-  return 'SMC음악연습실 ' + name + ' ' + tokenLabels(name, toks) + ' 안내입니다!\n'
+  var rr = resolveRoom(name, toks);
+  var head = rr.found.length ? rr.foundLabels.join('·') : rr.missingLabels.join('·');
+  var msg = 'SMC음악연습실 ' + name + ' ' + head + ' 안내입니다!\n'
     + '실시간 공실·가격·할인 정보 👇\n\n'
-    + fullLink(name, toks) + '\n\n'
-    + '직접 오셔서 보시는게 제일 정확합니다!\n'
+    + fullLink(name, rr.linkToks) + '\n\n';
+  if (rr.found.length && rr.missing.length){
+    msg += '현재 ' + rr.foundLabels.join('·') + ' 방만 공실입니다! (' + rr.missingLabels.join('·') + ' 방은 공실 아님)\n\n';
+  } else if (!rr.found.length){
+    msg += '현재 ' + rr.missingLabels.join('·') + ' 방은 공실이 아닙니다.\n\n';
+  }
+  msg += '직접 오셔서 보시는게 제일 정확합니다!\n'
     + '편하게 방문해주세요♡\n\n'
     + '방문 예약은 링크에서\n'
     + '방·계약 기간 선택 후\n'
     + '[문자 보내기] 버튼 눌러 주세요!';
+  return msg;
 }
 function makePriceMsg(name, toks){
-  var res = lookupRooms(name, toks);
-  if (!res.found.length) return null;
-  var rd = res.rd;
-  var lines = [name + ' ' + tokenLabels(name, toks) + ' 방 안내드립니다!', ''];
-  res.found.forEach(function(r){
+  var rr = resolveRoom(name, toks);
+  if (!rr.found.length) return null;
+  var rd = rr.rd;
+  var lines = [name + ' ' + rr.foundLabels.join('·') + ' 방 안내드립니다!', ''];
+  rr.found.forEach(function(r){
     lines.push('▪ ' + roomLabelOf(r[0]) + ' 방 (' + r[1] + ')');
     lines.push('· 기본: 월 ' + r[2] + '만 원');
     if (rd.ev) lines.push('· 6개월: 첫 달 50% / 1년: 첫 달 무료');
@@ -240,6 +255,7 @@ function makePriceMsg(name, toks){
     if (r[3]) lines.push('· ⏳ ' + r[3]);
     lines.push('');
   });
+  if (rr.missing.length) lines.push('※ ' + rr.missingLabels.join('·') + ' 방은 현재 공실 아님 — 저장된 가격 정보가 없어 ' + rr.foundLabels.join('·') + ' 방만 안내드립니다.', '');
   lines.push('직접 오셔서 보시는게 제일 정확합니다!');
   lines.push('편하게 방문해주세요♡');
   return lines.join('\n');
@@ -248,7 +264,7 @@ document.getElementById('firstBtn').addEventListener('click', function(){
   copyText('안녕하세요, SMC음악연습실입니다!\n어느 지점 문의 주셨을까요? 말씀해 주시면 해당 지점 공실·도면·할인 안내 링크를 바로 보내 드리겠습니다.', '✅ 첫 인사말 복사 완료!');
 });
 document.getElementById('manBtn').addEventListener('click', function(){
-  copyText('안녕하세요, SMC음악연습실입니다!\n문의하신 지점은 현재 만실이라 공실이 없습니다.\n공실 나오면 연락 드릴까요?', '✅ 만실 안내 복사 완료!');
+  copyText('안녕하세요, SMC음악연습실입니다!\n문의하신 지점은 현재 만실입니다!', '✅ 만실 안내 복사 완료!');
 });
 function roomNumsLabel(name){
   var rd = RD[name] || {rooms: []};
@@ -258,7 +274,7 @@ function roomNumsLabel(name){
     var s = String(r[0]).replace(/^ROOM\s+/i, '').trim();
     if (/^\d+$/.test(s)) s = String(parseInt(s, 10));
     return s;
-  }).join('·') + '번';
+  }).join('·\u200b') + '번';
 }
 var OPEN_BRANCH = '';
 /* 지점별 공실·가격 폴더 (2열 컴팩트 칩) */
@@ -307,21 +323,25 @@ function syncCard(card){
   var pb = card.querySelector('.btn-price');
   var stat = card.querySelector('.rstat');
   var toks = parseRoomInput(inp ? inp.value : '');
-  if (open) open.setAttribute('href', openLink(name, toks));
+  var rr = toks.length ? resolveRoom(name, toks) : null;
+  if (open) open.setAttribute('href', openLink(name, rr ? rr.linkToks : toks));
   if (pb) pb.disabled = !toks.length;
+  var qbar = card.querySelector('.qbar');
+  var qopen = card.querySelector('.qlink');
+  if (qbar) qbar.hidden = !toks.length;
+  if (qopen) qopen.setAttribute('href', openLink(name, rr ? rr.linkToks : toks));
   syncDrooms(card, toks);
   if (stat){
     if (!toks.length){ stat.hidden = true; stat.textContent = ''; stat.className = 'rstat'; return; }
-    var res = lookupRooms(name, toks);
-    var fl = res.found.map(function(r){ return roomLabelOf(r[0]); }).join('·');
-    var ml = res.missing.map(roomTokLabel).join('·');
+    var fl = rr.foundLabels.join('·');
+    var ml = rr.missingLabels.join('·');
     stat.hidden = false;
-    if (!res.found.length){
+    if (!rr.found.length){
       stat.className = 'rstat warn';
-      stat.textContent = '⚠️ 이 지점 공실에 ' + ml + ' 방이 없어요';
-    } else if (res.missing.length){
-      stat.className = 'rstat warn';
-      stat.textContent = '✓ ' + fl + ' 적용 · ' + ml + '은 공실에 없어요';
+      stat.textContent = '⚠ ' + ml + ' 방은 현재 공실 목록에 없어요';
+    } else if (rr.missing.length){
+      stat.className = 'rstat';
+      stat.textContent = '✓ ' + fl + ' 방만 공실 (' + ml + ' 공실 아님)';
     } else {
       stat.className = 'rstat';
       stat.textContent = '✓ ' + fl + ' 방만 보이는 링크·문자로 바뀜';
@@ -349,13 +369,18 @@ function render(filter){
         + '<div class="row">'
         + '<button class="btn-main" type="button" data-msg="' + escAttr(n) + '"><span>' + escAttr(n) + '</span><span class="tag">문자 복사</span></button>'
         + '<button class="btn-url" type="button" data-url="' + escAttr(n) + '">링크만</button>'
-        + '<a class="btn-open" href="' + escAttr(openLink(n, toks)) + '" target="_blank" rel="noopener noreferrer" aria-label="' + escAttr(n) + ' 페이지 열기">열기</a>'
+        + '<a class="btn-open" href="' + escAttr(openLink(n, toks.length ? resolveRoom(n, toks).linkToks : toks)) + '" target="_blank" rel="noopener noreferrer" aria-label="' + escAttr(n) + ' 페이지 열기">열기</a>'
         + '</div>'
         + dtog
         + droomHtml(n)
         + '<div class="rrow">'
         + '<input class="rin" type="text" autocomplete="off" placeholder="방 번호 (예: 12,33)" aria-label="' + escAttr(n) + ' 방 번호" value="' + escAttr(v) + '">'
         + '<button class="btn-price" type="button" data-price="' + escAttr(n) + '"' + (toks.length ? '' : ' disabled') + '>가격 문자 복사</button>'
+        + '</div>'
+        + '<div class="qbar" hidden>'
+        + '<button class="qbtn qbtn-main" type="button" data-qmsg="' + escAttr(n) + '">선택 방 문자 복사</button>'
+        + '<button class="qbtn" type="button" data-qurl="' + escAttr(n) + '">선택 방 링크</button>'
+        + '<a class="qlink" href="#" target="_blank" rel="noopener noreferrer" aria-label="' + escAttr(n) + ' 선택 방 페이지 열기">열기 ↗</a>'
         + '</div>'
         + '<div class="rstat" hidden></div>'
         + '</div>';
@@ -410,28 +435,50 @@ document.getElementById('list').addEventListener('click', function(e){
   }
   var card = t.closest('.bcard');
   var toks = card ? parseRoomInput(card.querySelector('.rin').value) : [];
+  var qm = t.closest('[data-qmsg]');
+  if (qm){
+    var qn = qm.getAttribute('data-qmsg');
+    var rrq = resolveRoom(qn, toks);
+    var lq = rrq.found.length ? rrq.foundLabels.join('·') : rrq.missingLabels.join('·');
+    copyText(makeFilteredMsg(qn, toks), '✅ ' + qn + ' ' + lq + ' 문자 복사 완료!');
+    return;
+  }
+  var qu = t.closest('[data-qurl]');
+  if (qu){
+    var qn2 = qu.getAttribute('data-qurl');
+    var rrq2 = resolveRoom(qn2, toks);
+    var lq2 = rrq2.found.length ? rrq2.foundLabels.join('·') : rrq2.missingLabels.join('·');
+    copyText(fullLink(qn2, rrq2.linkToks), '🔗 ' + qn2 + ' ' + lq2 + ' 링크만 복사!');
+    return;
+  }
   var m = t.closest('[data-msg]');
   if (m){
     var n = m.getAttribute('data-msg');
-    if (toks.length) copyText(makeFilteredMsg(n, toks), '✅ ' + n + ' ' + tokenLabels(n, toks) + ' 문자 복사 완료!');
-    else copyText(makeMsg(n), '✅ ' + n + ' 문자 복사 완료!');
+    if (toks.length){
+      var rrm = resolveRoom(n, toks);
+      var lm = rrm.found.length ? rrm.foundLabels.join('·') : rrm.missingLabels.join('·');
+      copyText(makeFilteredMsg(n, toks), '✅ ' + n + ' ' + lm + ' 문자 복사 완료!');
+    } else copyText(makeMsg(n), '✅ ' + n + ' 문자 복사 완료!');
     return;
   }
   var u = t.closest('[data-url]');
   if (u){
     var n2 = u.getAttribute('data-url');
-    copyText(fullLink(n2, toks), '🔗 ' + n2 + (toks.length ? ' ' + tokenLabels(n2, toks) : '') + ' 링크만 복사!');
+    var rru = toks.length ? resolveRoom(n2, toks) : null;
+    var lt = rru ? rru.linkToks : toks;
+    var lu = rru ? (rru.found.length ? rru.foundLabels.join('·') : rru.missingLabels.join('·')) : '';
+    copyText(fullLink(n2, lt), '🔗 ' + n2 + (lt.length ? ' ' + lu : '') + ' 링크만 복사!');
     return;
   }
   var p = t.closest('[data-price]');
   if (p){
     var n3 = p.getAttribute('data-price');
     if (!toks.length){ showToast('방 번호를 먼저 입력해 주세요'); return; }
-    var res = lookupRooms(n3, toks);
-    if (!res.found.length){ showToast('⚠️ ' + res.missing.map(roomTokLabel).join('·') + ' 방 정보를 찾지 못했어요'); return; }
-    var lbl = res.found.map(function(r){ return roomLabelOf(r[0]); }).join('·');
+    var rrp = resolveRoom(n3, toks);
+    if (!rrp.found.length){ showToast('⚠️ ' + rrp.missingLabels.join('·') + ' 방 정보를 찾지 못했어요'); return; }
+    var lbl = rrp.foundLabels.join('·');
     var msg = makePriceMsg(n3, toks);
-    copyText(msg, res.missing.length ? ('✅ ' + lbl + ' 가격 복사 완료! (' + res.missing.map(roomTokLabel).join('·') + ' 없음)') : ('✅ ' + lbl + ' 가격 복사 완료!'));
+    copyText(msg, rrp.missing.length ? ('✅ ' + lbl + ' 가격 복사 완료! (' + rrp.missingLabels.join('·') + ' 공실 아님)') : ('✅ ' + lbl + ' 가격 복사 완료!'));
   }
 });
 document.getElementById('list').addEventListener('input', function(e){

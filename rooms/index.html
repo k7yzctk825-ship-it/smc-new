@@ -596,7 +596,7 @@ function applyRoomFilter(html, b){
   var tmp = document.createElement('div');
   tmp.innerHTML = html;
   var rooms = tmp.querySelectorAll('.b-room');
-  var seen = {}, kept = 0, last = null;
+  var seen = {}, kept = 0, last = null, keptIds = [];
   Array.prototype.forEach.call(rooms, function(el){
     var nm = el.querySelector('.b-roomname');
     var rid = nm ? nm.textContent.replace(/^[\s▪]+/, '').trim() : '';
@@ -605,17 +605,18 @@ function applyRoomFilter(html, b){
       el.parentNode.removeChild(el);
       return;
     }
-    seen[key] = true; kept++; last = el;
+    seen[key] = true; kept++; last = el; keptIds.push(rid);
   });
   var missing = tokens.filter(function(t){ return !seen[t]; });
   var sec = tmp.querySelector('.b-sec');
   if (kept){
     if (sec) sec.textContent = '문의하신 방 (' + kept + '실 · 기본금액)';
-    if (missing.length && last){
+    if (missing.length){
       var note = document.createElement('div');
       note.className = 'b-room-note';
-      note.textContent = '※ ' + missing.map(roomTokLabel).join(' · ') + ' 방은 현재 공실 목록에 없습니다.';
-      last.parentNode.insertBefore(note, last.nextSibling);
+      note.textContent = '문의하신 방 중 현재 ' + keptIds.map(smsRoomLabel).join('·') + ' 방만 공실입니다. (' + missing.map(roomTokLabel).join('·') + ' 방 공실 아님)';
+      var nAnchor = sec || last;
+      if (nAnchor) nAnchor.parentNode.insertBefore(note, nAnchor.nextSibling);
     }
   } else {
     var ct = tmp.querySelector('.b-closed-t');
@@ -624,7 +625,7 @@ function applyRoomFilter(html, b){
       sec.textContent = '문의하신 방';
       var none = document.createElement('div');
       none.className = 'b-room-none';
-      none.textContent = '해당 방 번호를 찾지 못했습니다.';
+      none.textContent = '문의하신 방은 현재 공실이 아닙니다.';
       sec.parentNode.insertBefore(none, sec.nextSibling);
     } else if (ct){
       var h2 = document.createElement('div');
@@ -632,7 +633,7 @@ function applyRoomFilter(html, b){
       h2.textContent = '문의하신 방';
       var n2 = document.createElement('div');
       n2.className = 'b-room-none';
-      n2.textContent = '해당 방 번호를 찾지 못했습니다.';
+      n2.textContent = '문의하신 방은 현재 공실이 아닙니다.';
       ct.parentNode.insertBefore(h2, ct);
       ct.parentNode.insertBefore(n2, ct);
       ct.parentNode.removeChild(ct);
@@ -859,7 +860,10 @@ function pickableHtml(b){
     var hint = document.createElement('div');
     hint.className = 'b-pick-hint';
     hint.textContent = '👇 보고 싶으신 방과 희망하시는 계약 기간을 눌러 주세요';
-    sec.parentNode.insertBefore(hint, sec.nextSibling);
+    var afterEl = sec;
+    var nxEl = sec.nextSibling;
+    if (nxEl && nxEl.nodeType === 1 && nxEl.className === 'b-room-note') afterEl = nxEl;
+    afterEl.parentNode.insertBefore(hint, afterEl.nextSibling);
   }
   var pb = tmp.querySelector('.b-piano');
   if (pb && b.piano && b.piano.length && HOUR_BOOK[b.id]){
@@ -1022,7 +1026,7 @@ function vacancyReply(){
     var frs = fb.rooms.filter(function(r){ return roomPassesFilter(fb, r); });
     var fbBody = '<div class="b-greet"><b>' + esc(fb.name) + '</b> 문의하신 방 현재 예약 가능 현황입니다.</div>';
     if (frs.length) fbBody += groupRoomsHtml(frs.map(function(r){ return {b: fb, r: r}; }));
-    else fbBody += '<div class="b-info-line">해당 방 번호를 찾지 못했습니다.</div>';
+    else fbBody += '<div class="b-info-line">문의하신 방은 현재 공실이 아닙니다.</div>';
     fbBody += '<div class="b-info-line">※ 문의하신 방 기준으로만 안내합니다.</div>';
     return topicReply('✅ 공실 현황', fbBody, stdButtons());
   }
@@ -1281,7 +1285,7 @@ function extrasHtml(q, ids){
     rows.push(['✅ 공실', bs.map(function(b){
       var fr = activeRoomFilter(b) ? b.rooms.filter(function(r){ return roomPassesFilter(b, r); }) : null;
       var cnt = fr ? fr.length : b.vacant;
-      return '<b>' + esc(b.name) + '</b> ' + (cnt ? (cnt + '실') : (fr ? '해당 방 없음' : '마감'));
+      return '<b>' + esc(b.name) + '</b> ' + (cnt ? (cnt + '실') : (fr ? '공실 아님' : '마감'));
     }).join(' · ')]);
   }
   if (f.addr && few){
@@ -1312,7 +1316,7 @@ function highlightFor(b, q){
   if (f.construction) rows.push({k: '준공 예정', v: b.upcoming ? esc(b.whenFull) : '공사 중인 지점이 아닙니다'});
   if (f.vacancy){
     var hfr = activeRoomFilter(b) ? b.rooms.filter(function(r){ return roomPassesFilter(b, r); }) : null;
-    if (hfr) rows.push({k: '공실', v: hfr.length ? ('문의하신 방 ' + hfr.length + '실 예약 가능') : '해당 방 번호를 찾지 못했습니다'});
+    if (hfr) rows.push({k: '공실', v: hfr.length ? ('문의하신 방 ' + hfr.length + '실 예약 가능') : '문의하신 방은 현재 공실이 아닙니다.'});
     else rows.push({k: '공실', v: b.vacant ? (b.vacant + '실 예약 가능') : '현재 공실이 없습니다 (전 실 마감 · 대기 문의 가능)'});
   }
   if (f.piano) rows.push({k: '시간제 피아노방', v: b.piano.length ? ('ROOM ' + b.piano.join(' · ') + ' — 네이버 예약') : '이 지점에는 없습니다 (염창1호점 ROOM 14·16 · 영통1호점 ROOM 01)'});

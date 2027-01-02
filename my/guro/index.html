@@ -462,6 +462,15 @@ button{font-family:inherit}
 /* 방 필터(?r=) 안내 */
 .room-none{margin:4px 0 2px;padding:9px 11px;border-radius:10px;background:#FDF3EE;border:1.2px solid #EFC7B6;font-size:12.5px;font-weight:800;color:#8A3B2A;text-align:center;line-height:1.45;word-break:keep-all}
 .room-note{font-size:11px;font-weight:700;color:#8A5A12;margin:4px 0 2px;line-height:1.4;word-break:keep-all}
+/* 입실 중인 방 참고 카드(현재 공실 아님 · 기준 기본 금액만) */
+.room-ref{margin:0 0 4px;padding:6px 8px 7px;border:1.5px dashed #CFC8BA;border-radius:10px;background:#F4F1EA}
+.room-ref .room-top{display:flex;align-items:center;flex-wrap:wrap;gap:3px 5px;line-height:1.25}
+.room-ref .room-id{flex:none;font-size:12.5px;font-weight:800;color:#5E6259;white-space:nowrap}
+.room-ref-badge{flex:none;font-size:10px;font-weight:800;color:#8A3B2A;background:#FDF3EE;border:1px solid #EFC7B6;border-radius:999px;padding:1px 6px;line-height:1.5;white-space:nowrap}
+.room-ref .room-spec{flex:1 1 100px;min-width:0;font-size:11px;color:#6E7368;line-height:1.35;word-break:keep-all}
+.room-ref-price{margin-top:3px;font-size:11px;font-weight:700;color:#5E6259}
+.room-ref-price b{font-size:12.5px;font-weight:800;color:#4A5F41;margin-left:2px}
+.room-ref-price span{font-weight:600;color:#8A867B;font-size:10px;margin-left:2px}
 
 </style>
 <body>
@@ -678,33 +687,67 @@ function roomAllowed(b, r){
   if (!f) return true;
   return f.indexOf(normRoomToken(r && r.id)) >= 0;
 }
-/* ?r= 로 들어온 방만 남기고 나머지 방 카드·안내를 정리 */
+/* ?r= 로 들어온 방만 남기고 나머지 방 카드·안내를 정리
+   - 공실 방: 기존 선택 카드 그대로
+   - 입실 중인 방(my 데이터에만 있음): '현재 공실 아님' 참고 카드 + 기준 기본 금액만 */
+function refRoomHtml(r){
+  return '<div class="room-ref" data-ref-room="' + esc(r.id) + '">'
+    + '<div class="room-top"><span class="room-id">' + esc(r.id) + '</span><span class="room-ref-badge">현재 공실 아님</span><span class="room-spec">' + esc(r.specShort || r.spec || '') + '</span></div>'
+    + '<div class="room-ref-price">기준 기본 금액<b>' + esc(String(r.orig)) + '만 원</b><span>(참고)</span></div>'
+    + '</div>';
+}
 function applyRoomFilter(html, b){
   var tokens = activeRoomFilter(b);
   if (!tokens || !tokens.length || !html) return html;
   var tmp = document.createElement('div');
   tmp.innerHTML = html;
-  var picks = tmp.querySelectorAll('.room-pick');
-  var seen = {}, kept = 0, last = null;
-  Array.prototype.forEach.call(picks, function(el){
-    var rid = el.getAttribute('data-pick-room') || '';
-    var key = normRoomToken(rid);
-    if (!rid || tokens.indexOf(key) < 0 || seen[key]){
-      el.parentNode.removeChild(el);
-      return;
-    }
-    seen[key] = true; kept++; last = el;
-  });
-  var missing = tokens.filter(function(t){ return !seen[t]; });
   var sec = tmp.querySelector('.b-sec');
   var hint = tmp.querySelector('.pick-hint');
-  if (kept){
-    if (sec) sec.textContent = '문의하신 방 (' + kept + '실)';
-    if (missing.length && last){
+  var picks = tmp.querySelectorAll('.room-pick');
+  var pickById = {};
+  Array.prototype.forEach.call(picks, function(el){
+    var rid = el.getAttribute('data-pick-room') || '';
+    if (rid) pickById[rid] = el;
+    el.parentNode.removeChild(el);
+  });
+  var all = b.allRooms || [];
+  var matched = [], seen = {};
+  all.forEach(function(r){
+    var key = normRoomToken(r.id);
+    if (tokens.indexOf(key) < 0 || seen[key]) return;
+    seen[key] = true;
+    matched.push(r);
+  });
+  var missing = tokens.filter(function(t){ return !seen[t]; });
+  var vac = [], occ = [];
+  matched.forEach(function(r){
+    if (r.vacant && pickById[r.id]) vac.push(r); else occ.push(r);
+  });
+  var anchor = hint || sec;
+  if (anchor){
+    var frag = document.createDocumentFragment();
+    matched.forEach(function(r){
+      if (r.vacant && pickById[r.id]){ frag.appendChild(pickById[r.id]); return; }
+      var box = document.createElement('div');
+      box.innerHTML = refRoomHtml(r);
+      frag.appendChild(box.firstChild);
+    });
+    anchor.parentNode.insertBefore(frag, anchor.nextSibling);
+  }
+  if (matched.length){
+    if (sec) sec.textContent = '문의하신 방 (' + matched.length + '실)';
+    var noteTxt = '';
+    if (vac.length && occ.length){
+      noteTxt = '문의하신 방 중 현재 ' + vac.map(function(r){ return smsRoomLabel(r.id); }).join('·') + ' 방만 공실입니다. (' + occ.map(function(r){ return smsRoomLabel(r.id); }).join('·') + ' 방은 공실 아님 · 참고 가격)';
+    } else if (!vac.length && occ.length){
+      noteTxt = '문의하신 방은 현재 공실이 아닙니다. (참고 가격)';
+    }
+    if (missing.length) noteTxt += (noteTxt ? ' · ' : '※ ') + missing.map(roomTokLabel).join('·') + ' 방은 이 지점에 없는 번호입니다.';
+    if (noteTxt && sec){
       var note = document.createElement('div');
       note.className = 'room-note';
-      note.textContent = '※ ' + missing.map(roomTokLabel).join(' · ') + ' 방은 현재 공실 목록에 없습니다.';
-      last.parentNode.insertBefore(note, last.nextSibling);
+      note.textContent = noteTxt;
+      sec.parentNode.insertBefore(note, sec.nextSibling);
     }
   } else {
     if (hint) hint.parentNode.removeChild(hint);
@@ -712,8 +755,14 @@ function applyRoomFilter(html, b){
       sec.textContent = '문의하신 방';
       var none = document.createElement('div');
       none.className = 'room-none';
-      none.textContent = '해당 방 번호를 찾지 못했습니다.';
+      none.textContent = '문의하신 방은 현재 공실이 아닙니다.';
       sec.parentNode.insertBefore(none, sec.nextSibling);
+      if (missing.length){
+        var nm = document.createElement('div');
+        nm.className = 'room-note';
+        nm.textContent = '※ ' + missing.map(roomTokLabel).join('·') + ' 방은 이 지점에 없는 번호입니다.';
+        none.parentNode.insertBefore(nm, none.nextSibling);
+      }
     }
   }
   return tmp.innerHTML;
@@ -889,7 +938,7 @@ function vacancyReply(bid){
     var rms0 = b0.rooms.filter(function(r){ return roomAllowed(b0, r); });
     body = '<div class="b-greet"><b>' + esc(b0.name) + '</b> 현재 공실 목록입니다.</div>';
     if (rms0.length) body += '<div class="b-names" style="margin-top:4px">' + rms0.map(function(r){ return esc(r.id); }).join(' · ') + '</div>';
-    else if (b0.vacant) body += '<div class="b-info-line">해당 방 번호를 찾지 못했습니다.</div>';
+    else if (b0.vacant) body += '<div class="b-info-line">문의하신 방은 현재 공실이 아닙니다.</div>';
   } else {
     body = '<div class="b-greet">현재 4개 지점 예약 가능한 공실입니다.</div>';
     list.forEach(function(id){ body += vacLine(BY_ID[id]); });
