@@ -771,7 +771,7 @@ function refRoomHtml(b, r){
       ['6개월 계약 시', ev ? '첫 달 50%' : ((price - b.discount.m6) + '만'), ev],
       ['1년 계약 시', ev ? '첫 달 무료' : ((price - b.discount.m12) + '만'), ev]
     ];
-    h += '<div class="price-grid three room-ref-prices" aria-label="참고 가격 (보기 전용)">';
+    h += '<div class="price-grid three room-ref-prices" aria-label="가격 안내 (보기 전용)">';
     cells.forEach(function(c){
       h += '<span class="pr' + (c[2] ? ' pr-ev' : '') + '"><span class="pr-k">' + c[0] + '</span><span class="pr-v">' + c[1] + '</span></span>';
     });
@@ -812,7 +812,7 @@ function applyRoomFilter(html, b){
     if (vac.length && occ.length){
       noteTxt = '문의하신 방 중 현재 ' + vac.map(function(r){ return smsRoomLabel(r.id); }).join('·') + ' 방만 공실입니다. (' + occ.map(function(r){ return smsRoomLabel(r.id); }).join('·') + ' 방은 현재 사용 중)';
     } else if (!vac.length && occ.length){
-      noteTxt = '문의하신 방은 현재 사용 중입니다. (참고 가격)';
+      noteTxt = '문의하신 방은 현재 사용 중입니다.';
     }
     if (missing.length) noteTxt += (noteTxt ? ' · ' : '※ ') + missing.map(roomTokLabel).join('·') + ' 방은 이 지점에 없는 번호입니다.';
   }

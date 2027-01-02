@@ -821,7 +821,7 @@ function roomAllowed(b, r){
 function refRoomHtml(r){
   return '<div class="room-ref" data-ref-room="' + esc(r.id) + '">'
     + '<div class="room-top"><span class="room-id">' + esc(r.id) + '</span><span class="room-ref-badge">현재 사용 중</span><span class="room-spec">' + esc(r.specShort || r.spec || '') + '</span></div>'
-    + '<div class="price-grid three room-ref-prices" aria-label="참고 가격 (보기 전용)">'
+    + '<div class="price-grid three room-ref-prices" aria-label="가격 안내 (보기 전용)">'
     + '<span class="pr"><span class="pr-k">기본 금액</span><span class="pr-v">' + esc(String(r.orig)) + '만</span></span>'
     + '<span class="pr"><span class="pr-k">6개월 계약 시</span><span class="pr-v">' + esc(String(r.p6)) + '만</span></span>'
     + '<span class="pr"><span class="pr-k">1년 계약 시</span><span class="pr-v">' + esc(String(r.p12)) + '만</span></span>'
@@ -873,7 +873,7 @@ function applyRoomFilter(html, b){
     if (vac.length && occ.length){
       noteTxt = '문의하신 방 중 현재 ' + vac.map(function(r){ return smsRoomLabel(r.id); }).join('·') + ' 방만 공실입니다. (' + occ.map(function(r){ return smsRoomLabel(r.id); }).join('·') + ' 방은 현재 사용 중)';
     } else if (!vac.length && occ.length){
-      noteTxt = '문의하신 방은 현재 사용 중입니다. (참고 가격)';
+      noteTxt = '문의하신 방은 현재 사용 중입니다.';
     }
     if (missing.length) noteTxt += (noteTxt ? ' · ' : '※ ') + missing.map(roomTokLabel).join('·') + ' 방은 이 지점에 없는 번호입니다.';
     if (noteTxt && sec){
