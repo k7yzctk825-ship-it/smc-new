@@ -148,6 +148,8 @@ function makeMsg(name){
   return 'SMC음악연습실 ' + name + ' 안내입니다!\n'
     + '실시간 공실·가격·할인 정보 👇\n\n'
     + branchUrl(name) + '\n\n'
+    + '직접 오셔서 보시는게 제일 정확합니다!\n'
+    + '편하게 방문해주세요♡\n\n'
     + '방문 예약은 링크에서\n'
     + '방·계약 기간 선택 후\n'
     + '[문자 보내기] 버튼 눌러 주세요!';
@@ -156,7 +158,7 @@ document.getElementById('firstBtn').addEventListener('click', function(){
   copyText('안녕하세요, SMC음악연습실입니다!\n어느 지점 문의 주셨을까요? 말씀해 주시면 해당 지점 공실·가격표·도면·사진·할인 안내 링크를 바로 보내 드리겠습니다.', '✅ 첫 인사말 복사 완료!');
 });
 document.getElementById('allBtn').addEventListener('click', function(){
-  copyText('SMC음악연습실 전체 지점 안내입니다!\n실시간 공실·가격·할인 정보 👇\n\n' + ALLURL + '\n\n방문 예약은 링크에서\n방·계약 기간 선택 후\n[문자 보내기] 버튼 눌러 주세요!', '✅ 전체 안내 링크 복사 완료!');
+  copyText('SMC음악연습실 전체 지점 안내입니다!\n' + '실시간 공실·가격·할인 정보 👇\n\n' + ALLURL + '\n\n' + '직접 오셔서 보시는게 제일 정확합니다!\n' + '편하게 방문해주세요♡\n\n' + '방문 예약은 링크에서\n방·계약 기간 선택 후\n[문자 보내기] 버튼 눌러 주세요!', '✅ 전체 안내 링크 복사 완료!');
 });
 function render(filter){
   var list = document.getElementById('list');
